@@ -1,0 +1,100 @@
+/* Extensie minimă peste site.css – modelul identic Lab 1 */
+.lab2-sim{border:1px solid var(--bd);border-radius:8px;padding:14px;margin:18px 0;background:var(--bg2)}
+.lab2-sim h3{margin:2px 0 8px;font-size:1.07rem}
+.sim-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.sim-controls button{transition:background .12s}
+.sim-controls button:disabled{opacity:.6;cursor:default}
+.sim-display{margin:12px 0 4px;min-height:90px}
+.kc-blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.kc-block{display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:7px;background:var(--bg);border:1px solid var(--bd);min-height:86px}
+.kc-block strong{font-size:1.02rem;overflow-wrap:anywhere}
+.kc-block small{color:var(--muted);font-size:.79rem}
+.kc-panel{margin-top:10px;padding:9px 12px;background:var(--bg);border:1px solid var(--bd);border-left:3px solid var(--acc);border-radius:5px}
+.kc-panel p{margin:.3em 0}.kc-timeline{display:flex;gap:5px;flex-wrap:wrap}.kc-timeline span{background:var(--bg);border:1px solid var(--bd);padding:5px 8px;border-radius:5px}.kc-timeline .active{border-color:var(--acc)}
+.cpu-lane{display:flex;gap:3px;align-items:center;margin:8px 0}.cpu-lane b{min-width:57px;font-size:.78rem}.cpu-cell{flex:1;min-width:18px;text-align:center;border-radius:3px;padding:7px 1px;color:#17304b;font:600 .8rem var(--mono)}.cpu-p1{background:#b9dafa}.cpu-p2{background:#bae8ca}.cpu-p3{background:#f5d5a8}
+.mini-output{margin:5px 0;background:var(--bg2)}
+.lab2-sim input[type=text]{display:block;width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);margin:5px 0}
+/* păstrează clasele din ediția anterioară ale aplicațiilor */
+.sim{border:1px solid var(--bd);background:var(--bg2);padding:14px;margin:18px 0;border-radius:8px}.sim h3{margin-top:0}
+.visual-cards{display:flex;gap:9px;flex-wrap:wrap}.visual-cards .vc{flex:1;min-width:170px;background:var(--bg);padding:10px;border:1px solid var(--bd);border-radius:6px}.vc small{display:block;color:var(--muted)}
+.timeline{display:flex;flex-wrap:wrap;gap:5px}.timeline span{padding:6px 10px;border-radius:5px;background:var(--bg);border:1px solid var(--bd)}
+.app-title{display:flex;align-items:center;gap:12px}.app-title h2{margin:.4em 0;border:0}.pdf-transcription h3.lbl{font-size:.8rem;text-transform:uppercase;color:var(--acc);margin:1.4em 0 .4em}.pdf-transcription p{margin:.55em 0}.pdf-transcription pre{max-height:520px;overflow:auto}
+.source-step{font-weight:600}.source-formula{text-align:center;background:var(--bg2);padding:8px}.source-bullet{padding-left:12px}
+.app-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:16px 0}.chips{margin:7px 0}.chips .c{display:inline-block;padding:2px 10px;border:1px solid var(--bd);border-radius:20px}
+.state-view,.sim-out{margin:10px 0;padding:10px;border:1px solid var(--bd);background:var(--bg)}
+.sim-out code{white-space:pre-wrap}.sim input{max-width:100%}
+#kc>.tabs.sub{margin-top:16px}
+.app-section{scroll-margin-top:16px}.linebreak{display:block}
+@media(max-width:640px){.kc-blocks{grid-template-columns:1fr 1fr}.cpu-lane b{min-width:44px}.cpu-cell{font-size:.7rem}}
+
+/* Revizie: KC explicativ, evaluare vizibilă și fișe HOME structurate */
+.kc-explanation{margin:1.1rem 0 1.3rem;line-height:1.75}.kc-explanation h3{font-size:1.09rem;margin:1.15rem 0 .5rem}.kc-explanation h4{font-size:.96rem;margin:.9rem 0 .3rem;color:var(--acc)}.kc-explanation p{margin:.55rem 0}
+.grading-alert{border-left:4px solid var(--pur);background:var(--pur-bg);padding:10px 14px;border-radius:5px}
+.grading-hero{border:1px solid var(--bd);border-radius:10px;margin:20px 0;padding:19px;background:var(--bg)}.grading-top{display:flex;align-items:center;justify-content:space-between;gap:22px}.grading-top h2{margin:.35rem 0;border:0;padding:0;font-size:1.45rem}.grading-top p{max-width:570px}.eyebrow,.score-kicker{font-weight:700;font-size:.73rem;letter-spacing:.07em;color:var(--pur)}.grading-number{min-width:110px;text-align:center;border:1px solid var(--bd);border-radius:9px;padding:10px}.grading-number strong{font-size:2.7rem;line-height:1.1;display:block}.grading-number span{font-size:.78rem;color:var(--muted)}.grading-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.grading-groups>div{display:flex;flex-direction:column;gap:3px;background:var(--bg2);border:1px solid var(--bd);padding:13px;border-radius:7px}.grading-groups strong{font-size:1.17rem}.grading-groups b{margin-top:5px}.grading-foot{font-size:.86rem;color:var(--muted)}.jump-home{font-weight:600}.home-nav-link{color:var(--pur)!important;font-weight:700!important}
+.home-eval-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.home-eval-strip>div{border:1px solid var(--bd);border-left:3px solid var(--pur);border-radius:7px;padding:11px 14px;display:flex;flex-direction:column;background:var(--bg2)}.home-eval-strip span{font-size:.85rem;color:var(--muted)}
+.home-card{border:1px solid var(--bd);border-radius:10px;margin:21px 0;padding:19px;background:var(--bg);scroll-margin-top:25px}.home-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.home-id{display:inline-block;background:var(--acc);color:#fff;font:700 .88rem var(--mono);padding:3px 10px;border-radius:6px;margin-right:9px}.home-kind{font-size:.75rem;font-weight:650;color:var(--muted);letter-spacing:.035em}.home-score{border:1px solid var(--pur);color:var(--pur);background:var(--pur-bg);border-radius:999px;padding:3px 12px;white-space:nowrap;font-size:.82rem;font-weight:700}.home-card>h3{font-size:1.25rem;margin:11px 0 16px}.home-section h4,.home-field h4,.home-footer-grid h4,.home-visual h4{margin:0 0 5px;font-size:.79rem;letter-spacing:.035em;text-transform:uppercase;color:var(--muted)}.home-section p,.home-field p,.home-footer-grid p{margin:0;line-height:1.7}.home-section{margin:0 0 16px}.home-fields,.home-footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}.home-field,.home-footer-grid>div{border:1px solid var(--bd);border-radius:7px;padding:12px;background:var(--bg2)}.home-example{background:var(--acc-bg);border-color:var(--bd)}.home-example p{font-weight:600}.home-visual{border:1px solid var(--bd);border-radius:7px;padding:12px;margin:12px 0}.home-visual .hint{margin:.5em 0 0}.array-visual{display:flex;flex-wrap:wrap;gap:4px}.array-visual>div{display:flex;min-width:38px;flex:1;max-width:70px;flex-direction:column;border:1px solid var(--bd);border-radius:5px;text-align:center;overflow:hidden}.array-visual strong{padding:6px 4px;background:var(--acc-bg)}.array-visual small{font: .72rem var(--mono);color:var(--muted);padding:3px;background:var(--bg2)}.matrix-row-flex{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.matrix-widget{display:flex;align-items:center;gap:8px}.matrix-label{font-weight:700;font-size:1.05rem;min-width:36px}.matrix-bracket{border-left:2px solid var(--acc);border-right:2px solid var(--acc);padding:5px;display:grid;gap:3px}.matrix-row{display:flex;gap:3px}.matrix-row span{display:block;min-width:24px;text-align:center;background:var(--bg2);padding:2px 5px;border-radius:2px;font: .81rem var(--mono)}.worker-flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.worker-flow>*{flex:1;min-width:135px;padding:9px;border:1px solid var(--bd);border-radius:6px;text-align:center;font-size:.85rem}.worker-flow strong{background:var(--acc-bg)}.home-note{padding:9px 12px;border-left:3px solid var(--warn);background:var(--warn-bg);border-radius:4px}.home-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--bd);padding-top:12px;margin-top:14px;font-size:.85rem}.home-actions label{cursor:pointer}.home-actions input{vertical-align:middle}
+@media(max-width:700px){.grading-top{align-items:flex-start}.grading-number{min-width:70px}.grading-groups,.home-eval-strip,.home-fields,.home-footer-grid{grid-template-columns:1fr}.home-card{padding:13px}.home-kind{display:block;margin-top:7px}.matrix-row span{min-width:21px;padding:3px}}
+
+/* Aplicații LAB și MiniOS: rubrici coerente, păstrând stilul documentației Lab 1 */
+.lab2-io-example{border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin:18px 0;background:var(--bg)}
+.lab2-io-example>h3{font-size:1rem;margin:0 0 11px;padding:0 0 7px;border-bottom:1px solid var(--bd)}
+.lab2-io-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lab2-io-field,.lab2-io-example-case{background:var(--bg2);border:1px solid var(--bd);border-radius:7px;padding:10px 12px;min-width:0}
+.lab2-io-example-case{margin-top:12px;background:var(--bg)}
+.lab2-io-example h4{font-size:.89rem;margin:0 0 6px;color:var(--fg)}
+.lab2-io-example p{margin:0;overflow-wrap:anywhere}
+@media(max-width:660px){.lab2-io-columns{grid-template-columns:1fr}}
+
+/* Referința PDF, vizibilă încă din Prezentare */
+.lab2-pdf-reference{border:1px solid var(--bd);border-left:4px solid var(--acc);padding:14px 18px;margin:14px 0 24px;border-radius:7px;background:var(--bg2)}
+.lab2-pdf-reference h3{margin:0 0 6px;font-size:1.06rem}
+.lab2-pdf-reference p{margin:4px 0 12px}
+.lab2-pdf-link{display:inline-block;background:var(--acc);color:#fff!important;border-radius:6px;padding:7px 13px;font-weight:600;text-decoration:none}
+.lab2-pdf-link:hover{filter:brightness(1.08);text-decoration:none}
+
+/* LAB/AS2 — aranjare editorială lizibilă, exclusiv pentru Laboratorul 2 */
+#app .pdf-transcription{display:grid;gap:16px;margin-top:18px}
+#app .lab2-app-section{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:18px 20px;min-width:0}
+#app .lab2-app-section-title{font-size:1rem;letter-spacing:.025em;text-transform:uppercase;color:var(--acc);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+#app .lab2-app-section p{margin:.65em 0;max-width:78ch;overflow-wrap:break-word}
+#app .lab2-app-section .lab2-task{border-left:3px solid var(--bd);padding:9px 0 9px 16px;margin:16px 0 4px}
+#app .lab2-app-section .lab2-task:first-of-type{margin-top:3px}
+#app .lab2-task-title{font-size:1rem;margin:0 0 8px;font-weight:650;color:var(--fg)}
+#app .lab2-app-section .lab2-task p{margin:.5em 0}
+#app .lab2-checklist{margin:7px 0 0;padding-left:20px;line-height:1.75}
+#app .lab2-checklist li{margin:6px 0;max-width:85ch}
+#app .lab2-app-section .code, #as2>.code{margin:12px 0 18px;max-width:100%}
+#app .codehead{padding:7px 12px;font-weight:600}
+#app .code pre{font-size:.9rem;line-height:1.65;max-height:none;white-space:pre;overflow-x:auto;tab-size:4;padding:14px 17px}
+#app .code pre code{font:inherit;white-space:inherit;overflow-wrap:normal}
+#app .lab2-restored-table{margin:12px 0 17px}#app .lab2-restored-table table{width:100%;font-size:.88rem}#app .lab2-restored-table th{white-space:normal}#app .lab2-math{text-align:center;font-family:var(--mono);background:var(--bg2);padding:12px;border:1px solid var(--bd);border-radius:6px;max-width:100%!important}
+#app .lab2-file-label{font:600 .87rem var(--mono);margin:20px 0 -7px;padding:8px 12px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px}
+#app .app-title{margin-bottom:8px}#app .app-title h2{font-size:1.45rem}
+#app .lab2-io-example{margin:16px 0 20px}
+#app .source-formula{max-width:100%;overflow:auto;overflow-wrap:anywhere}
+#as2>p,#as2>h3,#as2>.source-bullet{max-width:78ch}
+#as2>pre{max-width:100%}
+#as2 h3.lbl{color:var(--acc);font-weight:700;border-bottom:1px solid var(--bd);padding-bottom:8px}
+#as2 .code pre{font-size:.86rem;line-height:1.6;max-height:none;white-space:pre;overflow-x:auto}
+#as2 .lab2-file-label + .code{margin-top:6px}
+#as2 .lab2-as2-step{border:1px solid var(--bd);border-radius:9px;padding:16px 20px;margin:20px 0;background:var(--bg)}
+#as2 .lab2-as2-step-title{color:var(--acc);font-size:1.06rem;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+#as2 .lab2-as2-step>p{max-width:78ch}
+@media(max-width:680px){#app .lab2-app-section{padding:13px 12px}#app .code pre{font-size:.8rem;padding:10px}#app .lab2-task{padding-left:9px}}
+
+
+/* Evidențiere sintactică IDE, independentă de CDN; codul original rămâne copiabil. */
+.ide-highlight { --ide-keyword:#a626a4; --ide-name:#185abc; --ide-string:#287a39; --ide-number:#b05d00; --ide-comment:#718096; --ide-type:#9a4b00; --ide-operator:#a626a4; --ide-preproc:#8661c5; }
+@media (prefers-color-scheme: dark) {
+  .ide-highlight { --ide-keyword:#c792ea; --ide-name:#82aaff; --ide-string:#c3e88d; --ide-number:#f78c6c; --ide-comment:#8191a9; --ide-type:#ffcb6b; --ide-operator:#89ddff; --ide-preproc:#c792ea; }
+}
+.ide-highlight .tok-keyword, .ide-highlight .tok-keyword-reserved, .ide-highlight .tok-keyword-namespace, .ide-highlight .tok-keyword-declaration, .ide-highlight .tok-keyword-pseudo, .ide-highlight .tok-keyword-constant, .ide-highlight .tok-keyword-type { color:var(--ide-keyword);font-weight:600; }
+.ide-highlight .tok-name-function, .ide-highlight .tok-name-function-magic, .ide-highlight .tok-name-builtin, .ide-highlight .tok-name-builtin-pseudo { color:var(--ide-name); }
+.ide-highlight .tok-name-class, .ide-highlight .tok-name-namespace, .ide-highlight .tok-name-decorator, .ide-highlight .tok-name-attribute {color:var(--ide-type);}
+.ide-highlight .tok-literal-string, .ide-highlight .tok-literal-string-double, .ide-highlight .tok-literal-string-single, .ide-highlight .tok-literal-string-char, .ide-highlight .tok-literal-string-escape, .ide-highlight .tok-literal-string-interpol, .ide-highlight .tok-literal-string-affix, .ide-highlight .tok-literal-string-other {color:var(--ide-string);}
+.ide-highlight .tok-literal-number, .ide-highlight .tok-literal-number-integer, .ide-highlight .tok-literal-number-float, .ide-highlight .tok-literal-number-hex, .ide-highlight .tok-literal-number-oct, .ide-highlight .tok-literal-number-bin {color:var(--ide-number);}
+.ide-highlight .tok-comment, .ide-highlight .tok-comment-single, .ide-highlight .tok-comment-multiline, .ide-highlight .tok-comment-preprocfile {color:var(--ide-comment);font-style:italic;}
+.ide-highlight .tok-comment-preproc, .ide-highlight .tok-comment-special {color:var(--ide-preproc);}
+.ide-highlight .tok-operator, .ide-highlight .tok-operator-word {color:var(--ide-operator);}
+.ide-highlight .tok-error {color:#e53e3e;text-decoration:underline wavy;}
+.ide-highlight code {font:inherit;white-space:inherit;color:inherit;}
