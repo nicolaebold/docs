@@ -1,0 +1,458 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ro"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Proiect individual Sisteme de Operare, Informatică, anii II și III, DMI Pitești" name="description"/><title>Proiect individual — Sisteme de Operare</title><style>
+/* PL – aspect de documentație software (sobru, neutru, cu mod întunecat automat) */
+:root{
+  --fg:#1f2328;--muted:#59636e;--bg:#fff;--bg2:#f6f8fa;--bd:#d1d9e0;--acc:#0969da;--acc-bg:#ddf4ff;
+  --ok:#1a7f37;--ok-bg:#dafbe1;--warn:#9a6700;--warn-bg:#fff8c5;--bad:#cf222e;--bad-bg:#ffebe9;--pur:#8250df;--pur-bg:#fbefff;
+  --code-bg:rgba(129,139,152,.15);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media(prefers-color-scheme:dark){:root{
+  --fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--bg2:#151b23;--bd:#3d444d;--acc:#4493f8;--acc-bg:#0d2748;
+  --ok:#3fb950;--ok-bg:#0f2d1a;--warn:#d29922;--warn-bg:#2e2508;--bad:#f85149;--bad-bg:#3a1416;--pur:#ab7df8;--pur-bg:#2a1a45;
+  --code-bg:rgba(110,118,129,.4)}}
+*{box-sizing:border-box}
+html{font-size:14.5px}
+body{margin:0;background:var(--bg);color:var(--fg);font:14.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:var(--sans);font-weight:600;color:var(--fg);line-height:1.3}
+h1{font-size:2rem;margin:.2em 0 .6em;letter-spacing:-.01em}
+h2{font-size:1.5rem;margin:1.6em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--bd)}
+h3{font-size:1.2rem;margin:1.5em 0 .5em}
+h4{font-size:1rem;margin:1.2em 0 .4em}
+p{margin:.7em 0}
+code,pre,textarea.ed,input.q,.term{font-family:var(--mono);font-size:.875rem}
+code{background:var(--code-bg);padding:.15em .4em;border-radius:6px}
+pre{background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:12px 14px;overflow:auto;position:relative;margin:.9em 0;line-height:1.5}
+pre code{background:none;padding:0;border-radius:0}
+pre .fn{color:var(--acc)}pre .atom{color:var(--bad)}pre .cm{color:var(--muted);font-style:italic}
+/* bloc de cod cu titlu */
+.code{border:1px solid var(--bd);border-radius:6px;margin:.9em 0;overflow:hidden}
+.codehead{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border-bottom:1px solid var(--bd);padding:3px 6px 3px 12px;font:500 .75rem var(--mono);color:var(--muted)}
+.codehead button.copy{font-size:.72rem;padding:1px 8px;background:transparent}
+.code pre{border:0;border-radius:0;margin:0;background:var(--bg)}
+pre.query{background:var(--bg)}
+blockquote{margin:1em 0;padding:0 1em;border-left:.25em solid var(--bd);color:var(--muted)}
+table{border-collapse:collapse;margin:1em 0;max-width:100%;font-size:.94rem}
+th,td{border:1px solid var(--bd);padding:6px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:600}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+.tw{overflow-x:auto}
+ul,ol{padding-left:1.6em}li{margin:.25em 0}
+
+.so-format-panel{border:1px solid var(--bd);border-left:4px solid var(--acc);border-radius:8px;padding:12px 16px;margin:14px 0 18px;background:var(--bg)}
+.so-format-panel h4{font-size:1.04rem;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.so-format-table{width:100%;margin:0;font-size:.93rem}
+.so-format-table th:first-child{width:29%;min-width:135px;font-weight:650;color:var(--fg)}
+.so-format-table td{line-height:1.65}
+.so-format-table strong{color:var(--fg)}
+@media(max-width:600px){.so-format-panel{padding:10px}.so-format-table th,.so-format-table td{padding:7px 8px}}
+
+/* structură: navigare în stânga, conținut în dreapta */
+.wrap{display:flex;max-width:1200px;margin:0 auto;padding:0 20px;gap:40px}
+.side{flex:0 0 250px;padding:24px 0;font-size:.9rem;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+.side .logo{font-weight:700;font-size:1rem;margin:0 0 16px;color:var(--fg)}
+.side .logo:before{content:"</> ";color:var(--acc);font-family:var(--mono)}
+.side ul{list-style:none;padding:0;margin:0 0 12px}
+.side li{margin:0;padding:0}
+.side li a{display:block;padding:4px 10px;color:var(--fg);border-left:2px solid transparent;border-radius:0 6px 6px 0}
+.side li a:hover{background:var(--bg2);text-decoration:none}
+.side li.sub a{padding-left:18px;color:var(--muted)}
+.side a.on{color:var(--acc);font-weight:600;border-left-color:var(--acc);background:var(--acc-bg)}
+.side h5{margin:18px 0 6px 10px;font:600 .72rem var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border:0}
+.side li.done a:after{content:" ✓";color:var(--ok)}
+main{flex:1;min-width:0;padding:24px 0 8px;max-width:820px}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+
+/* tab-uri: subliniere, ca în documentații */
+.tabs{display:flex;flex-wrap:wrap;gap:0 4px;margin:18px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--bd)}
+.tabs button{font:500 .9rem var(--sans);background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 12px;cursor:pointer;border-radius:0}
+.tabs button:hover{color:var(--fg);background:none;border-bottom-color:var(--bd)}
+.tabs button[aria-selected=true]{color:var(--fg);font-weight:600;border-bottom-color:var(--acc)}
+.tabs.sub{margin-top:14px;border-bottom:0;gap:6px}
+.tabs.sub button{border:1px solid var(--bd);border-radius:999px;padding:2px 12px;font-size:.82rem;margin:0;background:var(--bg)}
+.tabs.sub button:hover{background:var(--bg2);border-color:var(--bd)}
+.tabs.sub button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pane{display:none;padding-top:6px}.pane.on{display:block}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:32px 0 16px;padding-top:14px;border-top:1px solid var(--bd);font-size:.94rem}
+
+/* casete (admonitions) */
+.note,.callout,.eval{background:var(--acc-bg);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-left:4px solid var(--acc);border-radius:6px;padding:8px 16px;margin:1em 0}
+.callout.tip{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 35%,transparent);border-left-color:var(--ok)}
+.callout.warn,.note.warn{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 35%,transparent);border-left-color:var(--bad)}
+.callout.plain,.note.viol{background:var(--bg2);border-color:var(--bd);border-left-color:var(--muted)}
+.eval{background:var(--pur-bg);border-color:color-mix(in srgb,var(--pur) 35%,transparent);border-left-color:var(--pur)}
+.callout:not(.tip):not(.warn):not(.plain){background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent);border-left-color:var(--warn)}
+.note>:first-child,.callout>:first-child{margin-top:.3em}.note>:last-child,.callout>:last-child{margin-bottom:.3em}
+.eval header{display:flex;justify-content:space-between;font-weight:600}
+.meta th{width:30%}
+.lbl{font:600 .78rem var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:1.8em 0 .3em;border:0}
+h3.lbl{font-size:.78rem}
+.chips{font-size:.85rem;color:var(--muted)}.chips b{color:var(--fg);font-weight:600;margin-left:6px}
+.chips .c{background:var(--bg2);border:1px solid var(--bd);border-radius:999px;padding:0 8px;margin-right:3px}
+.app-id{display:inline-block;background:var(--acc);color:#fff;padding:0 8px;border-radius:6px;font-family:var(--mono);font-size:.85rem}
+.kind{font-size:.85rem;color:var(--muted)}
+.badges{margin:.4em 0}.badges .badge{margin:0 4px 0 0}
+details{border:1px solid var(--bd);border-radius:6px;margin:.8em 0;padding:0 14px}
+details summary{cursor:pointer;padding:8px 0;font-weight:600}
+button,.btn{font:500 .85rem var(--sans);background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:5px 14px;cursor:pointer;color:var(--fg)}
+button:hover{background:var(--bd)}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+button.go:hover{filter:brightness(1.1);background:var(--acc)}
+.hint{font-size:.85rem;color:var(--muted)}
+.badge{display:inline-block;font-size:.75rem;font-weight:500;padding:1px 9px;border:1px solid var(--bd);border-radius:999px;background:var(--bg2);color:var(--muted);margin-left:4px;vertical-align:middle}
+.badge.g{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)}
+.badge.p{background:var(--pur-bg);border-color:color-mix(in srgb,var(--pur) 40%,transparent);color:var(--pur)}
+.badge.y{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 40%,transparent);color:var(--warn)}
+
+/* editor + terminal */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.wrap{flex-direction:column;gap:0;padding:0 14px}
+ .side{flex:none;position:static;max-height:none;padding:14px 0 0;border-bottom:1px solid var(--bd)}
+ .side ul{display:flex;flex-wrap:wrap;gap:0 6px}.side li a{border-left:0;border-radius:6px}.side h5{width:100%}}
+textarea.ed{width:100%;min-height:270px;border:1px solid var(--bd);border-radius:6px;padding:10px;resize:vertical;tab-size:4;background:var(--bg);color:var(--fg);line-height:1.5}
+textarea.ed:focus,input.q:focus,input.filter:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.status{font-size:.85rem;margin:6px 0}.status .err{color:var(--bad)}.status .ok{color:var(--ok)}
+input.q,input.filter{width:100%;border:1px solid var(--bd);border-radius:6px;padding:7px 10px;background:var(--bg);color:var(--fg)}
+input.filter{width:280px;max-width:100%;font:inherit;font-size:.9rem}
+.term{background:#0d1117;color:#e6edf3;border-radius:6px;min-height:130px;max-height:400px;overflow:auto;padding:10px 14px;line-height:1.5;white-space:pre-wrap}
+.term .qq{color:#79c0ff}.term .rr{color:#e6edf3}.term .ee{color:#ff7b72}.term .mm{color:#8b949e}
+.sug{margin:6px 0;font-size:.85rem}.sug button{margin:0 4px 4px 0;font-family:var(--mono);font-size:.78rem;padding:2px 8px}
+textarea.pred{min-height:52px;margin:4px 0}
+table.fill td[contenteditable]{min-width:90px;background:var(--bg)}
+.quiz .q{margin:1em 0;padding:8px 16px;border:1px solid var(--bd);border-radius:6px}
+.quiz .ans{display:none;margin-top:8px}.quiz .ans.on{display:block}
+footer.f{max-width:1200px;margin:32px auto 0;padding:16px 20px 28px;border-top:1px solid var(--bd);font-size:.8rem;color:var(--muted)}
+
+table.appmeta{font-size:.88rem;margin:.6em 0 0}table.appmeta th{width:120px;white-space:nowrap}
+.aut{margin-left:12px;color:var(--muted);letter-spacing:1px}
+
+
+/* Adaptare la modelul Laboratorului 1; păstrează tab-uri, bară laterală și panouri. */
+:root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--bg2:#f6f8fa;--bd:#d1d9e0;--acc:#0969da;--acc-bg:#ddf4ff}
+body{font:14.5px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1260px;gap:32px}.content-main{flex:1;min-width:0;max-width:920px;padding:27px 0}
+.doc-header h1{font-size:2rem;margin:.5rem 0}.doc-header p{margin:0 0 18px;color:var(--muted)}
+.micro{font-size:.76rem;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.side-note{border-top:1px solid var(--bd);padding:12px 10px;color:var(--muted);font-size:.82rem;margin-top:18px}
+.main-tabs{margin-top:22px}.tabs button[data-tab="inscriere"]{color:var(--acc);font-weight:650}
+.pane{display:none;padding-top:14px}.pane.on{display:block}.project-pane{max-width:920px}
+.project-pane.panel,.panel{box-shadow:none;padding:0;border:0;border-radius:0;margin:0;background:transparent}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}
+.action-choice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;min-height:220px;padding:20px;gap:13px;cursor:pointer;font:inherit}
+.action-choice:hover,.action-choice:focus-visible{background:var(--bg2);border-color:var(--acc)}.action-choice strong{font-size:1.28rem}.action-choice span:nth-of-type(2){color:var(--muted)}.action-choice em{font-weight:700;font-style:normal;color:var(--acc);margin-top:auto}
+.action-number{color:var(--muted);font:.75rem var(--mono);letter-spacing:.06em}
+.note{margin:20px 0;background:var(--acc-bg);padding:12px 16px;border:1px solid var(--bd);border-left:3px solid var(--acc);border-radius:5px}
+.part{border-left:3px solid var(--bd);margin:18px 0;padding-left:17px}
+.section-links,.two-ways,.topbar,.intro,.flow-hint,.view-header{display:none}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.button{background:var(--acc);border-radius:6px;color:#fff;padding:7px 13px}.button.light{background:var(--bg2);border:1px solid var(--bd);color:var(--acc)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}input,select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:8px 10px;width:100%;font:inherit}
+button:not(.action-choice):not(.main-tabs button){border-radius:6px} .steps-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 18px}.steps-strip>div{border:1px solid var(--bd);padding:12px;background:var(--bg2);border-radius:6px}
+.banner{background:var(--bg2);color:var(--muted);padding:10px 12px;border-left:3px solid var(--bd)}.callout{border:1px solid var(--bd);padding:12px;background:var(--bg2);border-radius:6px}
+.project-pane h2{font:600 1.5rem/1.3 var(--sans);color:var(--fg);margin:14px 0 18px;border-bottom:1px solid var(--bd)}
+.project-pane h3{color:var(--fg)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--bd);padding:7px 10px}th{background:var(--bg2)}
+@media(max-width:900px){.wrap{flex-direction:column;gap:0;padding:0 15px}.content-main{padding:18px 0}.side{position:static;max-height:none;flex:none;border-bottom:1px solid var(--bd);padding:12px 0}.side ul{display:flex;flex-wrap:wrap;gap:4px}.side li a{border:0}.side h5{margin-top:8px}.side-note{display:none}}
+@media(max-width:650px){.action-grid,.columns,.steps-strip{grid-template-columns:1fr}.action-choice{min-height:155px}.main-tabs button{font-size:.82rem;padding:8px}.doc-header h1{font-size:1.68rem}}
+
+
+/* Ediția de publicare GitHub — toate stilurile esențiale sunt incluse în pagină. */
+.main-tabs{background:var(--bg);position:sticky;top:0;z-index:5}
+.doc-header{border-bottom:1px solid var(--bd);padding-bottom:18px;margin-bottom:12px}
+#start .action-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0}
+#start .action-choice{width:100%;min-height:180px;padding:26px 30px;text-align:left;display:grid;grid-template-columns:70px minmax(0,1fr) 32px;column-gap:20px;align-items:center;align-content:center;border:1px solid var(--bd);border-radius:8px;background:var(--bg);box-shadow:none;cursor:pointer}
+#start .action-choice:hover,#start .action-choice:focus-visible{background:var(--bg2);border-color:var(--acc);outline-offset:3px}
+#start .action-number{grid-column:1;grid-row:1 / span 3;align-self:start;display:block;font:600 1.65rem var(--mono);letter-spacing:-.04em;color:var(--acc);font-size:0}
+#start .action-choice:first-child .action-number:before{content:'01';font-size:2rem}
+#start .action-choice:nth-child(2) .action-number:before{content:'02';font-size:2rem}
+#start .action-choice strong{grid-column:2;grid-row:1;font-size:1.55rem;font-weight:650;line-height:1.3}
+#start .action-choice>span:nth-of-type(2){grid-column:2;grid-row:2;color:var(--muted);max-width:65ch;margin-top:8px;font-size:1rem}
+#start .action-choice em{grid-column:2;grid-row:3;color:var(--acc);font-size:.95rem;font-style:normal;font-weight:650;margin-top:12px}
+#start .action-choice:after{content:'→';grid-column:3;grid-row:1 / span 3;font:400 1.55rem var(--sans);color:var(--acc);align-self:center}
+#start>.note{margin-top:24px}
+.version-indicator{border-bottom:1px solid var(--bd);color:var(--muted);font:500 .72rem var(--mono);letter-spacing:.03em;padding:8px 0 10px;margin-bottom:12px}
+@media(max-width:650px){#start .action-choice{grid-template-columns:40px 1fr 20px;column-gap:12px;min-height:160px;padding:18px 14px}#start .action-choice strong{font-size:1.2rem}#start .action-choice:first-child .action-number:before,#start .action-choice:nth-child(2) .action-number:before{font-size:1.45rem}}
+
+
+/* Exemplele orientative din secțiunea Cerințe */
+#cerinte details.so-example{margin:12px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);padding:0 15px}
+#cerinte details.so-example summary{padding:12px 0;color:var(--fg);font-size:.98rem;line-height:1.55}
+#cerinte details.so-example[open]{padding-bottom:14px}
+#cerinte details.so-example[open] summary{color:var(--acc);border-bottom:1px solid var(--bd);margin-bottom:12px}
+#cerinte details.so-example p{line-height:1.7}
+#cerinte details.so-example pre{white-space:pre;overflow-x:auto;font-size:.86rem}
+#cerinte details.so-example table{margin:10px 0}
+
+/* Cuprins explicativ și fișe HOME — SO */
+#cuprins .part{margin:18px 0 24px}
+#cuprins .toc-chapter{margin:16px 0 22px;padding:0 0 4px;border-bottom:1px solid var(--bd)}
+#cuprins .toc-chapter h4{font-size:1.04rem;margin:10px 0}
+#cuprins .toc-item{margin:12px 0;padding:12px 15px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+#cuprins .toc-heading{font-weight:650;color:var(--fg)}
+#cuprins .toc-item p{margin:6px 0;line-height:1.65}
+#cuprins .toc-output{font-size:.89rem;color:var(--muted)}
+#cerinte .doc-example{border:1px solid var(--bd);border-radius:8px;padding:16px;margin:15px 0;background:var(--bg2)}
+#cerinte .doc-example h4{margin-top:0}
+#cerinte .home-project summary{display:flex;flex-direction:column;gap:3px;cursor:pointer}
+#cerinte .home-short{color:var(--muted);font-size:.83rem;font-weight:400}
+#cerinte .home-inner h4{font-size:.85rem;color:var(--acc);text-transform:uppercase;letter-spacing:.045em;margin:19px 0 6px}
+#cerinte .home-inner p,#cerinte .home-inner li{line-height:1.7}
+#cerinte .home-attributes{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 18px}
+#cerinte .home-attributes span{font-size:.75rem;border:1px solid var(--bd);background:var(--bg2);border-radius:14px;padding:2px 9px}
+#cerinte .home-io{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cerinte .home-io>div{border:1px solid var(--bd);border-radius:7px;padding:3px 12px 12px;background:var(--bg2)}
+#cerinte .home-demo{border:1px solid var(--bd);padding:12px 14px;border-radius:7px;background:var(--bg2);overflow-x:auto}
+#cerinte .home-demo pre{background:var(--bg);margin:7px 0 14px}
+#cerinte .home-demo table{background:var(--bg)}
+#cerinte .home-project table{width:100%}
+@media(max-width:650px){#cerinte .home-io{grid-template-columns:1fr}#cuprins .toc-item{padding:10px}}
+
+/* Modele concise: cerință, livrabile, exemplu. */
+.simple-model{border-left:3px solid var(--acc);padding:10px 14px;margin:12px 0;background:var(--bg2);border-radius:6px}
+.simple-model h4{margin:0 0 8px;font-size:1rem}
+.simple-model p,.simple-sample p{margin:7px 0}
+.simple-sample{margin-top:10px;padding:11px 13px;border:1px solid var(--bd);background:var(--bg);border-radius:7px}
+.simple-sample pre{white-space:pre;overflow-x:auto;font-size:.84rem;margin:10px 0}
+.simple-sample table{font-size:.87rem;width:100%;margin:9px 0}
+.simple-sample th,.simple-sample td{padding:7px 9px}
+#cuprins .toc-item .simple-model{margin-top:10px}
+@media(max-width:600px){.simple-model,.simple-sample{padding:9px}}
+
+/* Fișe explicative pentru exemplificări și aplicațiile proiectului */
+.guide-model {border:1px solid var(--bd,#d1d9e0);border-radius:9px;padding:18px 20px;margin:14px 0 20px;background:var(--bg,#fff)}
+.guide-model h5 {font-size:1.04rem;line-height:1.4;margin:0 0 14px;font-weight:650;color:var(--fg,#1f2328)}
+.guide-section {margin:14px 0 0}
+.guide-kicker {font-size:.77rem;letter-spacing:.045em;font-weight:750;color:var(--acc,#0969da);margin:0 0 7px;text-transform:uppercase}
+.guide-model p {line-height:1.72;margin:5px 0 11px;max-width:none}
+.deliver-box {border:1px solid var(--bd,#d1d9e0);border-left:4px solid var(--acc,#0969da);background:var(--bg2,#f6f8fa);border-radius:6px;padding:13px 15px;margin-top:15px}
+.deliver-box p {margin:0}
+.deliver-box strong {font-weight:750;color:var(--fg,#1f2328)}
+.complete-code {border:1px solid var(--bd,#d1d9e0);border-radius:7px;overflow:hidden;margin:12px 0}
+.complete-code-head {background:var(--bg2,#f6f8fa);border-bottom:1px solid var(--bd,#d1d9e0);padding:8px 12px;font-weight:650;font-size:.84rem}
+.complete-code pre {border:0;border-radius:0;margin:0;max-height:520px;overflow:auto;padding:14px;font-size:.86rem;line-height:1.6}
+.complete-code pre code {background:transparent;padding:0;white-space:pre;font:inherit}
+.guide-after {background:var(--bg2,#f6f8fa);border-radius:5px;padding:10px 12px}
+@media (max-width:640px) {.guide-model {padding:13px}.complete-code pre {font-size:.77rem}}
+
+
+/* Cuprins condensat și modele extensibile — versiune pentru studenți */
+#cuprins .part{margin:18px 0 21px}
+#cuprins .part>h3{margin:20px 0 9px}
+#cuprins .toc-chapter-accordion,#cuprins .toc-item-accordion,
+#cerinte details.so-accordion{border:1px solid var(--bd);background:var(--bg);border-radius:8px;margin:9px 0;padding:0 14px}
+#cuprins .toc-chapter-accordion>summary{font-size:1.04rem;font-weight:650;padding:13px 2px;cursor:pointer}
+#cuprins .toc-item-accordion{margin:8px 0 10px;background:var(--bg2)}
+#cuprins .toc-item-accordion>summary{font-size:.94rem;font-weight:600;cursor:pointer;padding:9px 2px}
+#cuprins .toc-item-accordion p{line-height:1.65;margin:5px 0 9px}
+#cuprins .toc-item-accordion .toc-output{padding-bottom:8px}
+#cuprins .toc-ref{display:inline-block;margin:2px 0 12px;font-weight:600}
+#cerinte details.so-accordion summary{font-weight:650;cursor:pointer;padding:13px 2px}
+#cerinte details.so-accordion[open]{padding-bottom:14px}
+#cerinte details.so-accordion[open]>summary{border-bottom:1px solid var(--bd);margin-bottom:13px}
+#cerinte .so-model-content h4{font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin:18px 0 7px}
+#cerinte .so-model-content p{margin:6px 0 13px;line-height:1.75}
+#cerinte table.so-deliver-table{width:100%;margin:8px 0 14px;border-collapse:collapse}
+#cerinte table.so-deliver-table td:first-child{width:26%;font-weight:600}
+#cerinte .so-visual{border:1px solid var(--bd);border-radius:8px;padding:12px;margin:12px 0;background:var(--bg2)}
+#cerinte .so-visual svg{display:block;width:100%;height:auto;max-height:210px}
+#cerinte .so-visual svg text{font:600 16px system-ui,Arial,sans-serif;fill:var(--fg)}
+#cerinte .so-visual svg .diagram-small{font-size:13px;font-weight:400;fill:var(--muted)}
+#cerinte .so-visual svg .diagram-box{fill:var(--bg);stroke:var(--bd);stroke-width:1.6}
+#cerinte .so-visual svg .diagram-accent{fill:var(--acc-bg);stroke:var(--acc);stroke-width:1.6}
+#cerinte .so-visual svg .diagram-line{stroke:var(--acc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#cerinte .home-project{margin:10px 0}
+@media(max-width:600px){#cuprins .toc-chapter-accordion,#cuprins .toc-item-accordion,#cerinte details.so-accordion{padding:0 10px}#cerinte table.so-deliver-table{font-size:.85rem}}
+
+/* Exemple de livrabile din patru sisteme — panouri grafice demonstrative */
+.so-sample-intro{margin:12px 0;padding:12px 15px;border:1px solid var(--bd);background:var(--bg2);border-radius:8px}
+.so-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin:15px 0}
+.so-shot{border:1px solid var(--bd);border-radius:9px;background:var(--bg);overflow:hidden;margin:12px 0}
+.so-shot-label{padding:7px 12px;color:var(--muted);background:var(--bg2);border-bottom:1px solid var(--bd);font-size:.77rem;font-weight:650;letter-spacing:.025em}
+.so-shot-window{padding:14px;min-height:110px;font-size:.85rem}
+.so-shot-top{display:flex;align-items:center;gap:7px;padding:8px 11px;background:var(--bg2);border-bottom:1px solid var(--bd);font-weight:600;font-size:.82rem}
+.so-dots{display:inline-flex;gap:4px;margin-right:5px}.so-dots i{width:7px;height:7px;border-radius:50%;background:#a7b3bd;display:block}
+.so-shot table{font-size:.8rem;margin:0;width:100%}.so-shot th,.so-shot td{padding:5px 7px}
+.so-shot pre{border:0;border-radius:0;margin:0;max-height:none;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;background:#101b29;color:#e4edf9}
+.so-shot-android{max-width:330px;margin-left:auto;margin-right:auto;border:8px solid #293546;border-radius:26px;overflow:hidden;background:#fafafa;color:#20242a;min-height:240px}
+.so-shot-android .screen-top{background:#e8eef8;padding:15px 16px;font-weight:700}
+.so-shot-android .screen-row{border-bottom:1px solid #dfe3e8;padding:12px 16px;font-size:.85rem}
+.so-shot-android .screen-small{font-size:.76rem;color:#59636e}
+.so-shot svg{display:block;width:100%;height:auto;max-height:215px}
+.so-sample-deliveries th:first-child{width:27%}
+.so-evidence-note{font-size:.82rem;color:var(--muted);margin:7px 0 15px}
+.so-sample-conclusion{padding:10px 13px;border-left:3px solid var(--acc);background:var(--bg2);margin:12px 0;border-radius:5px}
+.so-example-heading{font-weight:700;letter-spacing:.015em;margin:19px 0 7px}
+@media(max-width:600px){.so-evidence{grid-template-columns:1fr}.so-sample-deliveries th:first-child{width:auto}}
+</style></head><body><div class="wrap"><aside aria-label="Navigare proiect" class="side"><div class="logo">SO · Proiect individual</div><h5>Orientare</h5><ul><li><a data-tab="start" href="#start">Prezentare</a></li><li><a data-tab="cuprins" href="#cuprins">Cuprins</a></li><li><a data-tab="cerinte" href="#cerinte">Cerințe și aplicații</a></li><li><a data-tab="sabloane" href="#sabloane">Documente Word</a></li><li><a data-tab="evaluare" href="#evaluare">Evaluare</a></li></ul><h5>Înscriere</h5><ul><li><a data-tab="inscriere" href="#inscriere">Alege tema</a></li></ul><div class="side-note">Informatică · Anii II și III<br/>2026–2027</div></aside><main class="content-main"><div class="version-indicator">INTERFAȚĂ PROIECT SO · EDIȚIA DOCUMENTAȚIE 2026–2027</div><div class="crumb">DMI Pitești › Sisteme de Operare › Proiect individual</div><header class="doc-header"><div class="micro">INFORMATICĂ · ANII II ȘI III · 2026–2027</div><h1>Proiect individual · Sisteme de Operare</h1><p>Documentația proiectului, aplicațiile obligatorii, alegerea temei și predarea în Moodle.</p></header><nav aria-label="Secțiuni principale" class="tabs main-tabs"><button data-tab="start" type="button">Prezentare</button><button data-tab="cuprins" type="button">Cuprins</button><button data-tab="cerinte" type="button">Cerințe</button><button data-tab="sabloane" type="button">Documente</button><button data-tab="evaluare" type="button">Evaluare</button><button data-tab="inscriere" type="button">Alege tema</button></nav><section class="pane on" id="start"><h2>Cum începi proiectul?</h2><p>Parcurge cerințele proiectului și apoi înregistrează sistemul de operare ales. Alege una dintre cele două secțiuni:</p><div class="action-grid"><button class="action-choice" data-tab="cuprins" type="button"><span class="action-number">01 / DOCUMENTARE</span><strong>Consultă proiectul</strong><span>Cuprins, arhitectură și mecanisme, simulările A1–A3, investigația A4, șabloanele Word și evaluarea.</span><em>Deschide cerințele →</em></button><button class="action-choice" data-tab="inscriere" type="button"><span class="action-number">02 / ÎNSCRIERE</span><strong>Alege tema</strong><span>Identificare după anul de studiu, nume și prenume. Rezervă sistemul, versiunea și ediția.</span><em>Deschide înscrierea →</em></button></div><div class="note"><strong>Important.</strong> Rezervarea temei se face aici, iar predarea PDF-ului și evaluarea se realizează în Moodle. Maximum trei studenți la aceeași temă în cadrul aceluiași an.</div></section><section class="pane project-pane" id="cuprins"><h2>Cuprinsul obligatoriu și conținutul fiecărei secțiuni</h2><p>Cuprinsul indică ce trebuie să conțină lucrarea. Deschideți un capitol pentru explicații; pentru exemplificările 5.2–8.2 și aplicațiile A1–A4, accesați fișele complete din „Cerințe”.</p><div class="part"><h3>Partea I. Prezentarea sistemului de operare</h3><details class="toc-item-accordion"><summary>1. Introducere și evoluție</summary><p>Prezentați sistemul de operare ales, dezvoltatorul, categoria (desktop, mobil, server etc.), publicul vizat și scopurile sale. Reconstituiți succint evoluția până la versiunea analizată, diferențiind familia de distribuție, versiune și ediție.</p><p class="toc-output"><b>De inclus:</b> Denumirea completă și versiunea exactă, date istorice relevante, o cronologie sau un tabel al versiunilor și sursele folosite.</p></details><details class="toc-item-accordion"><summary>2. Instalare și configurare</summary><p>Explicați cerințele hardware și software, modalitățile legale de obținere, pașii de instalare/activare și configurarea inițială. Pentru sisteme care nu permit instalare directă, descrieți procedura oficială sau configurația unui mediu de test compatibil.</p><p class="toc-output"><b>De inclus:</b> Tabel cu cerințe, pași numerotați, imagini ori capturi proprii dacă instalarea a fost realizată și precizarea a ceea ce a fost doar documentat.</p></details><details class="toc-item-accordion"><summary>3. Utilizare și aplicații încorporate</summary><p>Descrieți interfața, navigarea, gestionarea conturilor și a setărilor și minimum trei instrumente sau aplicații incluse. Arătați pentru ce activități concrete sunt potrivite.</p><p class="toc-output"><b>De inclus:</b> Capturi reprezentative ori imagini din documentația oficială atribuite, plus tabel «componentă – funcție – situație de utilizare». </p></details><details class="toc-item-accordion"><summary>4. Facilități și îmbunătățiri față de versiunea anterioară</summary><p>Identificați versiunea de referință și comparați schimbări documentate: interfață, funcționalități, securitate, administrare, compatibilitate ori performanță. Nu presupuneți că orice caracteristică a familiei este o noutate a versiunii alese.</p><p class="toc-output"><b>De inclus:</b> Tabel comparativ «versiune anterioară – versiune analizată – efect practic», cu surse verificabile.</p></details></div><div class="part"><h3>Partea a II-a. Arhitectura și mecanismele sistemului de operare ales</h3><details class="toc-chapter-accordion"><summary>5. Gestiunea proceselor și planificarea execuției</summary><details class="toc-item-accordion"><summary>5.1. Arhitectură, mecanisme și funcționare</summary><p>Prezentați modelul de proces/thread, crearea și terminarea proceselor, stările relevante și politica sau mecanismele de planificare documentate pentru sistemul ales.</p><p class="toc-output"><b>De inclus:</b> Terminologia exactă, schema componentelor și trimiteri la documentația versiunii.</p></details><details class="toc-item-accordion"><summary>5.2. Exemplificarea funcționării</summary><p>Cerința, livrabilele și exemplul complet sunt în secțiunea „Cerințe”.</p><a class="toc-ref" data-expand="ex-5-2" href="#cerinte">Deschide cerința și exemplul pentru 5.2</a></details><details class="toc-item-accordion"><summary>5.3. Simularea gestiunii proceselor și planificării (A1)</summary><p>Implementați ori investigați aplicația A1 pornind de la activitățile HOME, adaptată sistemului de operare ales. Detaliile și modelul sunt în „Cerințe”.</p><a class="toc-ref" data-expand="app-a1" href="#cerinte">Vezi aplicația A1 în Cerințe</a></details></details><details class="toc-chapter-accordion"><summary>6. Concurență, sincronizare și situații de impas</summary><details class="toc-item-accordion"><summary>6.1. Arhitectură, mecanisme și funcționare</summary><p>Explicați mecanismele disponibile în sistemul ales pentru thread-uri, execuție concurentă, excludere mutuală și coordonare. Precizați circumstanțele în care pot apărea blocări.</p><p class="toc-output"><b>De inclus:</b> Mecanisme și exemple specifice platformei; schemă a accesului la o resursă comună.</p></details><details class="toc-item-accordion"><summary>6.2. Exemplificarea funcționării</summary><p>Cerința, livrabilele și exemplul complet sunt în secțiunea „Cerințe”.</p><a class="toc-ref" data-expand="ex-6-2" href="#cerinte">Deschide cerința și exemplul pentru 6.2</a></details><details class="toc-item-accordion"><summary>6.3. Simularea sincronizării și a situațiilor de impas (A2)</summary><p>Implementați ori investigați aplicația A2 pornind de la activitățile HOME, adaptată sistemului de operare ales. Detaliile și modelul sunt în „Cerințe”.</p><a class="toc-ref" data-expand="app-a2" href="#cerinte">Vezi aplicația A2 în Cerințe</a></details></details><details class="toc-chapter-accordion"><summary>7. Gestiunea memoriei</summary><details class="toc-item-accordion"><summary>7.1. Arhitectură, mecanisme și funcționare</summary><p>Explicați spațiul de adrese al proceselor, memoria virtuală, paginarea/alocarea și mecanismele de protecție cunoscute pentru sistemul ales. Separați mecanismele documentate de presupuneri.</p><p class="toc-output"><b>De inclus:</b> Schemă de traducere sau alocare, termeni tehnici și referințe oficiale.</p></details><details class="toc-item-accordion"><summary>7.2. Exemplificarea funcționării</summary><p>Cerința, livrabilele și exemplul complet sunt în secțiunea „Cerințe”.</p><a class="toc-ref" data-expand="ex-7-2" href="#cerinte">Deschide cerința și exemplul pentru 7.2</a></details><details class="toc-item-accordion"><summary>7.3. Simularea gestiunii memoriei (A3)</summary><p>Implementați ori investigați aplicația A3 pornind de la activitățile HOME, adaptată sistemului de operare ales. Detaliile și modelul sunt în „Cerințe”.</p><a class="toc-ref" data-expand="app-a3" href="#cerinte">Vezi aplicația A3 în Cerințe</a></details></details><details class="toc-chapter-accordion"><summary>8. Sisteme de fișiere și gestiunea stocării</summary><details class="toc-item-accordion"><summary>8.1. Arhitectură, mecanisme și funcționare</summary><p>Identificați sistemele de fișiere suportate și pe cele folosite uzual, structura directoarelor, metadatele, permisiunile și mecanismele de stocare documentate pentru platforma aleasă.</p><p class="toc-output"><b>De inclus:</b> Tabel de caracteristici și schemă a organizării logice, cu surse.</p></details><details class="toc-item-accordion"><summary>8.2. Exemplificarea funcționării</summary><p>Cerința, livrabilele și exemplul complet sunt în secțiunea „Cerințe”.</p><a class="toc-ref" data-expand="ex-8-2" href="#cerinte">Deschide cerința și exemplul pentru 8.2</a></details></details></div><div class="part"><h3>Partea a III-a. Utilizarea practică și evaluarea sistemului de operare</h3><details class="toc-chapter-accordion"><summary>9. Evidența utilizării sistemului de operare ales</summary><details class="toc-item-accordion"><summary>9.1. Mediul de testare și modalitatea de acces</summary><p>Precizați dacă ați folosit instalare nativă, mașină virtuală, emulator, mediu Live, dispozitiv real sau acces autorizat la distanță. Documentați versiunea și limitele de acces.</p><p class="toc-output"><b>De inclus:</b> Tabel cu dispozitivul/VM, versiunea, configurația, metoda de acces și limitările.</p></details><details class="toc-item-accordion"><summary>9.2. Activități realizate și dovezi de utilizare</summary><p>Descrieți minimum trei activități efectuate direct: configurare, administrare, utilizarea unor instrumente sau operații cu fișiere. Distingeți capturile proprii de cele din surse.</p><p class="toc-output"><b>De inclus:</b> Jurnal succint «acțiune – instrument – rezultat – dovadă», cu capturi datate/contextualizate.</p></details><details class="toc-item-accordion"><summary>9.3. Investigarea proceselor reale din sistemul de operare ales (A4)</summary><p>Implementați ori investigați aplicația A4 pornind de la activitățile HOME, adaptată sistemului de operare ales. Detaliile și modelul sunt în „Cerințe”.</p><a class="toc-ref" data-expand="app-a4" href="#cerinte">Vezi aplicația A4 în Cerințe</a></details></details><details class="toc-chapter-accordion"><summary>10. Recomandări personale și concluzii</summary><details class="toc-item-accordion"><summary>10.1. Avantaje, dezavantaje și recomandări de utilizare</summary><p>Formulați o evaluare argumentată bazată pe documentare și pe utilizarea proprie, ținând seama de scenarii și categorii de utilizatori.</p><p class="toc-output"><b>De inclus:</b> Avantaje și limite justificate prin exemple, plus recomandări pentru cel puțin două contexte de utilizare.</p></details><details class="toc-item-accordion"><summary>10.2. Concluzii generale</summary><p>Sintetizați ce ați înțeles despre mecanisme, cum se raportează simulările la sistemul real și ce limite au avut testele. Evitați reluarea integrală a capitolelor.</p><p class="toc-output"><b>De inclus:</b> Concluzie integratoare, observații proprii și limitele investigației.</p></details></details></div><div class="part"><h3>Bibliografie și anexe</h3><details class="toc-item-accordion"><summary>Bibliografie</summary><p>Indicați toate sursele efectiv utilizate pentru fapte, comparații, imagini și mecanisme; preferați documentația producătorului și publicații tehnice.</p><p class="toc-output"><b>De inclus:</b> Referințe identificabile, citate consecvent în text.</p></details><details class="toc-item-accordion"><summary>Anexe</summary><p>Adăugați materiale care ar încărca inutil corpul lucrării și care sunt necesare pentru verificare.</p><p class="toc-output"><b>De inclus:</b> Codurile integrale C/Java (ori fișiere separate), capturi suplimentare, date de test și jurnale relevante.</p></details></div></section><section class="pane project-pane" id="cerinte"><h2>Cerințe de realizare și modele de predare</h2><p>Proiectul este individual. Se alege o versiune și o ediție precis identificată a sistemului de operare. Documentarea teoretică trebuie să privească <b>acea versiune</b>, iar rezultatele experimentale trebuie să fie proprii.</p><div class="note"><strong>Ce trebuie predat.</strong> Un PDF organizat conform cuprinsului, însoțit de codurile A1–A3 și dovezile experimentului A4. În exemplificări folosiți situații concrete și simple din sistemul ales.</div><h3>Cum redactați exemplificările și aplicațiile</h3><div class="note"><p><strong>Exemplificările (5.2, 6.2, 7.2, 8.2)</strong> prezintă un caz simplu din sistemul ales, cu rezultate explicate.</p><p><strong>Aplicațiile (A1–A4)</strong> conțin o implementare pornită de la laborator sau o investigație reală, cu rezultate proprii. Modelele de mai jos arată formatul așteptat; nu sunt cerințe de a utiliza obligatoriu Windows sau Ubuntu.</p></div><h3>Exemplificarea funcționării — 5.2, 6.2, 7.2 și 8.2</h3><p>Fiecare fișă conține cerința, un tabel al livrabilelor și un model complet de prezentare, realizat pentru un sistem diferit. Imaginile de interfață sunt ilustrative, cu date demonstrative, nu capturi autentice; în proiectul personal se folosesc capturi și valori proprii din sistemul ales.</p><details class="so-accordion" id="ex-5-2"><summary>5.2 · Procese — model complet Windows 11</summary><div class="so-model-content"><h4>Cerință</h4>
+<p>Alegeți o aplicație simplă din sistemul de operare studiat. Deschideți-o, identificați procesul corespunzător folosind un instrument al sistemului și observați ce se întâmplă când închideți aplicația. În proiect prezentați <strong>ce ați făcut, ce ați văzut și ce înseamnă rezultatul</strong>, fără să descrieți presupuneri despre mecanisme interne pe care nu le-ați verificat.</p>
+<h4>Livrabilele cerute</h4><div class="tw"><table class="so-sample-deliveries"><thead><tr><th>Livrabil</th><th>Conținut obligatoriu</th></tr></thead><tbody><tr><td>Captura 1</td><td>Aplicația deschisă și identificată în Task Manager / instrumentul echivalent.</td></tr><tr><td>Captura 2</td><td>Procesul și PID-ul vizibile în instrument.</td></tr><tr><td>Captura 3</td><td>Rezultatul după închiderea aplicației (proces absent ori alt rezultat explicat).</td></tr><tr><td>Tabel</td><td>Nume aplicație, proces, PID observat și rezultat după închidere.</td></tr><tr><td>Interpretare</td><td>Un paragraf despre ce este procesul și ce dovezi susțin observația.</td></tr></tbody></table></div>
+<h4>Exemplu complet de prezentare · Windows 11</h4>
+<p><strong>Situația:</strong> deschid Notepad, apoi Task Manager și aleg secțiunea <em>Details</em>. Identific procesul asociat aplicației și notez PID-ul. Închid Notepad și verific din nou lista. PID-ul este doar un exemplu: pe calculatorul fiecărui student va fi diferit.</p>
+<pre data-lang="powershell"><code>$p = Start-Process -FilePath notepad.exe -PassThru
+$p.Id
+Get-Process -Id $p.Id | Select-Object ProcessName, Id
+# După ce închideți fereastra Notepad:
+Get-Process -Id $p.Id -ErrorAction SilentlyContinue</code></pre><figure class="so-shot"><div class="so-shot-label">MODEL VIZUAL — DATE DEMONSTRATIVE, NU CAPTURĂ REALĂ</div><div class="so-shot-top"><span class="so-dots"><i></i><i></i><i></i></span>Windows 11 · Task Manager · Details</div><div class="so-shot-window"><div class="tw"><table class=""><thead><tr><th>Name</th><th>PID</th><th>Status</th></tr></thead><tbody><tr><td>notepad.exe</td><td>7420</td><td>Running</td></tr><tr><td>explorer.exe</td><td>3980</td><td>Running</td></tr></tbody></table></div></div><figcaption class="hint" style="padding:0 12px 10px">În proiect, înlocuiți această ilustrație cu o captură proprie a sistemului ales.</figcaption></figure><div class="tw"><table class=""><thead><tr><th>Moment</th><th>Observație demonstrativă</th></tr></thead><tbody><tr><td>Înainte de închidere</td><td>notepad.exe este activ, PID 7420.</td></tr><tr><td>După închidere</td><td>Procesul nu mai apare în lista verificată.</td></tr></tbody></table></div>
+<p class="so-sample-conclusion"><strong>Interpretare-model:</strong> la deschiderea aplicației, Windows gestionează un proces identificabil printr-un PID. După închiderea aplicației, procesul observat se poate termina; instrumentul de monitorizare permite verificarea acestui fapt. Capturile din lucrare vor conține valorile efectiv observate de student.</p>
+<p class="so-evidence-note">Modelul este potrivit și pentru alt sistem ales, folosind instrumentul său de monitorizare a proceselor.</p></div></details><details class="so-accordion" id="ex-6-2"><summary>6.2 · Sincronizare — model complet Ubuntu Linux</summary><div class="so-model-content"><h4>Cerință</h4>
+<p>Arătați într-un experiment simplu cum sistemul ales poate coordona două activități care folosesc aceeași resursă. Prezentați un caz cu acces exclusiv, astfel încât a doua activitate să intre în zona protejată numai după ce prima a ieșit. Explicați ce informație din rezultatul observat arată că accesul a fost coordonat.</p>
+<h4>Livrabilele cerute</h4><div class="tw"><table class="so-sample-deliveries"><thead><tr><th>Livrabil</th><th>Conținut obligatoriu</th></tr></thead><tbody><tr><td>Fișierul de experiment</td><td>Scriptul/comenzile complete folosite la test.</td></tr><tr><td>Captura 1</td><td>Două activități lansate asupra aceleiași resurse.</td></tr><tr><td>Captura 2</td><td>Rezultatul cronologic al intrării și ieșirii din secțiunea critică.</td></tr><tr><td>Schemă</td><td>P1 → resursă protejată → P2, cu indicarea ordinii.</td></tr><tr><td>Interpretare</td><td>Un paragraf despre rolul blocării și despre ce demonstrează experimentul.</td></tr></tbody></table></div>
+<h4>Exemplu complet de prezentare · Ubuntu Linux</h4>
+<p><strong>Situația:</strong> două procese Bash execută aceeași funcție și încearcă să utilizeze un fișier comun de blocare. Comanda <code>flock</code> asigură blocarea exclusivă cooperativă, astfel încât cele două procese nu trec simultan prin secțiunea protejată.</p>
+<pre data-lang="bash"><code>#!/usr/bin/env bash
+set -e
+
+lucreaza() {
+    nume="$1"
+    (
+        flock -x 9
+        echo "$nume: intră în secțiunea critică"
+        sleep 1
+        echo "$nume: iese din secțiunea critică"
+    ) 9&gt;./resursa.lock
+}
+
+lucreaza P1 &amp;
+sleep 0.2
+lucreaza P2 &amp;
+wait</code></pre>
+<p>Salvați ca <code>sincronizare.sh</code>, apoi executați <code>bash sincronizare.sh</code>. Fișierul <code>resursa.lock</code> este folosit doar pentru coordonarea proceselor; programul nu modifică fișiere personale.</p>
+<figure class="so-shot"><div class="so-shot-label">MODEL VIZUAL — DATE DEMONSTRATIVE, NU CAPTURĂ REALĂ</div><div class="so-shot-top"><span class="so-dots"><i></i><i></i><i></i></span>Ubuntu · Terminal</div><div class="so-shot-window"><pre data-lang="bash"><code>Terminal 1 / 2 — jurnal demonstrativ
+P1: intră în secțiunea critică
+P1: iese din secțiunea critică
+P2: intră în secțiunea critică
+P2: iese din secțiunea critică</code></pre></div><figcaption class="hint" style="padding:0 12px 10px">În proiect, înlocuiți această ilustrație cu o captură proprie a sistemului ales.</figcaption></figure>
+<figure class="so-shot"><div class="so-shot-label">SCHEMĂ ILUSTRATIVĂ A EXCLUSIVITĂȚII</div><svg aria-label="Două procese intră succesiv în secțiunea critică" role="img" viewbox="0 0 650 135" xmlns="http://www.w3.org/2000/svg"><rect fill="#dbeafe" height="42" rx="8" stroke="#719dd0" width="155" x="30" y="17"></rect><text fill="#15375d" font-size="16" text-anchor="middle" x="107" y="43">P1: deține blocarea</text><rect fill="#e2f5e8" height="42" rx="8" stroke="#78a889" width="175" x="237" y="17"></rect><text fill="#1d5431" font-size="16" text-anchor="middle" x="324" y="43">P1: eliberează</text><rect fill="#dbeafe" height="42" rx="8" stroke="#719dd0" width="157" x="463" y="17"></rect><text fill="#15375d" font-size="16" text-anchor="middle" x="541" y="43">P2: intră</text><path d="M185 38 H232 M412 38 H457" stroke="currentColor" stroke-width="2"></path><path d="M228 32 L236 38 L228 44 M453 32 L461 38 L453 44" fill="none" stroke="currentColor" stroke-width="2"></path><text fill="currentColor" font-size="15" text-anchor="middle" x="325" y="100">Ordine: P1 intră → P1 iese → P2 intră → P2 iese</text></svg><figcaption class="hint" style="padding:0 12px 10px">Schemă de principiu; nu este o captură a kernelului.</figcaption></figure>
+<p class="so-sample-conclusion"><strong>Interpretare-model:</strong> ordinea mesajelor arată că un singur proces se află în secțiunea protejată la un moment dat. <code>flock</code> oferă aici un mecanism de blocare a fișierului, folosit cooperativ de procesele participante; exemplul nu demonstrează absența tuturor condițiilor de cursă dintr-un program real.</p></div></details><details class="so-accordion" id="ex-7-2"><summary>7.2 · Memorie — model complet macOS</summary><div class="so-model-content"><h4>Cerință</h4>
+<p>Alegeți o aplicație în execuție pe sistemul analizat și folosiți instrumentul de monitorizare pentru a observa memoria raportată. Prezentați numele aplicației, valoarea unui indicator de memorie și sensul acelui indicator. Explicați de ce valoarea observată nu trebuie confundată automat cu întreaga memorie RAM a calculatorului.</p>
+<h4>Livrabilele cerute</h4><div class="tw"><table class="so-sample-deliveries"><thead><tr><th>Livrabil</th><th>Conținut obligatoriu</th></tr></thead><tbody><tr><td>Captura 1</td><td>Aplicația selectată în instrumentul de monitorizare.</td></tr><tr><td>Captura 2</td><td>Coloana / panoul cu memoria raportată pentru proces.</td></tr><tr><td>Tabel</td><td>Aplicație, indicator, valoare și unitate.</td></tr><tr><td>Explicație</td><td>Semnificația indicatorului și limita observației.</td></tr></tbody></table></div>
+<h4>Exemplu complet de prezentare · macOS</h4>
+<p><strong>Situația:</strong> deschid aplicația TextEdit, apoi <em>Activity Monitor → Memory</em>. Identific TextEdit în listă și citesc valoarea din coloana <em>Memory</em>. Notez rezultatul și realizez două capturi: aplicația deschisă și rândul ei în Activity Monitor.</p>
+<figure class="so-shot"><div class="so-shot-label">MODEL VIZUAL — DATE DEMONSTRATIVE, NU CAPTURĂ REALĂ</div><div class="so-shot-top"><span class="so-dots"><i></i><i></i><i></i></span>macOS · Activity Monitor · Memory</div><div class="so-shot-window"><div class="tw"><table class=""><thead><tr><th>Process Name</th><th>Memory</th></tr></thead><tbody><tr><td>TextEdit</td><td>84 MB</td></tr><tr><td>Finder</td><td>96 MB</td></tr><tr><td>Safari</td><td>510 MB</td></tr></tbody></table></div></div><figcaption class="hint" style="padding:0 12px 10px">În proiect, înlocuiți această ilustrație cu o captură proprie a sistemului ales.</figcaption></figure><div class="tw"><table class=""><thead><tr><th>Aplicație</th><th>Indicator</th><th>Valoare demonstrativă</th><th>Unitate</th></tr></thead><tbody><tr><td>TextEdit</td><td>Memory</td><td>84</td><td>MB</td></tr></tbody></table></div>
+<p class="so-sample-conclusion"><strong>Interpretare-model:</strong> Activity Monitor raportează utilizarea memoriei de către procese. Valoarea afișată pentru TextEdit reprezintă un indicator raportat de instrument pentru acea aplicație, nu memoria RAM totală a sistemului. În PDF se introduce valoarea proprie și se precizează versiunea macOS.</p>
+<p class="so-evidence-note">Nu este necesar cod pentru acest exemplu: observarea și explicarea unei informații reale din sistem sunt livrabilele urmărite.</p></div></details><details class="so-accordion" id="ex-8-2"><summary>8.2 · Fișiere — model complet Android</summary><div class="so-model-content"><h4>Cerință</h4>
+<p>Alegeți un fișier pe care îl puteți accesa din sistemul analizat, localizați-l în aplicația de gestionare a fișierelor și consultați informațiile disponibile despre el. Prezentați locul unde se află, dimensiunea și o altă proprietate disponibilă, de exemplu data modificării. Explicați pe scurt diferența dintre conținutul fișierului și informațiile păstrate despre acesta.</p>
+<h4>Livrabilele cerute</h4><div class="tw"><table class="so-sample-deliveries"><thead><tr><th>Livrabil</th><th>Conținut obligatoriu</th></tr></thead><tbody><tr><td>Captura 1</td><td>Fișierul afișat în aplicația de gestionare a fișierelor.</td></tr><tr><td>Captura 2</td><td>Ecranul cu informații/proprietăți despre fișier.</td></tr><tr><td>Tabel</td><td>Numele fișierului, locația, dimensiunea și data modificării, dacă sunt disponibile.</td></tr><tr><td>Explicație</td><td>Rolul locației și al metadatelor, cu delimitarea față de conținut.</td></tr></tbody></table></div>
+<h4>Exemplu complet de prezentare · Android</h4>
+<p><strong>Situația:</strong> pe un telefon Android deschid <em>Files by Google</em>, găsesc un fișier PDF salvat anterior în <em>Downloads</em>, apoi folosesc meniul de informații al fișierului. Notez dimensiunea, locația și data modificării (acolo unde aplicația le afișează). Denumirile exacte ale comenzilor pot varia.</p>
+<figure class="so-shot"><div class="so-shot-label">MODEL VIZUAL — DATE DEMONSTRATIVE, NU CAPTURĂ REALĂ</div><div class="so-shot-window"><div class="so-shot-android"><div class="screen-top">Files by Google<br/><span class="screen-small">Informații despre fișier</span></div><div class="screen-row"><strong>material-so.pdf</strong><br/><span class="screen-small">Document PDF</span></div><div class="screen-row">Locație<br/><strong>Downloads</strong></div><div class="screen-row">Dimensiune<br/><strong>128 KB</strong></div><div class="screen-row">Modificat<br/><strong>11 decembrie 2026</strong></div></div></div><figcaption class="hint" style="padding:0 12px 10px">Aspect ilustrativ. Meniurile și câmpurile pot diferi între versiunile Android și aplicațiile de fișiere. Folosiți capturi proprii.</figcaption></figure><div class="tw"><table class=""><thead><tr><th>Proprietate</th><th>Valoare demonstrativă</th></tr></thead><tbody><tr><td>Nume</td><td>material-so.pdf</td></tr><tr><td>Locație</td><td>Downloads</td></tr><tr><td>Dimensiune</td><td>128 KB</td></tr><tr><td>Ultima modificare</td><td>11.12.2026</td></tr></tbody></table></div>
+<p class="so-sample-conclusion"><strong>Interpretare-model:</strong> conținutul fișierului PDF este diferit de metadatele sale. Locația arată unde îl găsim, dimensiunea arată spațiul ocupat raportat de aplicație, iar data modificării indică o informație temporală despre fișier. Studentul va utiliza proprietățile efectiv afișate pe propriul telefon.</p>
+<p class="so-evidence-note">Nu sunt necesare privilegii root, cod sau acces la directoare de sistem. Folosiți un fișier propriu, fără date personale sensibile.</p></div></details><h3>A1–A4 — aplicații HOME adaptate sistemului de operare ales</h3><p><b>Principiul proiectului:</b> porniți de la o aplicație HOME sau de la un mecanism implementat și studiat în laborator, apoi îl <b>adaptați la sistemul de operare și versiunea aleasă</b>. Nu este suficientă reluarea codului și a rezultatelor de laborator. În PDF se explică explicit: ce a fost reutilizat din HOME, ce s-a modificat, de ce adaptarea este relevantă pentru sistemul ales, ce rezultate au fost obținute și ce diferențe există între modelul C/Java și mecanismele reale. Pentru A4, adaptarea înseamnă investigație efectivă pe platforma aleasă, nu simulare.</p><details class="so-example home-project" id="app-a1"><summary><strong>A1 — Planificarea proceselor</strong><span class="home-short">Cerință · Livrabile · Exemplu complet</span></summary><div class="guide-model"><h5>A1 · Un simulator FCFS adaptat la sistemul ales</h5><section class="guide-section"><div class="guide-kicker">CERINȚĂ</div><p>Porniți de la o aplicație HOME de planificare și realizați o versiune executabilă, în C sau Java, care primește date despre procese și calculează ordinea execuției conform politicii modelate. Folosiți rezultatul pentru a explica o noțiune studiată la laborator, apoi comparați pe scurt modelul cu mecanismele documentate pentru sistemul și versiunea pe care le-ați ales.</p></section><section class="deliver-box"><div class="guide-kicker">CE TREBUIE SĂ APARĂ ÎN PROIECT · LIVRABILE</div><div class="tw"><table class="so-deliver-table"><thead><tr><th>Livrabil</th><th>Ce introduceți în proiect</th></tr></thead><tbody><tr><td>Sursă</td><td>Fișierul C sau Java complet și executabil.</td></tr><tr><td>Teste</td><td>Două seturi de date și rezultatele corespunzătoare.</td></tr><tr><td>Reprezentare</td><td>Ordinea execuției, intervale și diagrama Gantt.</td></tr><tr><td>Interpretare</td><td>Comparație cu mecanismele sistemului ales și limitele simulatorului.</td></tr></tbody></table></div></section><section class="guide-section"><div class="guide-kicker">EXEMPLU CLAR</div><p>Modelul Java de mai jos citește trei procese, presupune că toate au sosit la momentul 0 și le execută în ordinea introdusă. Exemplul este potrivit ca bază de pornire, dar proiectul studentului trebuie să se raporteze explicit la sistemul ales.</p><div class="complete-code"><div class="complete-code-head">Cod complet · Java · FCFS.java</div><pre><code>import java.util.Scanner;
+
+public class FCFS {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Numar procese: ");
+        int n = sc.nextInt();
+        if (n &lt;= 0) {
+            System.out.println("Numar invalid.");
+            sc.close();
+            return;
+        }
+        int[] durata = new int[n];
+        for (int i = 0; i &lt; n; i++) {
+            System.out.print("Durata P" + (i + 1) + ": ");
+            durata[i] = sc.nextInt();
+            if (durata[i] &lt; 0) {
+                System.out.println("Durata invalida.");
+                sc.close();
+                return;
+            }
+        }
+        int timp = 0;
+        for (int i = 0; i &lt; n; i++) {
+            System.out.println("P" + (i + 1) + ": " + timp
+                               + " - " + (timp + durata[i]));
+            timp += durata[i];
+        }
+        sc.close();
+    }
+}</code></pre></div><p class="guide-after">Pentru duratele 3, 2 și 4, rezultatul este <code>P1: 0 - 3</code>, <code>P2: 3 - 5</code>, <code>P3: 5 - 9</code>. Compilați cu <code>javac FCFS.java</code> și rulați cu <code>java FCFS</code>. Programul este un <strong>simulator FCFS simplificat</strong>, nu planificatorul propriu-zis al Windows sau Linux.</p></section></div></details><details class="so-example home-project" id="app-a2"><summary><strong>A2 — Sincronizare și impas</strong><span class="home-short">Cerință · Livrabile · Exemplu complet</span></summary><div class="guide-model"><h5>A2 · Acces concurent și sincronizare</h5><section class="guide-section"><div class="guide-kicker">CERINȚĂ</div><p>Porniți de la o aplicație HOME cu thread-uri și o resursă partajată. Implementați un program care efectuează actualizări concurente și permite explicarea diferenței dintre accesul neprotejat și cel sincronizat. În aceeași secțiune prezentați separat, printr-o schemă simplă, un caz de posibil impas: două activități dețin resurse diferite și fiecare așteaptă resursa celeilalte. Raportați aceste concepte la sistemul ales.</p></section><section class="deliver-box"><div class="guide-kicker">CE TREBUIE SĂ APARĂ ÎN PROIECT · LIVRABILE</div><div class="tw"><table class="so-deliver-table"><thead><tr><th>Livrabil</th><th>Ce introduceți în proiect</th></tr></thead><tbody><tr><td>Sursă</td><td>Codul C sau Java complet și executabil.</td></tr><tr><td>Rezultate</td><td>O rulare sincronizată și o explicație a variantei nesincronizate.</td></tr><tr><td>Impas</td><td>Schemă cu două activități și două resurse.</td></tr><tr><td>Interpretare</td><td>Mecanisme relevante din sistemul ales și limitele modelului.</td></tr></tbody></table></div></section><section class="guide-section"><div class="guide-kicker">EXEMPLU CLAR</div><p>Programul Java complet de mai jos creează două thread-uri care incrementează un contor comun. Metoda <code>synchronized</code> protejează operația de incrementare. Pentru impas desenați separat: T1 deține R1 și cere R2, în timp ce T2 deține R2 și cere R1.</p><div class="complete-code"><div class="complete-code-head">Cod complet · Java · ContorPartajat.java</div><pre><code>public class ContorPartajat {
+    private static int contor = 0;
+
+    private static synchronized void increment() {
+        contor++;
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Runnable lucru = () -&gt; {
+            for (int i = 0; i &lt; 1000; i++) {
+                increment();
+            }
+        };
+
+        Thread t1 = new Thread(lucru);
+        Thread t2 = new Thread(lucru);
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("Contor final: " + contor);
+    }
+}</code></pre></div><p class="guide-after">După <code>javac ContorPartajat.java</code> și <code>java ContorPartajat</code>, se afișează <code>Contor final: 2000</code>. Pentru comparație puteți elimina temporar <code>synchronized</code> și repeta execuția: un rezultat mai mic este posibil, dar <strong>nu este garantat la fiecare rulare</strong>. Acesta este un exemplu de sincronizare Java, nu implementarea internă a unui mutex al sistemului ales.</p></section></div></details><details class="so-example home-project" id="app-a3"><summary><strong>A3 — Gestiunea memoriei</strong><span class="home-short">Cerință · Livrabile · Exemplu complet</span></summary><div class="guide-model"><h5>A3 · Simularea înlocuirii paginilor</h5><section class="guide-section"><div class="guide-kicker">CERINȚĂ</div><p>Porniți de la un model de gestiune a memoriei studiat la laborator și realizați în C sau Java un program care simulează accesarea unei secvențe de pagini într-un număr limitat de cadre. Explicați ce reprezintă un page fault în model și comparați principial această reprezentare cu mecanismele reale de memorie virtuală ale sistemului ales.</p></section><section class="deliver-box"><div class="guide-kicker">CE TREBUIE SĂ APARĂ ÎN PROIECT · LIVRABILE</div><div class="tw"><table class="so-deliver-table"><thead><tr><th>Livrabil</th><th>Ce introduceți în proiect</th></tr></thead><tbody><tr><td>Sursă</td><td>Codul C sau Java complet și executabil.</td></tr><tr><td>Date de intrare</td><td>Secvență de pagini și număr de cadre.</td></tr><tr><td>Teste</td><td>Două execuții distincte și numărul faulturilor.</td></tr><tr><td>Interpretare</td><td>Explicația diferenței dintre model și memoria reală a SO.</td></tr></tbody></table></div></section><section class="guide-section"><div class="guide-kicker">EXEMPLU CLAR</div><p>Exemplul Java implementează FIFO pentru trei cadre. Pentru secvența <code>1 2 3 1 4 2 5</code>, înlocuirea urmează ordinea încărcării paginilor și produce cinci faulturi.</p><div class="complete-code"><div class="complete-code-head">Cod complet · Java · FIFO.java</div><pre><code>import java.util.Scanner;
+
+public class FIFO {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Numar cadre: ");
+        int k = sc.nextInt();
+        System.out.print("Numar referinte: ");
+        int n = sc.nextInt();
+        if (k &lt;= 0 || n &lt;= 0) {
+            System.out.println("Date invalide.");
+            sc.close();
+            return;
+        }
+        int[] cadre = new int[k];
+        boolean[] ocupat = new boolean[k];
+        int urmator = 0;
+        int faulturi = 0;
+        for (int i = 0; i &lt; n; i++) {
+            System.out.print("Pagina " + (i + 1) + ": ");
+            int pagina = sc.nextInt();
+            boolean gasita = false;
+            for (int j = 0; j &lt; k; j++) {
+                if (ocupat[j] &amp;&amp; cadre[j] == pagina) {
+                    gasita = true;
+                }
+            }
+            if (!gasita) {
+                cadre[urmator] = pagina;
+                ocupat[urmator] = true;
+                urmator = (urmator + 1) % k;
+                faulturi++;
+            }
+            System.out.println(gasita ? "Hit" : "Fault");
+        }
+        System.out.println("Faulturi: " + faulturi);
+        sc.close();
+    }
+}</code></pre></div><p class="guide-after">Rulați cu <code>javac FIFO.java</code> și <code>java FIFO</code>, introduceți trei cadre și șapte referințe: 1, 2, 3, 1, 4, 2, 5. Rezultatul este <code>Faulturi: 5</code>. Acest număr descrie modelul didactic, nu faulturile măsurate efectiv în Windows sau Linux.</p></section></div></details><details class="so-example home-project" id="app-a4"><summary><strong>A4 — Investigarea proceselor reale</strong><span class="home-short">Cerință · Livrabile · Exemplu complet</span></summary><div class="guide-model"><h5>A4 · Investigarea unui proces real</h5><section class="guide-section"><div class="guide-kicker">CERINȚĂ</div><p>Porniți o aplicație sau o comandă în sistemul de operare ales și identificați procesul corespunzător folosind un instrument real al platformei. Notați numele, identificatorul procesului și o informație suplimentară disponibilă (de exemplu starea sau procesul părinte), apoi închideți aplicația și explicați ce s-a observat. Pentru această aplicație nu construiți un simulator.</p></section><section class="deliver-box"><div class="guide-kicker">CE TREBUIE SĂ APARĂ ÎN PROIECT · LIVRABILE</div><div class="tw"><table class="so-deliver-table"><thead><tr><th>Livrabil</th><th>Ce introduceți în proiect</th></tr></thead><tbody><tr><td>Pașii experimentului</td><td>Comenzile sau operațiile efectuate în sistemul ales.</td></tr><tr><td>Dovezi</td><td>Două capturi sau extrase autentice din instrumente.</td></tr><tr><td>Rezultat</td><td>Tabel cu numele procesului, PID, stare sau PPID.</td></tr><tr><td>Interpretare</td><td>Explicația observațiilor, adaptată sistemului testat.</td></tr></tbody></table></div></section><section class="guide-section"><div class="guide-kicker">EXEMPLU CLAR</div><p>Pe Ubuntu, comenzile următoare pornesc temporar <code>sleep</code>, citesc PID, PPID și stare și apoi închid procesul. Pe Windows se poate realiza o investigație echivalentă cu Task Manager, fără utilizarea comenzilor Linux.</p><div class="complete-code"><div class="complete-code-head">Cod complet · Bash · Ubuntu / Linux</div><pre><code>sleep 120 &amp;
+PID=$!
+echo "PID: $PID"
+ps -p "$PID" -o pid,ppid,stat,comm
+kill "$PID"
+wait "$PID" 2&gt;/dev/null</code></pre></div><p class="guide-after">PID-ul concret diferă între execuții. În proiect includeți <strong>valorile proprii</strong> observate, nu un PID copiat dintr-un exemplu. În cazul sistemelor mobile explicați eventualele restricții ale instrumentelor de investigare.</p></section></div></details><div class="note"><b>Regulă comună.</b> A1–A3 sunt simulări didactice realizate în C sau Java; funcționarea lor nu trebuie confundată cu implementarea internă a unui kernel. A4 este obligatoriu o investigație efectivă a sistemului ales. Codurile și explicațiile trebuie să poată fi susținute la prezentarea orală.</div><h3 id="format-predare">Format și predare</h3><p>Lucrarea se redactează ca un <strong>document academic unitar</strong>, cu explicații proprii, figuri și rezultate pentru sistemul de operare ales. Respectați cerințele de mai jos la pregătirea versiunii PDF.</p>
+<div class="so-format-panel" aria-labelledby="so-format-title"><h4 id="so-format-title">Cerințe de redactare și conținut</h4><div class="tw"><table class="so-format-table"><thead><tr><th scope="col">Element</th><th scope="col">Cerință</th></tr></thead><tbody>
+<tr><th scope="row">Fișierul final</th><td><strong>PDF</strong>, cu capitolele și subcapitolele din cuprinsul proiectului.</td></tr>
+<tr><th scope="row">Volumul lucrării</th><td><strong>Orientativ 12–17 pagini</strong> de conținut; coperta, cuprinsul, bibliografia și anexele nu se includ în acest interval.</td></tr>
+<tr><th scope="row">Pagina și marginile</th><td><strong>A4</strong>, cu margini de <strong>2,5 cm</strong> pe toate laturile.</td></tr>
+<tr><th scope="row">Textul</th><td><strong>Times New Roman, 12 pt</strong>, aliniere <strong>justificată</strong>, spațiere între rânduri <strong>1,5</strong>.</td></tr>
+<tr><th scope="row">Coperta</th><td>Include <strong>numele și prenumele studentului, anul de studiu, sistemul de operare ales și anul universitar</strong>.</td></tr>
+<tr><th scope="row">Cuprinsul</th><td><strong>Generat automat</strong> din titlurile și subtitlurile documentului; păstrează structura proiectului.</td></tr>
+<tr><th scope="row">Documentarea</th><td><strong>Minimum trei surse</strong> prezentate în bibliografie, cu trimiteri în text acolo unde sunt folosite informații, imagini sau explicații preluate.</td></tr>
+<tr><th scope="row">Coduri și capturi</th><td>Includeți în capitole fragmentele esențiale și rezultatele interpretate. <strong>Codurile complete și capturile suplimentare</strong> pot fi incluse în anexe sau predate separat.</td></tr>
+</tbody></table></div></div>
+<div class="so-format-panel"><h4>Predare și susținere</h4><div class="tw"><table class="so-format-table"><thead><tr><th scope="col">Etapă</th><th scope="col">Ce trebuie făcut</th></tr></thead><tbody>
+<tr><th scope="row">Predarea</th><td>Încărcați <strong>PDF-ul proiectului și fișierele-sursă</strong> în Moodle, la activitatea <strong>„Sarcină de lucru”</strong>.</td></tr>
+<tr><th scope="row">Susținerea orală</th><td>Prezentați sistemul ales, explicați exemplele și <strong>demonstrați funcționarea aplicațiilor</strong>. Trebuie să puteți răspunde la întrebări despre propriul cod.</td></tr>
+<tr><th scope="row">Calendarul</th><td><strong>Datele exacte</strong> de predare și prezentare vor fi comunicate sau confirmate prin curs.</td></tr>
+</tbody></table></div></div></section><section class="pane project-pane" id="sabloane"><h2>Șabloane și model complet</h2><p>Documentele Word conțin copertă academică DMI Pitești, cuprins și capitolele obligatorii. Se editează în Word și se predau exportate în PDF. Modelul este o lucrare demonstrativă completată pentru Ubuntu 24.04 LTS.</p><div class="buttons"><a class="button light" download="" href="templates/Sablon_completabil_proiect_SO_Anul_II.docx">Șablon anul II</a><a class="button light" download="" href="templates/Sablon_completabil_proiect_SO_Anul_III.docx">Șablon anul III</a><a class="button light" download="" href="templates/Model_complet_proiect_SO_Ubuntu_24_04.docx">Model completat</a></div><h3>Fișă de identificare cu datele proprii</h3><p>Poți genera local în browser o fișă Word editabilă (format HTML compatibil Word), cu datele completate. Pentru proiectul final, se recomandă șablonul DOCX de mai sus, care include cuprinsul automat.</p><form class="columns" id="personalizare"><label>Nume<input maxlength="90" name="nume" placeholder="Nume"/></label><label>Prenume<input maxlength="90" name="prenume" placeholder="Prenume"/></label><label>An<select name="an"><option>II</option><option>III</option></select></label><label>Sistem de operare<input maxlength="90" name="os" placeholder="Ex.: Ubuntu"/></label><label>Versiune și ediție<input maxlength="90" name="versiune" placeholder="Ex.: 24.04 LTS Desktop"/></label></form><p><button id="genereaza" type="button">Generează fișa de identificare</button></p><p class="muted small" id="statusDoc"></p></section><section class="pane project-pane" id="evaluare"><h2>Evaluare transparentă</h2><p>Propunere de rubrică (100 de puncte). Evaluarea efectivă și nota se introduc în activitatea Moodle „Sarcină de lucru”.</p><div class="scroll"><table><thead><tr><th>Criteriu</th><th>Puncte</th></tr></thead><tbody><tr><td>Documentarea sistemului ales (partea I)</td><td>20</td></tr><tr><td>Explicarea și exemplificarea mecanismelor (partea II)</td><td>20</td></tr><tr><td>A1 — Procese și planificare</td><td>10</td></tr><tr><td>A2 — Sincronizare și impas</td><td>10</td></tr><tr><td>A3 — Memorie</td><td>10</td></tr><tr><td>A4 — Investigarea proceselor reale</td><td>15</td></tr><tr><td>Utilizare, concluzii, surse și formatare</td><td>5</td></tr><tr><td>Prezentare orală și răspunsuri</td><td>10</td></tr><tr><th>Total</th><th>100</th></tr></tbody></table></div></section><section class="pane project-pane" id="inscriere"><h2>Rezervă sistemul de operare</h2><div class="steps-strip"><div><b>1.</b> Verifică anul, numele și prenumele.</div><div><b>2.</b> Introdu sistemul, versiunea și ediția.</div><div><b>3.</b> Confirmă rezervarea și verifică mesajul primit.</div></div><p>Înscrierea se face într-un formular separat, conectat la lista privată a studenților și la registrul rezervărilor. Se validează anul, numele și prenumele; fiecare student poate avea o singură rezervare, iar aceeași combinație SO–versiune–ediție are cel mult trei locuri.</p><p>Studentul <strong>nu trebuie să își creeze cont nou</strong>. Pagina de rezervare este găzduită prin Google Apps Script, iar datele sunt păstrate într-un Google Sheet privat al profesorului, nu în GitHub.</p><div class="buttons"><a class="button" href="#inscriere" id="inscriereLink" rel="noopener noreferrer" target="_blank">Deschide formularul de înscriere</a><a class="button light" hidden="" href="#predare" id="moodleLink" rel="noopener noreferrer" target="_blank">Predare în Moodle</a></div><p class="banner" id="inscriereInfo">Pentru activarea rezervărilor, profesorul configurează adresa aplicației Google Apps Script în <code>config.js</code>. Listele pentru anii II și III sunt păstrate privat în Google Sheets.</p><div class="callout"><strong>Confidențialitate.</strong> Lista nominală nu se publică pe GitHub. Datele sunt consultate doar din contul Google al profesorului; în pagina de înscriere se afișează public doar situația agregată a temelor. Introducerea numelui nu constituie o autentificare sigură — rezervările suspecte se verifică prin Moodle.</div></section><footer class="f">Sisteme de Operare · DMI Pitești · Anul universitar 2026–2027 · Predare în Moodle</footer></main></div><script>
+(()=>{const tabs=[...document.querySelectorAll('[data-tab]')];const panes=[...document.querySelectorAll('.pane')];const names=new Set(panes.map(p=>p.id));function show(name,scroll=false){if(!names.has(name))name='start';panes.forEach(p=>p.classList.toggle('on',p.id===name));tabs.forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle('on',on);if(t.tagName==='BUTTON')t.setAttribute('aria-selected',String(on));});if(scroll)document.querySelector('.main-tabs').scrollIntoView({behavior:'smooth',block:'start'});}tabs.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();const name=t.dataset.tab;history.replaceState(null,'','#'+name);show(name,true)}));window.addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));})();
+</script><script src="config.js"></script><script>
+(()=>{'use strict';const conf=window.PROIECT_SO||{};const link=document.getElementById('inscriereLink');const info=document.getElementById('inscriereInfo');if(/^https:\/\//.test(conf.inscriereUrl||'')){link.href=conf.inscriereUrl;info.textContent='Deschide formularul și completează anul, numele, prenumele și tema aleasă. Rezervarea este salvată după confirmarea de pe pagina formularului.';info.className='note';}else{link.removeAttribute('target');link.addEventListener('click',e=>{e.preventDefault();info.scrollIntoView({behavior:'smooth'});});}const m=document.getElementById('moodleLink');if(/^https:\/\//.test(conf.moodlePredareUrl||'')){m.href=conf.moodlePredareUrl;m.hidden=false;}function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}document.getElementById('genereaza').addEventListener('click',()=>{const f=new FormData(document.getElementById('personalizare'));const text=k=>esc((f.get(k)||'').toString().trim()||'—');const doc='<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>Fișa proiectului</title><style>body{font-family:"Times New Roman",serif;font-size:12pt;margin:2.5cm}h1{text-align:center;color:#173b62}h2{font-family:Arial,sans-serif;font-size:13pt}td{padding:9px;border-bottom:1px solid #bbb}table{width:100%;border-collapse:collapse}</style></head><body><h1>PROIECT INDIVIDUAL – SISTEME DE OPERARE</h1><p style="text-align:center">Departamentul Matematică-Informatică · Centrul Universitar Pitești</p><h2>Fișa de identificare</h2><table>'+[['Nume',text('nume')],['Prenume',text('prenume')],['Anul de studiu',text('an')],['Sistem de operare',text('os')],['Versiune și ediție',text('versiune')],['An universitar','2026–2027']].map(([k,v])=>'<tr><td><strong>'+k+'</strong></td><td>'+v+'</td></tr>').join('')+'</table><p>Fișă generată local. Folosiți șablonul DOCX pentru lucrarea completă.</p></body></html>';const blob=new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Fisa_proiect_SO_Anul_'+text('an')+'.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);document.getElementById('statusDoc').textContent='Fișa a fost generată local. Pentru proiectul final utilizați șablonul DOCX.';});})();
+
+</script><script>(()=>{document.querySelectorAll('a[data-expand]').forEach(a=>a.addEventListener('click',()=>{const id=a.dataset.expand;const target=document.getElementById(id);if(target){target.open=true;setTimeout(()=>target.scrollIntoView({block:'start',behavior:'smooth'}),60);}}));})();</script></body></html>
