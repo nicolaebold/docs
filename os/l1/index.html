@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+
+<html lang="ro"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SO · Laborator 1 | Interfața cu Sistemul de Operare</title><link href="../assets/site.css" rel="stylesheet"/><style>
+/* Rafinare locală a aplicațiilor; stilul general rămâne în site.css. */
+.so-problem { --so-line: var(--line, var(--border, #b8c5d333)); --so-accent: var(--accent, #426e9c); }
+.so-problem > h2 { margin: .45rem 0 1.1rem; padding-bottom: .85rem; border-bottom: 2px solid var(--so-line); line-height: 1.35; }
+.so-problem > .appmeta { margin-bottom: 1.25rem; }
+.so-problem .so-section { margin: 1.25rem 0; min-width:0; }
+.so-problem .so-section > h3 { margin: 0 0 .7rem; padding: .5rem .75rem; border-left: 3px solid var(--so-accent); background: color-mix(in srgb, currentColor 4%, transparent); border-radius: 0 5px 5px 0; letter-spacing: .025em; line-height: 1.4; }
+.so-problem .so-section > p { line-height:1.65; margin:.6rem 0; }
+.so-problem .so-section > ol, .so-problem .so-section > ul { padding-inline-start:1.6rem; }
+.so-problem .so-section li { margin:.4rem 0; line-height:1.55; }
+.so-problem .so-grid { display:grid; grid-template-columns:repeat(var(--so-cols,2),minmax(0,1fr)); gap:.8rem; margin:.7rem 0 1rem; }
+.so-problem .so-cell { min-width:0; border:1px solid var(--so-line); border-radius:8px; overflow:hidden; background:color-mix(in srgb,currentColor 2%,transparent); }
+.so-problem .so-cell-title { font-size:.78rem; font-weight:700; letter-spacing:.035em; padding:.7rem .85rem; border-bottom:1px solid var(--so-line); background:color-mix(in srgb,currentColor 5%,transparent); line-height:1.4; }
+.so-problem .so-cell-body { padding:.85rem; line-height:1.55; overflow-wrap:anywhere; }
+.so-problem .so-example .so-cell-body { white-space:pre-wrap; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.88rem; }
+.so-problem .so-example .so-cell:last-child .so-cell-title { border-left:3px solid #518370; }
+.so-problem .so-io .so-cell:first-child .so-cell-title { border-left:3px solid var(--so-accent); }
+.so-problem .so-io .so-cell:last-child .so-cell-title { border-left:3px solid #518370; }
+.so-problem .so-section pre { margin:.75rem 0; overflow-x:auto; max-width:100%; }
+.so-problem .so-section table { max-width:100%; }
+.so-problem .so-table-scroll { overflow-x:auto; max-width:100%; margin:.7rem 0; }
+#home > details.so-problem, #bazin > details.so-problem { border:1px solid var(--so-line); border-radius:9px; margin:.8rem 0; padding:0; overflow:hidden; }
+.so-problem > summary { cursor:pointer; padding:1rem 1.15rem; line-height:1.5; font-weight:600; background:color-mix(in srgb,currentColor 4%,transparent); }
+.so-problem > summary:hover { background:color-mix(in srgb,currentColor 7%,transparent); }
+.so-problem[open] > summary { border-bottom:1px solid var(--so-line); }
+.so-problem > .so-body { padding:.35rem 1.15rem 1.1rem; min-width:0; }
+.so-problem > summary .badge { margin-inline-start:.6rem; white-space:nowrap; }
+@media(max-width:680px) { .so-problem .so-grid { grid-template-columns:1fr; gap:.55rem; } .so-problem > .so-body { padding:.25rem .75rem .85rem; } .so-problem > summary { padding:.85rem; } }
+</style><style>
+.so-problem .so-example pre.so-literal { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; color:inherit; background:transparent; border:0; box-shadow:none; line-height:1.55; }
+.so-example-note { font-size:.86rem; margin:.4rem 0 1rem; }
+</style></head>
+<body><div class="wrap"><aside class="side"><div class="logo">SO · Sisteme de Operare</div>
+<ul><li><a href="../../index.html">Portal didactic</a></li><li><a href="../index.html">Modulul SO</a></li></ul>
+<h5>Laborator 1</h5>
+<ul>
+<li><a href="#prez">Prezentare</a></li>
+<li><a href="#kc">Îndrumar de laborator</a></li>
+<li><a href="#comp">Competențe</a></li>
+<li><a href="#app">Aplicații din laborator</a></li>
+<li class="sub" data-app="ghid"><a href="#ghid">Aplicația ghidată</a></li>
+<li class="sub" data-app="a1"><a href="#a1">A1 · Comandă → SO</a></li>
+<li class="sub" data-app="a2"><a href="#a2">A2 · Clasa Lamp</a></li>
+<li class="sub" data-app="a3"><a href="#a3">A3 · Mesajul care nu dispare</a></li>
+<li class="sub" data-app="a4"><a href="#a4">A4 · Cod C și SO</a></li>
+<li class="sub" data-app="a5"><a href="#a5">A5 · printf și write</a></li>
+<li class="sub" data-app="a6"><a href="#a6">A6 · Clasa Book</a></li>
+<li class="sub" data-app="a7"><a href="#a7">A7 · Clasa Person</a></li>
+<li class="sub" data-app="a8"><a href="#a8">A8 · Polimorfism</a></li>
+<li class="sub" data-app="as1"><a href="#as1">AS1 · MiniOS</a></li>
+<li class="sub" data-app="bazin"><a href="#bazin">Aplicații suplimentare · A9–A14</a></li>
+<li><a href="#home">Temă · 10p</a></li>
+<li><a href="#end">Încheiere</a></li>
+<li><a href="#glos">Glosare</a></li>
+</ul></aside>
+<main><div class="crumb"><a href="../../index.html">Portal</a> › <a href="../index.html">SO</a> › <b>Laborator 1</b></div>
+<h1>Laborator 1 · Interfața cu Sistemul de Operare</h1>
+<p>Linia de comandă, apeluri de sistem și descriptori de fișiere.</p>
+<div class="tabset">
+<ul class="tabs">
+<li><button data-t="prez">Prezentare</button></li>
+<li><button data-t="kc">Îndrumar de laborator</button></li>
+<li><button data-t="comp">Competențe</button></li>
+<li><button data-t="app">Aplicații din laborator</button></li>
+<li><button data-t="home">Temă</button></li>
+<li><button data-t="end">Încheiere</button></li>
+<li><button data-t="glos">Glosare</button></li>
+</ul>
+<!-- ================= PREZENTARE ================= -->
+<div class="pane" id="prez">
+<table class="meta">
+<tr><th>Disciplina</th><td>Sisteme de Operare</td></tr>
+<tr><th>Specializarea</th><td>Informatică</td></tr>
+<tr><th>An universitar</th><td>2026–2027, Semestrul I</td></tr>
+<tr><th>Cadru didactic</th><td>Nicolae Bold</td></tr>
+<tr><th>Durată</th><td>2 ore</td></tr>
+<tr><th>Cerințe preliminare</th><td>Parcurgerea ghidului mediului de lucru</td></tr>
+<tr><th>Evaluare</th><td>Aplicații formative · Temă evaluată (10 puncte)</td></tr>
+</table>
+<div class="eval"><header><span>Evaluarea laboratorului</span><span>10 puncte</span></header><p>Evaluarea se realizează prin 5 aplicații cu rezolvare disponibilă (30%) și 8 aplicații de rezolvat independent (70%). Aplicațiile din laborator au rol formativ; MiniOS se urmărește separat, incremental.</p><h3>Partea I – Aplicații cu rezolvare disponibilă</h3><div class="so-table-scroll"><table><tr><th>Aplicație</th><th>Titlu</th><th>Punctaj</th></tr><tr><td><a href="#r1">R1</a></td><td>BankAccount cu depunere și retragere</td><td>2 p</td></tr><tr><td><a href="#r2">R2</a></td><td>Ierarhia Animal și polimorfismul</td><td>2 p</td></tr><tr><td><a href="#r3">R3</a></td><td>Aria totală a formelor geometrice</td><td>2 p</td></tr><tr><td><a href="#r4">R4</a></td><td>Numere perfecte și evaluator</td><td>2 p</td></tr><tr><td><a href="#r5">R5</a></td><td>CMMDC, CMMMC și evaluator cu raport</td><td>2 p</td></tr><tr><th colspan="2">Totalul părții</th><th>10 p</th></tr></table></div><h3>Partea II – Aplicații de rezolvat independent</h3><div class="so-table-scroll"><table><tr><th>Aplicație</th><th>Titlu</th><th>Punctaj</th></tr><tr><td><a href="#h1">H1</a></td><td>Clasa Book</td><td>0,8 p</td></tr><tr><td><a href="#h2">H2</a></td><td>Clasa Person</td><td>0,8 p</td></tr><tr><td><a href="#h3">H3</a></td><td>Employee, Manager și Developer</td><td>0,8 p</td></tr><tr><td><a href="#h4">H4</a></td><td>Interfața Playable</td><td>0,8 p</td></tr><tr><td><a href="#h5">H5</a></td><td>Interfața Describable și vehicule</td><td>0,8 p</td></tr><tr><td><a href="#h6">H6</a></td><td>Palindroame</td><td>2 p</td></tr><tr><td><a href="#h7">H7</a></td><td>Cea mai mare sumă a cifrelor</td><td>2 p</td></tr><tr><td><a href="#h8">H8</a></td><td>Un evaluator mai bun</td><td>2 p</td></tr><tr><th colspan="2">Totalul părții</th><th>10 p</th></tr></table></div><p><b>Nota finală:</b> 0,3 × P<sub>I</sub> + 0,7 × P<sub>II</sub> (maximum 10 puncte).</p><p class="hint">Cerințele și modalitatea de predare sunt disponibile în fila Temă.</p></div>
+<h2>Obiectivele lucrării</h2>
+<p>La final vei putea:</p>
+<ul>
+<li>diferenția terminalul, shell-ul, o comandă internă și un program extern;</li>
+<li>explica poziția SO între programele utilizatorului și hardware, și diferența user space / kernel;</li>
+<li>explica rolul unui apel de sistem și al descriptorilor de fișiere;</li>
+<li>diferenția stdin, stdout și stderr și investiga efectul redirecționării;</li>
+<li>folosi <code>man</code>, <code>strace</code> și <code>/proc</code> ca să obții dovezi;</li>
+<li>formula o ipoteză despre un program și o verifica prin observație sau experiment;</li>
+<li>distinge un mecanism real al SO de modelul lui în Java;</li>
+<li>documenta o investigație tehnică simplă.</li>
+</ul>
+<h2>Problema de la care pornim</h2>
+<pre data-lang="Bash"><code>$ cat mesaj.txt
+Salut!</code></pre>
+<p>Explicația rapidă („cat citește fișierul și îl afișează") ascunde aproape toate mecanismele importante. Întrebările pe care le deschide:</p>
+<ul>
+<li>cine interpretează comanda introdusă?</li>
+<li>este <code>cat</code> o comandă a shell-ului sau un program separat?</li>
+<li>cum cere programul acces la fișier, și cum identifică SO resursa deschisă?</li>
+<li>cum ajung datele din fișier la program, și de la program la terminal?</li>
+<li>de ce același program poate scrie într-un fișier în loc de ecran?</li>
+<li>putem observa toate acestea fără să modificăm programul?</li>
+</ul>
+<div class="note"><b>Întrebarea centrală.</b> Cum interacționează un program cu Sistemul de Operare pentru a utiliza resurse, și cum putem observa această interacțiune?</div>
+<p>Drumul laboratorului este de la efect spre mecanism: rezultat vizibil → program (<code>cat</code>) → interfața cu SO (apeluri de sistem) → kernel → resurse (fișier, terminal, dispozitive).</p>
+<h2>Cum lucrezi</h2>
+<p>Nu executa automat fiecare comandă. Când laboratorul îți cere o anticipare, formulează mai întâi rezultatul așteptat, rulează, apoi compară. Diferența dintre predicție și observație este o parte importantă a învățării. Ciclul, în forme diferite, este: <b>observă → anticipează → investighează → execută → colectează → verifică → explică</b>.</p>
+<p>Materialul are trei nuclee: <b>Îndrumar de laborator</b> (ce trebuie să înțelegi), <b>Competențe</b> (ce trebuie să poți face) și <b>experiența aplicativă</b> (unde observi, experimentezi și demonstrezi).</p>
+<table><tr><th>Sistem real</th><th>Model / simulator</th></tr>
+<tr><td>Linux și instrumentele sistemului<br/>Observare și măsurare<br/>Investigare și diagnostic</td><td>Java<br/>Modelare<br/>Experiment și simulare controlată</td></tr></table>
+<div class="callout warn"><b>Atenție.</b> Un model Java al unui proces sau scheduler nu este implementarea reală din kernel. Mecanismele reale se investighează cu instrumentele sistemului; Java servește la modelare.</div>
+<h3>Activitatea din laborator și tema · Professional Learning Tasks</h3>
+<p>Pentru principalele competențe, activitatea vine în perechi <b>Laborator → Temă</b>: în laborator construiești competența cu suport; în temă o transferi într-o situație apropiată, cu mai puține indicații. Aplicațiile marcate <b>[PLT]</b> simulează la scară mică o situație profesională: pornești de la un simptom sau un set de dovezi și construiești investigația (simptom → ipoteză → instrument → dovadă → diagnostic → remediere → verificare).</p>
+<div class="callout tip"><b>Sfat.</b> Păstrează predicțiile inițiale, comenzile folosite, trace-urile relevante și explicațiile. Fac parte din dovada procesului, nu doar rezultatul final.</div>
+</div>
+<!-- ================= KNOWLEDGE CORE ================= -->
+<div class="pane" id="kc">
+<ul class="tabs sub">
+<li><button data-t="k1">1 · SO și kernel</button></li>
+<li><button data-t="k2">2 · Interfața program–SO</button></li>
+<li><button data-t="k3">3 · Descriptori</button></li>
+<li><button data-t="k4">4 · Fluxuri și redirecționare</button></li>
+<li><button data-t="k5">5 · Observabilitate</button></li>
+<li><button data-t="k6">6 · Model vs. mecanism</button></li>
+<li><button data-t="k7">7 · Linux · macOS · Windows</button></li>
+<li><button data-t="k8">8 · Relații</button></li>
+</ul>
+<div class="pane" id="k1">
+<h2>Sistemul de Operare ca intermediar</h2>
+<p>Un calculator conține procesoare, memorie, controlere, dispozitive de stocare și de rețea. Ele oferă mecanisme de nivel jos, dependente de arhitectură. Aplicațiile nu lucrează, de regulă, direct cu ele: SO introduce un nivel software care organizează accesul la hardware și expune interfețe mai stabile.</p>
+<p>Sistemul de Operare este mai larg decât kernelul. Într-o distribuție Linux, kernelul Linux este nucleul, dar Bash, biblioteca GNU C, coreutils, systemd și mediul grafic nu sunt kernelul.</p>
+<table><tr><th>Rol</th><th>Ce înseamnă</th><th>Exemplu</th></tr>
+<tr><td>Abstractizare</td><td>ascunde detalii fizice și oferă modele mai simple</td><td>fișierul în locul sectoarelor de pe SSD</td></tr>
+<tr><td>Gestiunea resurselor</td><td>urmărește, alocă, controlează și recuperează resurse finite și partajate; mecanism ≠ politică</td><td>procesorul multiplexat în timp, memoria împărțită în spațiu</td></tr>
+<tr><td>Protecție și izolare</td><td>limitează accesul necontrolat la resursele altora și la kernel</td><td>niveluri de privilegiu, spații de adrese separate</td></tr></table>
+<h3>Kernel, user space, kernel space</h3>
+<p>Kernelul este componenta privilegiată centrală: planificare, memorie, I/O, sisteme de fișiere, drivere, rețea, protecție și interfața apelurilor de sistem. User space este domeniul neprivilegiat (aplicații, shell, utilitare, biblioteci). O aplicație din user space nu poate executa arbitrar instrucțiuni privilegiate sau accesa direct orice memorie ori dispozitiv; cere serviciile prin interfețe controlate. Separarea este susținută de mecanisme hardware ale procesorului.</p>
+<pre data-lang="Schemă conceptuală"><code>Aplicație
+  ↓
+Biblioteci / runtime / API
+  ↓
+Interfața cu Sistemul de Operare
+  ↓
+Kernel
+  ↓
+Drivere / subsisteme kernel
+  ↓
+Hardware / resurse</code></pre>
+<div class="callout plain">Este o schemă conceptuală. O funcție de bibliotecă poate fi rezolvată integral în user space, iar o operație de nivel înalt poate produce mai multe apeluri de sistem.</div>
+<div class="callout"><b>Anticipează.</b> Este shell-ul parte din kernel? Dar <code>cat</code>? Argumentează înainte să treci la tabul următor.</div>
+</div>
+<div class="pane" id="k2">
+<h2>Terminal, shell, comandă, program</h2>
+<table><tr><th>Noțiune</th><th>Ce este</th></tr>
+<tr><td>Terminal</td><td>interfața de interacțiune textuală (azi, de obicei un terminal emulator); nu interpretează limbajul de comenzi</td></tr>
+<tr><td>Shell</td><td>program din user space care citește comenzi, face expansiuni, localizează programe, configurează redirecționări și pipeline-uri (Bash, Zsh, PowerShell…)</td></tr>
+<tr><td>Comandă</td><td>construcție interpretată de shell: builtin, funcție, alias, keyword sau program extern</td></tr>
+<tr><td>Builtin</td><td>comandă implementată de shell. <code>cd</code> trebuie să fie builtin: directorul curent ține de starea procesului shell, iar un copil care și-ar schimba directorul ar dispărea fără efect asupra părintelui</td></tr>
+<tr><td>Program extern</td><td>executabil separat, căutat de regulă prin <code>PATH</code></td></tr></table>
+<pre class="sh"><code>type cd
+type cat
+command -v cat</code></pre>
+<h2>API, bibliotecă, runtime, ABI</h2>
+<p><b>API</b>: interfața văzută de programator. <b>Bibliotecă</b>: cod reutilizabil (biblioteca C implementează interfețele standard și învelișuri pentru servicii ale SO; poate rezolva totul în user space, poate face unul sau mai multe apeluri de sistem). <b>Runtime</b>: infrastructura de execuție (în Java, JVM și bibliotecile platformei). <b>ABI</b>: convențiile la nivel binar (registre, stivă, format de binar, convenții pentru syscall).</p>
+<h2>Apelul de sistem</h2>
+<p>Mecanismul controlat prin care un program din user space cere kernelului un serviciu care necesită privilegiile lui: <code>user space → interfața de syscall → kernel → rezultat → user space</code>. Succesiunea conceptuală: pregătirea identificatorului și a argumentelor, intrarea controlată în kernel, schimbarea contextului de privilegiu, validarea cererii, execuția serviciului, stabilirea valorii returnate sau a erorii, revenirea în user space.</p>
+<h3>API și system call nu sunt în relație 1:1</h3>
+<ul>
+<li>o funcție de bibliotecă poate să nu producă niciun apel de sistem (formatarea unui șir, de pildă);</li>
+<li>una sau mai multe funcții API pot produce un syscall sau mai multe;</li>
+<li>numele din sursă poate diferi de cel observat: pe unele configurații Linux/glibc, <code>open()</code> din cod apare ca <code>openat()</code> în trace.</li>
+</ul>
+<div class="callout warn"><b>Atenție.</b> Sursa și trace-ul nu se interpretează prin simpla egalitate a numelor. Asta ți se cere explicit în A5.</div>
+</div>
+<div class="pane" id="k3">
+<h2>Modelul I/O: descriptori, resurse, operații</h2>
+<pre data-lang="Model simplificat"><code>open/openat → read/write → close</code></pre>
+<p><code>open()</code> returnează, la succes, un descriptor nenegativ; la eroare, <code>-1</code> și setează <code>errno</code>. Steaguri uzuale: <code>O_RDONLY</code>, <code>O_WRONLY</code>, <code>O_RDWR</code>, <code>O_CREAT</code>, <code>O_TRUNC</code>, <code>O_APPEND</code>.</p>
+<h3>Descriptorul de fișier (FD)</h3>
+<p>Un întreg nenegativ folosit de un proces pentru a identifica o resursă deschisă. <b>Nu este</b> numele fișierului, fișierul însuși, o adresă fizică sau un identificator global permanent. În Linux este un index în tabela de descriptori a procesului.</p>
+<ul>
+<li><code>open()</code> returnează, în mod normal, cel mai mic număr liber. Cu 0, 1, 2 ocupați, primul fișier primește frecvent 3, dar asta nu e o proprietate a fișierului.</li>
+<li>După <code>close()</code>, numărul poate fi reutilizat.</li>
+<li>Fiecare proces are propria tabelă: același număr poate desemna resurse diferite în procese diferite.</li>
+</ul>
+<pre data-lang="Lanț de indirecție"><code>FD (în proces) → open file description (kernel: poziție curentă, flaguri)
+   → obiect kernel asociat fișierului (VFS, inode) → date pe stocare</code></pre>
+<p>Mai mulți descriptori pot referi aceeași <i>open file description</i> (după <code>dup</code> sau prin moștenire), de aceea pot partaja poziția curentă.</p>
+<table><tr><th>Operație</th><th>Interfață</th><th>Valoare returnată</th></tr>
+<tr><td>citire</td><td><code>ssize_t read(int fd, void *buf, size_t count)</code></td><td>&gt;0: octeți citiți · 0: EOF (fișier obișnuit) · −1: eroare. Poate fi parțială.</td></tr>
+<tr><td>scriere</td><td><code>ssize_t write(int fd, const void *buf, size_t count)</code></td><td>octeți acceptați sau −1. Nu presupune că este mereu egală cu <code>count</code>.</td></tr>
+<tr><td>închidere</td><td><code>int close(int fd)</code></td><td>0 la succes. Elimină asocierea; nu șterge fișierul.</td></tr></table>
+<div class="callout"><b>Sarcină.</b> Ai o tabelă cu FD 0, 1, 2 ocupați. Deschizi A, deschizi B, închizi A, deschizi C. Ce număr primește fiecare? Notează predicția; apoi o poți verifica experimental (A11 din aplicațiile suplimentare investighează descriptorii deschiși ai unui proces).</div>
+<details><summary>Arată răspunsul</summary><p>A → 3, B → 4, C → 3 (cel mai mic număr liber după închiderea lui A). Concluzie: numărul depinde de starea tabelei, nu de fișier.</p></details>
+</div>
+<div class="pane" id="k4">
+<h2>Fluxurile standard și redirecționarea</h2>
+<table><tr><th>FD</th><th>Flux</th><th>Rol</th></tr>
+<tr><td>0</td><td>stdin</td><td>intrare standard</td></tr>
+<tr><td>1</td><td>stdout</td><td>ieșire standard</td></tr>
+<tr><td>2</td><td>stderr</td><td>ieșire standard pentru diagnostic</td></tr></table>
+<p>Este o convenție, nu o proprietate fizică. <b>stdout nu este sinonim cu monitorul</b>, iar stdin nu este sinonim cu tastatura: sunt canale logice, frecvent asociate terminalului într-o sesiune interactivă, dar asocierea se poate schimba.</p>
+<p><b>Fluxurile bibliotecii C</b> (<code>FILE *</code>: <code>stdin</code>, <code>stdout</code>, <code>stderr</code>) aparțin nivelului stdio și pot include buffere, stare, indicatori de eroare. <code>FILE *</code> ≠ file descriptor. Din cauza <b>buffering-ului</b> (unbuffered, line buffered, fully buffered), numărul de apeluri <code>printf()</code> nu trebuie să fie egal cu numărul de <code>write()</code> observate.</p>
+<h3>Redirecționarea</h3>
+<pre class="sh"><code>program &gt; rezultat.txt     # FD 1 → fișier
+program 2&gt; erori.txt        # FD 2 → fișier
+program &lt; date.txt          # FD 0 ← fișier
+program1 | program2         # FD 1 al lui program1 → pipe → FD 0 al lui program2</code></pre>
+<p>Programul continuă să scrie în FD 1 fără să știe că shell-ul a schimbat resursa asociată. Clasic, shell-ul deschide resursa dorită și configurează descriptorii cu <code>dup2(fd, STDOUT_FILENO)</code> înainte ca programul să-și facă I/O-ul normal. Exact cum pregătește shell-ul asta înainte de lansare rămâne pentru Lab 2 (procese).</p>
+<h3>Explorator de redirecționare <span class="badge p">model</span></h3>
+<p class="hint">Model didactic al efectului redirecționărilor, nu un shell real. Comenzile reale se rulează în WSL.</p>
+<div id="rx">
+<p><label>Comandă: <select id="rx-sc"><option value="ls">ls fisier-existent.txt fisier-inexistent.txt</option><option value="cat">cat fisier-inexistent.txt</option><option value="echo">echo "Salut"</option></select></label></p>
+<p><label>FD 1 (stdout): <select id="rx-o1"><option value="t">terminal (implicit)</option><option value="w">&gt; rezultat.txt</option><option value="a">&gt;&gt; rezultat.txt</option><option value="n">&gt; /dev/null</option></select></label>
+  <label>FD 2 (stderr): <select id="rx-o2"><option value="t">terminal (implicit)</option><option value="f">2&gt; erori.txt</option><option value="n">2&gt; /dev/null</option><option value="d">2&gt;&amp;1 (la același loc ca FD 1)</option></select></label></p>
+<p><label>Anticipez că: <textarea class="ed pred" id="rx-pred" placeholder="Ce va apărea în terminal? Ce va conține fiecare fișier?"></textarea></label></p>
+<p><button class="go" id="rx-run" type="button">Rulează modelul</button> <button id="rx-reset" type="button">Resetează</button></p>
+<div id="rx-out"><p class="hint">Scrie mai întâi o predicție, apoi apasă „Rulează modelul”.</p></div>
+</div>
+</div>
+<div class="pane" id="k5">
+<h2>Observabilitatea Sistemului de Operare</h2>
+<h3>man</h3>
+<table><tr><th>Secțiune</th><th>Conținut</th></tr>
+<tr><td>1</td><td>comenzi și programe utilizator</td></tr><tr><td>2</td><td>apeluri de sistem</td></tr><tr><td>3</td><td>funcții de bibliotecă</td></tr><tr><td>4</td><td>dispozitive și fișiere speciale</td></tr><tr><td>5</td><td>formate de fișiere și convenții</td></tr><tr><td>7</td><td>convenții, protocoale, prezentări generale</td></tr><tr><td>8</td><td>comenzi de administrare</td></tr></table>
+<p><code>man 2 open</code> documentează apelul de sistem; <code>man 3 printf</code> documentează funcția de bibliotecă.</p>
+<h3>strace</h3>
+<p>Observă interacțiunile unui proces cu kernelul (apeluri de sistem, semnale). Un trace complet este mare; îl filtrezi pornind de la o întrebare.</p>
+<pre class="sh"><code>strace -e trace=openat,read,write,close cat mesaj.txt</code></pre>
+<pre class="trace"><code>read(3, "abc\n", 4096) = 4
+write(1, "Salut\n", 6)  = 6</code></pre>
+<p>Citire: <code>write</code> = apelul · <code>1</code> = descriptorul · <code>"Salut\n"</code> = datele · <code>6</code> = octeți solicitați · <code>= 6</code> = valoarea returnată. Valoarea returnată face parte din semantică: <code>openat(..., "inexistent.txt", O_RDONLY) = -1 ENOENT</code> arată o cerere făcută, dar eșuată. Deci <b>apel observat ⇏ operație reușită</b>.</p>
+<h3>/proc</h3>
+<p>Pseudo-filesystem generat de kernel. <code>/proc/PID/fd</code> expune descriptorii procesului: <code>ls -l /proc/PID/fd</code> arată legăturile dintre numere și resurse.</p>
+<h3>Observație vs. explicație</h3>
+<p>Un trace nu este codul sursă. Trebuie separate: codul scris, funcțiile de bibliotecă executate, apelurile de sistem, operațiile interne ale kernelului, operațiile fizice ale dispozitivului. Nu există o corespondență simplă 1:1: <code>printf() ≢ write()</code>; <code>open()</code> nu implică obligatoriu un syscall numit <code>open</code>. Trace-ul depinde de SO, arhitectură, versiunea bibliotecilor, implementarea programului, optimizări și configurație.</p>
+<div class="callout tip"><b>Metodă.</b> „Textul apare în terminal” este o observație. „Programul a făcut <code>write(1, …)</code>” este o afirmație despre mecanism și cere o dovadă.</div>
+</div>
+<div class="pane" id="k6">
+<h2>Modele software ale mecanismelor SO</h2>
+<p>Un model este o reprezentare intenționat simplificată: păstrează proprietățile relevante pentru scop și omite restul. Comportamentul lui este definit de implementarea modelului, nu de kernelul sistemului gazdă. Un sistem se descrie prin stare curentă și reguli de tranziție (<code>stare → stare nouă</code>), util pentru ciclul de viață al proceselor, planificare, alocare de resurse, paginare, sincronizare, deadlock.</p>
+<pre data-lang="Java"><code>class ProcessModel {
+    private int id;
+    private String name;
+    public ProcessModel(int id, String name) { this.id = id; this.name = name; }
+}</code></pre>
+<p>Obiectul rezultat este o instanță Java; nu devine prin aceasta un proces al SO. Un câmp <code>state</code> cu valori <code>READY</code> / <code>RUNNING</code> reprezintă stări definite de simulator, nu stările interne exacte ale unui kernel real. Fidelitatea depinde de proprietățile incluse și omise, regulile implementate, ipoteze și scopul modelului.</p>
+<div class="callout"><b>Sarcină.</b> Pentru <code>new ProcessModel(1, "demo")</code>: câte procese reale s-au creat? Ce proprietăți ale unui proces real lipsesc din model? Scrie cel puțin trei.</div>
+<details><summary>Ce arată materialul</summary><p>Niciun proces real nu s-a creat; obiectul este o reprezentare software. Modelul păstrează doar id și nume. Lipsesc, de exemplu, starea, memoria, resursele deschise și gestionarea de către kernel. Lista ta poate diferi, important este să justifici.</p></details>
+</div>
+<div class="pane" id="k7">
+<h2>Perspectivă comparativă</h2>
+<table><tr><th>Sistem</th><th>Ce reții</th></tr>
+<tr><td>Linux</td><td>kernel; modelul descriptorilor este central (fișiere, pipe-uri, socket-uri, terminale, unele dispozitive). „Everything is a file” e o intuiție utilă, nu un adevăr literal.</td></tr>
+<tr><td>macOS</td><td>sistem Unix, kernel XNU (Mach + BSD + altele); user/kernel space, procese, descriptori, fluxuri standard, interfețe POSIX. Implementarea și instrumentele diferă de Linux.</td></tr>
+<tr><td>Windows</td><td>NT cu user mode / kernel mode; Win32 API și <b>handle</b>-uri. Un handle nu este „file descriptor-ul Windows”: modelele și semantica diferă.</td></tr></table>
+<p>Toate rezolvă aceleași clase de probleme (abstractizare, resurse, protecție, izolare, intrare controlată în kernel, I/O, memorie, execuție, comunicare), dar prin implementări diferite. Linux este aici un mediu experimental potrivit, nu definiția universală a unui SO.</p>
+</div>
+<div class="pane" id="k8">
+<h2>Relații conceptuale de reținut</h2>
+<table><tr><th>Relație</th><th>Precizare</th></tr>
+<tr><td>kernel ⊂ SO</td><td>kernelul e nucleul privilegiat; SO include și componente din user space</td></tr>
+<tr><td>terminal ≠ shell</td><td>terminalul oferă interfața; shell-ul interpretează limbajul de comandă</td></tr>
+<tr><td>shell ≠ kernel</td><td>shell-ul e un program din user space</td></tr>
+<tr><td>comandă ≠ obligatoriu program extern</td><td>poate fi builtin, funcție, alias, keyword</td></tr>
+<tr><td>API call ≠ obligatoriu system call</td><td>API = interfața programatorului; syscall = intrarea controlată în kernel</td></tr>
+<tr><td>FILE * ≠ file descriptor</td><td>primul e abstracția stdio, al doilea identificatorul POSIX/Linux</td></tr>
+<tr><td>FD ≠ fișier</td><td>identificator per proces către o resursă deschisă</td></tr>
+<tr><td>stdout ≠ terminal</td><td>stdout e un flux; terminalul e doar una dintre destinații</td></tr>
+<tr><td>trace ≠ cod sursă</td><td>trace-ul arată interacțiunile la interfața kernelului, nu tot ce se execută în user space</td></tr>
+<tr><td>model ≠ mecanism real</td><td>modelul păstrează doar ce a fost implementat explicit</td></tr></table>
+<h3>Rezumat în zece pași</h3>
+<ol>
+<li>Hardware-ul este complex și partajat.</li><li>SO îl face utilizabil prin abstracții, gestiunea resurselor și protecție.</li><li>Aplicațiile obișnuite rulează în user space; kernelul rulează privilegiat.</li><li>Aplicațiile cer servicii kernelului prin interfețe controlate.</li><li>API-urile și bibliotecile nu sunt apeluri de sistem.</li><li>Pentru I/O, programele folosesc descriptori.</li><li>0, 1 și 2 sunt, prin convenție, stdin, stdout, stderr.</li><li>Fluxurile pot fi redirecționate.</li><li><code>strace</code>, <code>man</code> și <code>/proc</code> duc de la presupunere la dovadă.</li><li>Linux e sistemul real observat; Java servește pentru modele controlabile.</li></ol>
+<p class="hint">Referințe: Tanenbaum &amp; Bos, <i>Modern Operating Systems</i>; Silberschatz, Galvin &amp; Gagne, <i>Operating System Concepts</i>; Arpaci-Dusseau, <i>Operating Systems: Three Easy Pieces</i>; pagini man: open(2), read(2), write(2), close(2), dup(2), proc(5); POSIX (Open Group Base Specifications); documentația strace.</p>
+</div>
+</div>
+<!-- ================= COMPETENȚE ================= -->
+<div class="pane" id="comp">
+<h2>Competențe</h2>
+<p>Ce trebuie să ajungi să poți face cu conceptele din Îndrumar de laborator.</p>
+<table><tr><th>Cod</th><th>Competență</th><th>Exemplu</th></tr>
+<tr><td><span class="app-id">C1</span></td><td>Orientarea în interfața de lucru: diferențiezi terminalul, shell-ul, o comandă internă și un program extern și alegi un instrument pentru a verifica clasificarea.</td><td>Explici diferența dintre terminal și Bash; folosești <code>type</code> ca să verifici dacă <code>cd</code> e intern și <code>cat</code> extern.</td></tr>
+<tr><td><span class="app-id">C2</span></td><td>Observarea interacțiunii program–SO: identifici apelurile de sistem relevante pentru comportamentul investigat.</td><td>Rulezi un program cu <code>strace</code>, identifici un <code>write()</code> și explici ce informații conține.</td></tr>
+<tr><td><span class="app-id">C3</span></td><td>Interpretarea descriptorilor și fluxurilor: rolul unui FD, descriptorii standard, efectul unei redirecționări.</td><td>La <code>echo "Salut" &gt; rezultat.txt</code> identifici stdout / FD 1 și explici de ce rezultatul ajunge în fișier.</td></tr>
+<tr><td><span class="app-id">C4</span></td><td>Utilizarea dovezilor tehnice: diferențiezi o presupunere de o observație și folosești documentația, un trace sau informații ale sistemului.</td><td>Ipoteză „scrie prin stdout”; <code>strace</code> arată <code>write</code> pe FD 1; folosești asta ca dovadă.</td></tr>
+<tr><td><span class="app-id">C5</span></td><td>Investigarea și diagnosticarea: pornești de la un simptom, formulezi ipoteze, alegi instrumente, colectezi dovezi, verifici diagnosticul.</td><td>Un mesaj rămâne în terminal după redirecționare; ipoteza „e pe stderr”; verifici cu <code>2&gt;</code> sau cu un trace.</td></tr>
+<tr><td><span class="app-id">C6</span></td><td>Separarea modelului de sistemul real: explici diferența dintre un model Java și mecanismul real din SO.</td><td>Explici de ce <code>new ProcessModel(1, "demo")</code> nu e un proces SO și ce proprietăți reale lipsesc.</td></tr></table>
+</div>
+<!-- ================= APLICAȚII ================= -->
+<div class="pane" id="app">
+<ul class="tabs sub">
+<li><button data-t="ghid">Ghidată</button></li>
+<li><button data-t="a1">A1</button></li>
+<li><button data-t="a2">A2</button></li>
+<li><button data-t="a3">A3</button></li>
+<li><button data-t="a4">A4</button></li>
+<li><button data-t="a5">A5</button></li>
+<li><button data-t="a6">A6</button></li>
+<li><button data-t="a7">A7</button></li>
+<li><button data-t="a8">A8</button></li>
+<li><button data-t="as1">AS1</button></li>
+<li><button data-t="bazin">Aplicații suplimentare</button></li>
+</ul>
+<!-- ---- Aplicația ghidată ---- -->
+<div class="pane so-problem" id="ghid">
+<h2>Unde ajunge ieșirea unui program?</h2>
+<p class="chips"><span class="c">C2</span><span class="c">C3</span><span class="c">C4</span> <span class="kind">investigație ghidată · terminal Linux, Bash, echo, cat, strace</span></p>
+<p>Modelul de lucru al laboratorului: <b>PREDICȚIE → EXPERIMENT → DOVADĂ → INTERPRETARE → CONCLUZIE</b>.</p>
+<pre class="sh"><code>$ echo "Salut"
+Salut</code></pre>
+<p>Observația imediată: textul apare în terminal. Nu spune prin ce mecanism. Întrebarea: <i>prin ce flux și prin ce descriptor este transmis rezultatul?</i></p>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Flux standard</div><div class="so-cell-body">Canal logic de intrare sau ieșire.</div></div><div class="so-cell"><div class="so-cell-title">Descriptor</div><div class="so-cell-body">Identificator al resursei deschise.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Interfața program–SO</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Bash, cat, strace</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Rezultatul trace depinde de mediu.</div></div></div></section><section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Comandă echo și mesaj.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Text afișat și descriptor observat.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">COMENZI ÎN SHELL</div><pre class="so-cell-body so-literal">echo "Salut"</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD</div><pre class="so-cell-body so-literal">Salut</pre></div></div></section><section class="so-section"><h3>Pasul 1 · Predicția</h3><p>Ieșirea standard este asociată convențional descriptorului 1, deci: <i>echo transmite textul prin stdout, folosind FD 1</i>. Este o ipoteză, nu încă o dovadă.</p></section>
+<section class="so-section"><h3>Pasul 2 · Observă interacțiunea cu SO</h3><pre class="sh"><code>strace -e trace=write echo "Salut"</code></pre><pre class="trace"><code>write(1, "Salut\n", 6) = 6</code></pre></section>
+<section class="so-section"><h3>Pasul 3 · Interpretează dovada</h3><div class="so-table-scroll"><table><tr><th>Element</th><th>Interpretare</th></tr>
+<tr><td><code>write</code></td><td>apelul observat pentru operația de scriere</td></tr>
+<tr><td><code>1</code></td><td>descriptorul prin care se scrie</td></tr>
+<tr><td><code>"Salut\n"</code></td><td>datele transmise</td></tr>
+<tr><td><code>6</code></td><td>octeți solicitați</td></tr>
+<tr><td><code>= 6</code></td><td>în această execuție s-au scris 6 octeți</td></tr></table></div></section>
+<section class="so-section"><h3>Pasul 4 · Modifică experimentul</h3><pre class="sh"><code>echo "Salut" &gt; rezultat.txt
+cat rezultat.txt</code></pre><p>Textul nu mai apare în terminal; apare în fișier. Programul produce în continuare ieșire, dar destinația s-a schimbat: <code>echo → FD 1 → terminal</code> devine <code>echo → FD 1 → rezultat.txt</code>.</p></section>
+<section class="so-section"><h3>Pasul 5 · Verifică noua situație</h3><pre class="sh"><code>strace -e trace=write -o trace.txt \
+  sh -c 'echo "Salut" &gt; rezultat.txt'
+cat trace.txt</code></pre><p>Identifică apelul relevant și descriptorul folosit.</p><div class="callout"><b>De verificat în mediul tău.</b> Filtrul <code>trace=write</code> ascunde deschiderea fișierului și redirecționarea FD 1. Dacă vrei să vezi și acel mecanism, poți încerca un filtru mai larg, de exemplu <code>-e trace=openat,dup2,write</code>. Nu l-am rulat eu; rezultatul exact depinde de shell (într-un <code>sh -c</code>, <code>echo</code> este de obicei builtin, deci scrierea o face <code>sh</code>, nu un program <code>echo</code> separat).</div><p class="callout tip">Redirecționarea nu înseamnă că <code>echo</code> trebuie rescris: shell-ul configurează destinația ieșirii înainte ca programul să producă rezultatul.</p></section>
+<section class="so-section"><h3>Pasul 6 · Concluzia</h3><div class="so-table-scroll"><table><tr><th>Nivel</th><th>Rezultat</th></tr>
+<tr><td>Observație</td><td>textul apare inițial în terminal</td></tr>
+<tr><td>Ipoteză</td><td>textul este transmis prin stdout</td></tr>
+<tr><td>Dovadă</td><td><code>strace</code> indică o scriere prin FD 1</td></tr>
+<tr><td>Experiment</td><td>stdout este redirecționat într-un fișier</td></tr>
+<tr><td>Observație nouă</td><td>textul apare în fișier, nu în terminal</td></tr>
+<tr><td>Concluzie</td><td>stdout este un flux de ieșire; terminalul este doar una dintre destinațiile posibile</td></tr></table></div><div class="quiz"><div class="q"><b>Test rapid.</b> Un program scrie un mesaj în stderr și este rulat ca <code>program &gt; rezultat.txt</code>. Fără să rulezi nimic: (1) ajunge mesajul în <code>rezultat.txt</code>? (2) ce descriptor redirecționează <code>&gt;</code>? (3) ce descriptor investighezi dacă mesajul tot apare în terminal? Apoi verifică experimental.
+<div><button class="rev" type="button">Arată răspunsul</button><div class="ans"><p>(1) Nu: <code>&gt;</code> afectează doar FD 1. (2) FD 1. (3) FD 2. Verifică și cu explorerul din Îndrumar de laborator → tabul 4.</p></div></div></div></div><p><label><input data-app="ghid" id="markdone" type="checkbox"/> Am parcurs aplicația ghidată</label></p></section>
+</div>
+<!-- ---- A1 ---- -->
+<div class="pane so-problem" id="a1">
+<h2><span class="app-id">A1</span> De la comandă la Sistemul de Operare</h2>
+<table class="appmeta"><tr><th>Tipologie</th><td>Aplicație rezolvată · 20 min · ghidat</td></tr>
+<tr><th>Competențe</th><td>C1, C2, C3, C4</td></tr></table>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Flux standard</div><div class="so-cell-body">Canal logic de intrare sau ieșire.</div></div><div class="so-cell"><div class="so-cell-title">Descriptor</div><div class="so-cell-body">Identificator al resursei deschise.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Interfața program–SO</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Bash, cat, strace</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Rezultatul trace depinde de mediu.</div></div></div></section><section class="so-section"><h3 class="lbl">Context și cerință</h3><p>Comanda este interpretată de shell, poate fi executată de el sau poate lansa un program extern, iar programul folosește serviciile SO. Investighezi: dacă o comandă e builtin sau program extern; unde ajunge rezultatul; ce face redirecționarea; diferența stdout / stderr; cum devine ieșirea unui program intrarea altuia; ce operații program–SO se pot observa; ce rol au descriptorii.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Comenzi shell și fișiere de test.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Rezultate, erori și apeluri observate.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">COMENZI ÎN SHELL</div><pre class="so-cell-body so-literal">echo "Salut, SO!"</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD</div><pre class="so-cell-body so-literal">Salut, SO!</pre></div></div></section><section class="so-section"><h3 class="lbl">Predicție</h3><p>Nu toate comenzile sunt programe externe. Ieșirea poate fi direcționată în altă parte. Rezultatele normale și erorile ar trebui să poată fi tratate separat. Un program care citește un fișier ar trebui să arate operații de acces, citire și transmitere la ieșire.</p></section>
+<section class="so-section"><h3 class="lbl">Experiment</h3><pre class="sh"><code>echo "Salut, SO!" &gt; mesaj.txt
+cat mesaj.txt
+type echo; type cat; type wc; command -v cat</code></pre><p>Rezultat tipic în Bash: <code>echo is a shell builtin</code>, <code>cat is /usr/bin/cat</code>, <code>wc is /usr/bin/wc</code>. Căile și formularea pot varia.</p><pre class="sh"><code>cat mesaj.txt
+cat mesaj.txt &gt; copie.txt          # textul nu mai apare în terminal
+cat copie.txt
+cat fisier-inexistent.txt
+cat fisier-inexistent.txt &gt; rezultat.txt   # eroarea rămâne în terminal
+cat fisier-inexistent.txt 2&gt; erori.txt
+cat erori.txt
+cat mesaj.txt | wc -c               # ieșirea lui cat devine intrarea lui wc</code></pre></section>
+<section class="so-section"><h3 class="lbl">Observarea sistemului</h3><pre class="sh"><code>strace -e trace=openat,read,write,close cat mesaj.txt</code></pre><pre class="trace"><code>openat(..., "mesaj.txt", O_RDONLY) = 3
+read(3, "Salut, SO!\n", ...)        = 11
+write(1, "Salut, SO!\n", 11)        = 11
+read(3, "", ...)                    = 0
+close(3)                            = 0</code></pre><p>Ieșirea exactă poate diferi. FD 1 = ieșirea standard; FD 3 = descriptorul atribuit fișierului în această execuție. <b>3 nu e o proprietate permanentă a fișierului.</b></p></section>
+<section class="so-section"><h3 class="lbl">Interpretare</h3><p><code>openat()</code>: <code>mesaj.txt → FD 3</code>; <code>read()</code>: <code>FD 3 → "Salut, SO!\n"</code>; <code>write()</code>: datele → FD 1. În <code>cat mesaj.txt &gt; copie.txt</code>, programul folosește tot FD 1, dar shell-ul a pregătit altă asociere: <code>cat → FD 1 → copie.txt</code>. De aceea programul nu trebuie modificat.</p></section>
+<section class="so-section"><h3 class="lbl">Verificare</h3><pre class="sh"><code>strace -e trace=write cat mesaj.txt
+strace -e trace=write cat mesaj.txt &gt; copie2.txt
+cat copie2.txt
+cat fisier-inexistent.txt 2&gt; erori2.txt
+cat erori2.txt</code></pre></section>
+<section class="so-section"><h3 class="lbl">Concluzie</h3><p>Traseul: <code>comandă → shell → program → descriptori → SO → resurse</code>. O comandă poate fi builtin sau program extern; stdout și stderr sunt fluxuri distincte; redirecționarea schimbă destinația unui flux; programele pot fi conectate prin pipeline. Cu <code>strace</code> ai trecut de la efect la interacțiune efectivă program–SO.</p></section>
+</div>
+<!-- ---- A2 ---- -->
+<div class="pane so-problem" id="a2">
+<h2><span class="app-id">A2</span> Obiecte, stare și comportament</h2>
+<table class="appmeta"><tr><th>Tipologie</th><td>Aplicație rezolvată · 10 min · ghidat</td></tr><tr><th>Competențe</th><td>C6 · Separarea modelului de sistemul real</td></tr></table>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Clasă</div><div class="so-cell-body">Definește starea și operațiile.</div></div><div class="so-cell"><div class="so-cell-title">Obiect</div><div class="so-cell-body">Instanță cu stare proprie.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Modelarea stării</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, Lamp</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Modelul nu este un mecanism real SO.</div></div></div></section><section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Java va construi modele și simulatoare ale mecanismelor SO. Aici reactivezi: clasă, obiect, stare, constructor, metodă. Cerință: o lampă are un nume, o stare aprinsă/stinsă și operații de aprindere/stingere.</p></section><section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Numele lămpii și apelurile de aprindere/stingere.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Starea afișată după fiecare operație.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">new Lamp("Lampa birou")
+displayState()
+turnOn()
+displayState()
+turnOff()
+displayState()</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Lampa birou: stinsa
+Lampa birou: aprinsa
+Lampa birou: stinsa</pre></div></div><p class="so-example-note">Programul nu citește de la tastatură. Configurația din stânga descrie apelurile din main; ieșirea din dreapta este cea produsă de codul dat.</p></section><section class="so-section"><h3 class="lbl">ANALIZĂ ȘI MODELARE</h3><div class="so-table-scroll"><table><tr><th>Element al problemei</th><th>Reprezentare Java</th></tr><tr><td>lampă</td><td>obiect al clasei <code>Lamp</code></td></tr><tr><td>nume</td><td>câmp <code>name</code></td></tr><tr><td>aprinsă / stinsă</td><td>câmp <code>on</code></td></tr><tr><td>aprindere / stingere</td><td><code>turnOn()</code> / <code>turnOff()</code></td></tr></table></div></section>
+<section class="so-section"><h3 class="lbl">IMPLEMENTARE</h3><pre class="java" data-lang="Lamp.java"><code>public class Lamp {
+    private String name;
+    private boolean on;
+
+    public Lamp(String name) {
+        this.name = name;
+        this.on = false;
+    }
+
+    public void turnOn()  { on = true; }
+    public void turnOff() { on = false; }
+
+    public void displayState() {
+        System.out.println(name + ": " + (on ? "aprinsa" : "stinsa"));
+    }
+
+    public static void main(String[] args) {
+        Lamp deskLamp = new Lamp("Lampa birou");
+        deskLamp.displayState();
+        deskLamp.turnOn();
+        deskLamp.displayState();
+        deskLamp.turnOff();
+        deskLamp.displayState();
+    }
+}</code></pre></section>
+<section class="so-section"><h3 class="lbl">EXECUȚIE</h3><pre class="sh"><code>javac Lamp.java
+java Lamp</code></pre><p>Ieșire: <code>Lampa birou: stinsa</code>, apoi <code>aprinsa</code>, apoi <code>stinsa</code>. <b>Verificare:</b> creezi două obiecte <code>a</code> și <code>b</code>, aprinzi doar <code>a</code>; rezultatul așteptat este <code>A: aprinsa</code> și <code>B: stinsa</code>: două instanțe ale aceleiași clase, cu stări independente.</p><div class="callout warn"><b>Atenție.</b> Obiectul Java este un model software. Un viitor obiect care modelează un proces nu va fi el însuși procesul SO. Formula de reținut: <b>STARE + OPERAȚII → comportamentul modelului</b>.</div></section>
+</div>
+<!-- ---- A3 ---- -->
+<div class="pane so-problem" id="a3">
+<h2><span class="app-id">A3</span> Mesajul care nu dispare</h2>
+<table class="appmeta"><tr><th>Tipologie</th><td>Aplicație · 10–15 min · individual</td></tr><tr><th>Competențe</th><td>C2, C3, C4, C5</td></tr><tr><th>Ciclu</th><td>anticipează · investighează · experimentează · verifică · explică</td></tr></table>
+<section class="so-section"><h3 class="lbl">Context (simptom)</h3><p>Vrei să păstrezi rezultatul unei comenzi într-un fișier:</p><pre class="sh"><code>ls fisier-existent.txt fisier-inexistent.txt &gt; rezultat.txt</code></pre><p>Presupune că <code>fisier-existent.txt</code> există și <code>fisier-inexistent.txt</code> nu. O parte a rezultatului ajunge în fișier, dar mesajul despre fișierul inexistent tot apare în terminal.</p></section>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">stderr</div><div class="so-cell-body">Fluxul standard pentru erori.</div></div><div class="so-cell"><div class="so-cell-title">Redirecționare</div><div class="so-cell-body">Schimbă destinația unui flux.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Diagnosticarea fluxurilor</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Bash, strace</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Nu eliminați eroarea.</div></div></div></section><section class="so-section"><h3 class="lbl">Cerință</h3><p>Investighează de ce redirecționarea nu capturează toate mesajele și găsește o modalitate de a salva separat rezultatul normal și mesajul de eroare.</p></section>
+<section class="so-section"><h3 class="lbl">Date disponibile</h3><pre class="sh"><code>touch fisier-existent.txt</code></pre><p>Poți folosi: <code>&gt;</code>, <code>2&gt;</code>, <code>cat</code>, <code>strace</code>.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Un fișier existent și unul inexistent.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Rezultat normal și eroare separate.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">COMENZI ÎN SHELL</div><pre class="so-cell-body so-literal">touch fisier-existent.txt
+LC_ALL=C ls fisier-existent.txt fisier-inexistent.txt &gt; rezultat.txt</pre></div><div class="so-cell"><div class="so-cell-title">rezultat.txt</div><pre class="so-cell-body so-literal">fisier-existent.txt</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE DE EROARE (stderr)</div><pre class="so-cell-body so-literal">ls: cannot access 'fisier-inexistent.txt': No such file or directory</pre></div></div><p class="so-example-note">Exemplu executat cu localizarea C; mesajul de eroare poate diferi în alte localizări. Ieșirea standard este redirecționată integral în fișier.</p></section><section class="so-section"><h3 class="lbl">Sarcini</h3><ol>
+<li>Execută comanda fără redirecționare; identifică cele două tipuri de mesaje.</li>
+<li>Înainte de execuție, anticipează ce se întâmplă cu fiecare mesaj la <code>&gt; rezultat.txt</code>.</li>
+<li>Execută și verifică ce apare în terminal și ce a ajuns în <code>rezultat.txt</code>.</li>
+<li>Modifică linia astfel încât rezultatul normal să meargă în <code>rezultat.txt</code> și eroarea în <code>erori.txt</code>.</li>
+<li>Verifică separat cele două fișiere.</li>
+<li>Cu <code>strace</code>, identifică descriptorii către care programul scrie.</li>
+<li>Explică de ce prima redirecționare nu a scos mesajul de eroare din terminal.</li>
+</ol></section>
+<section class="so-section"><h3 class="lbl">Condiții</h3><p>Nu elimina mesajele și nu schimba comanda ca să eviți eroarea. Soluția păstrează simultan ambele mesaje, în două fișiere. Explicația folosește stdout, stderr și descriptor de fișier.</p></section>
+<section class="so-section"><h3 class="lbl">Livrabil</h3><p>Comanda finală; conținutul celor două fișiere; descriptorii identificați; explicația tehnică. Poți folosi explorerul din Îndrumar de laborator pentru a-ți verifica predicția, dar dovada trebuie să vină din WSL.</p><div class="callout"><b>Reflecție.</b> Dacă stdout și stderr ajung inițial în același terminal, de ce le tratează SO și shell-ul ca fluxuri distincte?</div></section>
+</div>
+<!-- ---- A4 ---- -->
+<div class="pane so-problem" id="a4">
+<h2><span class="app-id">A4</span> De la cod C la Sistemul de Operare</h2>
+<table class="appmeta"><tr><th>Tipologie</th><td>Aplicație · 15 min · individual</td></tr><tr><th>Competențe</th><td>C2, C3, C4</td></tr><tr><th>Ciclu</th><td>programează · execută · experimentează · observă · explică</td></tr></table>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">write()</div><div class="so-cell-body">Interfață de scriere prin descriptor.</div></div><div class="so-cell"><div class="so-cell-title">STDOUT_FILENO</div><div class="so-cell-body">Constanta descriptorului standard de ieșire.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Apeluri de sistem</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">C, gcc, strace</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Folosiți write(), nu printf().</div></div></div></section><section class="so-section"><h3 class="lbl">Cerință</h3><p>Scrie un program C care afișează <code>Salut, SO!</code> folosind <code>write()</code> și descriptorul standard pentru stdout. Compilează, execută, redirecționează ieșirea într-un fișier și corelează, cu <code>strace</code>, instrucțiunea din cod cu operația observată la interfața cu SO.</p></section>
+<section class="so-section"><h3 class="lbl">Date disponibile</h3><pre class="c" data-lang="Interfață"><code>#include &lt;unistd.h&gt;
+ssize_t write(int fd, const void *buf, size_t count);
+/* STDOUT_FILENO corespunde descriptorului 1 */</code></pre><pre class="sh"><code>gcc -Wall -Wextra mesaj.c -o mesaj</code></pre></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Mesajul Salut, SO! și descriptorul standard.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Mesajul și linia relevantă din trace.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">COMENZI ÎN SHELL</div><pre class="so-cell-body so-literal">./mesaj</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD</div><pre class="so-cell-body so-literal">Salut, SO!</pre></div></div><p class="so-example-note">Programul nu citește date. Comanda presupune că executabilul a fost compilat; trace-ul nu face parte din stdout.</p></section><section class="so-section"><h3 class="lbl">Sarcini</h3><ol>
+<li>Creează <code>mesaj.c</code> și scrie programul cu <code>write()</code> către stdout.</li>
+<li>Compilează; corectează erorile și avertismentele relevante.</li>
+<li>Rulează <code>./mesaj</code>, apoi <code>./mesaj &gt; rezultat.txt</code> și verifică fișierul.</li>
+<li>Observă cu <code>strace -e trace=write ./mesaj</code>.</li>
+<li>Identifică în trace: descriptorul, datele, octeții solicitați, valoarea returnată.</li>
+<li>Compară <code>write()</code> din program cu operația din <code>strace</code>.</li>
+</ol></section>
+<section class="so-section"><h3 class="lbl">Condiții</h3><p>Mesajul se afișează cu <code>write()</code>, nu cu <code>printf()</code>, <code>puts()</code> sau alte funcții de afișare. Folosești <code>STDOUT_FILENO</code>, nu valoarea 1. Programul compilează fără erori.</p></section>
+<section class="so-section"><h3 class="lbl">Rezultat așteptat și verificare</h3><p><code>./mesaj</code> produce <code>Salut, SO!</code>; după <code>./mesaj &gt; rezultat.txt</code>, același text este în fișier, fără modificarea codului. În trace trebuie să existe o linie de forma <code>write(1, "Salut, SO!\n", ...) = ...</code>. Compară <code>strace -e trace=write ./mesaj</code> cu <code>strace -e trace=write ./mesaj &gt; rezultat2.txt</code> și urmărește dacă programul scrie în continuare pe același descriptor.</p></section>
+<section class="so-section"><h3 class="lbl">Livrabil</h3><p><code>mesaj.c</code>; comanda de compilare; rezultatul execuției; fragmentul relevant din strace; explicația relației dintre <code>STDOUT_FILENO</code>, descriptorul 1 și redirecționare.</p><div class="callout"><b>Reflecție.</b> Cum e posibil ca același program, fără modificarea codului, să scrie o dată în terminal și altă dată într-un fișier?</div></section>
+</div>
+<!-- ---- A5 ---- -->
+<div class="pane so-problem" id="a5">
+<h2><span class="app-id">A5</span> Același rezultat, același mecanism?</h2>
+<table class="appmeta"><tr><th>Tipologie</th><td>Aplicație · 15 min · individual / perechi</td></tr><tr><th>Competențe</th><td>C2, C4, C5</td></tr><tr><th>Ciclu</th><td>anticipează · compară · observă · interpretează · demonstrează</td></tr></table>
+<p>Două programe C produc același rezultat vizibil, dar folosesc instrucțiuni diferite.</p>
+<pre class="c" data-lang="program_a.c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Salut, SO!\n");
+    return 0;
+}</code></pre>
+<pre class="c" data-lang="program_b.c"><code>#include &lt;unistd.h&gt;
+
+int main(void) {
+    write(STDOUT_FILENO, "Salut, SO!\n", 11);
+    return 0;
+}</code></pre>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">printf()</div><div class="so-cell-body">Funcție de bibliotecă pentru afișare.</div></div><div class="so-cell"><div class="so-cell-title">Trace</div><div class="so-cell-body">Înregistrarea apelurilor observate.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">API versus syscall</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">C, gcc, strace</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Nu presupuneți corespondență 1:1.</div></div></div></section><section class="so-section"><h3 class="lbl">Cerință</h3><p>Compară experimental programele și stabilește relația dintre instrucțiunile din cod și operațiile observabile la interfața cu SO. La final explici de ce <code>printf() ≠ write()</code>, chiar dacă rezultatul vizibil e identic.</p><pre class="sh"><code>gcc -Wall -Wextra program_a.c -o program_a
+gcc -Wall -Wextra program_b.c -o program_b
+strace -e trace=write ./program_a
+strace -e trace=write ./program_b</code></pre></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Cele două programe C din enunț.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Rezultatele și comparația apelurilor.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">COMENZI ÎN SHELL</div><pre class="so-cell-body so-literal">./program_a
+./program_b</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD</div><pre class="so-cell-body so-literal">Salut, SO!
+Salut, SO!</pre></div></div><p class="so-example-note">Executabilele sunt deja compilate. Fiecare afișează mesajul o singură dată. Trace-ul se inspectează separat.</p></section><section class="so-section"><h3 class="lbl">Sarcini</h3><ol>
+<li>Identifică instrucțiunea responsabilă de afișare în fiecare program.</li>
+<li>Predicție (cu justificare): dacă rezultatul vizibil e același, aștept sau nu aceeași interacțiune cu SO?</li>
+<li>Rulează ambele programe; compară rezultatele vizibile.</li>
+<li>Observă pe rând cu <code>strace</code>; identifică operația relevantă.</li>
+<li>Completează tabelul de mai jos.</li>
+<li>Decide dacă este corectă afirmația: „Dacă <code>strace</code> arată <code>write()</code> pentru Programul A, înseamnă că <code>printf()</code> este un apel de sistem.” Justifică.</li>
+</ol><div class="so-table-scroll"><table class="fill"><tr><th>Program</th><th>Cod sursă</th><th>Operație observată</th></tr>
+<tr><td>A</td><td><code>printf(...)</code></td><td contenteditable="true"></td></tr>
+<tr><td>B</td><td><code>write(...)</code></td><td contenteditable="true"></td></tr></table></div><p class="hint">Celulele de completat se salvează în browserul tău.</p></section>
+<section class="so-section"><h3 class="lbl">Condiții</h3><p>Nu modifica programele ca să obții rezultate diferite. Concluzia nu se bazează doar pe ce apare în terminal; folosești cel puțin o dovadă <code>strace</code> pentru fiecare program. Diferențiezi explicit codul scris de interacțiunea observată cu SO.</p></section>
+<section class="so-section"><h3 class="lbl">Verificare și livrabil</h3><p>Pentru fiecare program: funcția din sursă; operația din strace; descriptorul; textul văzut de utilizator. Verifică dacă dovezile susțin sau infirmă afirmația: „Două programe cu același rezultat vizibil trebuie să folosească aceeași interfață în codul sursă.” Predai tabelul completat și o concluzie tehnică de cel mult cinci rânduri despre <code>funcție de bibliotecă → apel de sistem → SO</code>, cu fragmentele de strace.</p><p class="hint">Trace-ul concret poate varia după biblioteca C și mediu; concluzia se formulează pe trace-ul tău, nu pe o presupunere.</p><div class="callout"><b>Reflecție.</b> De ce faptul că vezi <code>write(...)</code> la rularea unui program cu <code>printf(...)</code> nu demonstrează că <code>printf()</code> și <code>write()</code> sunt aceeași operație? Unde e nivelul suplimentar de abstractizare?</div></section>
+</div>
+<!-- ---- A6 ---- -->
+<div class="pane so-problem" id="a6">
+<h2><span class="app-id">A6</span> Clasa Book</h2>
+<table class="appmeta"><tr><th>Tipologie</th><td>Programare Java · 10 min · individual</td></tr><tr><th>Competențe</th><td>C6</td></tr></table>
+<p>Consolidezi mecanismele POO folosite de simulatoarele următoare. Nu modelează încă un mecanism SO.</p>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Constructor</div><div class="so-cell-body">Inițializează câmpurile obiectului.</div></div><div class="so-cell"><div class="so-cell-title">Instanță</div><div class="so-cell-body">Fiecare carte are stare proprie.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Clase și obiecte</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, displayInfo()</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Afișare prin metodă.</div></div></div></section><section class="so-section"><h3 class="lbl">Cerință</h3><p>Clasa <code>Book</code> cu câmpurile private <code>title</code>, <code>author</code>, <code>price</code>; constructor care le inițializează pe toate trei; metoda <code>displayInfo()</code>. În <code>main()</code> creezi două obiecte cu valori diferite și afișezi informațiile fiecăruia prin <code>displayInfo()</code>.</p><div class="so-table-scroll"><table><tr><th>Obiect</th><th>Titlu</th><th>Autor</th><th>Preț</th></tr><tr><td>book1</td><td>Operating Systems</td><td>A. Tanenbaum</td><td>250.0</td></tr><tr><td>book2</td><td>Java</td><td>H. Schildt</td><td>180.0</td></tr></table></div></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Titlu, autor, preț pentru fiecare carte.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Fișa fiecărei cărți.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Book("Operating Systems", "A. Tanenbaum", 250.0)
+Book("Java", "H. Schildt", 180.0)</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Operating Systems / A. Tanenbaum / 250.0
+Java / H. Schildt / 180.0</pre></div></div><p class="so-example-note">Nu se citesc date. Formatul afișării este un exemplu posibil pentru cele două obiecte, nu un format obligatoriu.</p></section><section class="so-section"><h3 class="lbl">Condiții</h3><ul><li>câmpurile sunt <code>private</code>;</li><li>valorile se inițializează prin constructor;</li><li>cele două obiecte au date diferite;</li><li>afișarea se face prin <code>displayInfo()</code>; nu duplica în <code>main()</code> instrucțiunile de afișare ale câmpurilor.</li></ul></section>
+<section class="so-section"><h3 class="lbl">Verificare și livrabil</h3><p>Schimbă prețul unuia dintre obiecte și rulează din nou: verifică dacă se modifică doar obiectul corespunzător și dacă ambele folosesc aceeași metodă <code>displayInfo()</code>. Livrabil: sursa cu clasa, constructorul, <code>displayInfo()</code>, cele două instanțe și o execuție corectă.</p><div class="callout"><b>Reflecție.</b> Care elemente ale programului descriu starea unui obiect și care descriu comportamentul lui?</div></section>
+</div>
+<!-- ---- A7 ---- -->
+<div class="pane so-problem" id="a7">
+<h2><span class="app-id">A7</span> Clasa Person · încapsulare și validarea stării</h2>
+<table class="appmeta"><tr><th>Tipologie</th><td>Programare Java · 10 min · individual</td></tr><tr><th>Competențe</th><td>C6</td></tr><tr><th>Ciclu</th><td>analizează · implementează · validează · testează · explică</td></tr></table>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Setter</div><div class="so-cell-body">Modifică starea controlat.</div></div><div class="so-cell"><div class="so-cell-title">Getter</div><div class="so-cell-body">Returnează o valoare a stării.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Încapsulare</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, setAge()</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Valoarea negativă este ignorată.</div></div></div></section><section class="so-section"><h3 class="lbl">Cerință</h3><p>Clasa <code>Person</code> cu câmpurile private <code>name</code> și <code>age</code>, gettere pentru ambele și <code>setAge()</code>. <code>setAge()</code> acceptă doar valori ≥ 0; la o valoare negativă, starea nu se modifică. Verifici clasa cu valori valide și invalide.</p><div class="so-table-scroll"><table><tr><th>Element</th><th>Valoare inițială</th><th>Valori de test</th></tr><tr><td>name</td><td>Ana</td><td>·</td></tr><tr><td>age</td><td>20</td><td>25, −5, 0</td></tr></table></div></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Nume, vârstă inițială și valori de actualizare.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Vârsta după fiecare apel.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">name = "Ana"
+age = 20
+setAge(25)
+setAge(-5)
+setAge(0)</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Ana
+20
+25
+25
+0</pre></div></div><p class="so-example-note">Nu se citesc date. Exemplu de afișare: numele, apoi vârsta inițială și vârsta după fiecare setter, pe linii separate.</p></section><section class="so-section"><h3 class="lbl">Sarcini</h3><ol><li>Definește clasa și cele două câmpuri private; inițializează un obiect.</li><li>Implementează gettere și <code>setAge()</code> cu validare.</li><li>Modifică vârsta cu o valoare validă și verifică noua stare.</li><li>Încearcă <code>-5</code>; verifică dacă obiectul și-a păstrat ultima stare validă.</li><li>Testează separat valoarea-limită <code>0</code>.</li></ol></section>
+<section class="so-section"><h3 class="lbl">Condiții</h3><p>Câmpuri private; citire prin gettere; modificare doar prin <code>setAge()</code>; o valoare negativă nu înlocuiește o valoare validă; <b>validarea este în clasă</b>, nu în codul care folosește obiectul.</p></section>
+<section class="so-section"><h3 class="lbl">Verificare</h3><p>Succesiunea <code>20 → 25 → −5 → 0</code> trebuie să dea: <code>20 → 25</code>, <code>−5</code> respins (rămâne 25), apoi <code>0</code>. Completează:</p><div class="so-table-scroll"><table class="fill"><tr><th>Valoare transmisă</th><th>Acceptată?</th><th>age după apel</th></tr>
+<tr><td>25</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td>-5</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td>0</td><td contenteditable="true"></td><td contenteditable="true"></td></tr></table></div><p><b>Livrabil:</b> clasa, gettere și <code>setAge()</code>, codul celor trei teste și rezultatele pentru 25, −5, 0.</p><div class="callout"><b>Reflecție.</b> De ce e preferabil ca regula <code>age &gt;= 0</code> să fie verificată de <code>setAge()</code>, în clasă, și nu separat în fiecare loc unde se modifică vârsta?</div></section>
+</div>
+<!-- ---- A8 ---- -->
+<div class="pane so-problem" id="a8">
+<h2><span class="app-id">A8</span> Employee, Manager și Developer · polimorfism</h2>
+<table class="appmeta"><tr><th>Tipologie</th><td>Programare Java · 10–15 min · individual</td></tr><tr><th>Competențe</th><td>C6</td></tr><tr><th>Ciclu</th><td>modelează · extinde · suprascrie · testează · explică</td></tr></table>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Suprascriere</div><div class="so-cell-body">Subclasa oferă propria implementare.</div></div><div class="so-cell"><div class="so-cell-title">Tip de bază</div><div class="so-cell-body">Referința comună permite apelul polimorfic.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Polimorfism</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, Employee[]</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Fără ramificații după tip.</div></div></div></section><section class="so-section"><h3 class="lbl">Cerință</h3><p>Clasa de bază <code>Employee</code> cu <code>double calculateSalary()</code> (salariu de bază) și subclasele <code>Manager</code> și <code>Developer</code>, fiecare suprascriind metoda cu altă valoare. În <code>main()</code> pui obiectele într-un <code>Employee[]</code> și afișezi salariul fiecăruia prin același apel <code>calculateSalary()</code>.</p><div class="so-table-scroll"><table><tr><th>Tip</th><th>Salariu returnat</th></tr><tr><td>Employee</td><td>3000.0</td></tr><tr><td>Manager</td><td>5000.0</td></tr><tr><td>Developer</td><td>4500.0</td></tr></table></div></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Obiectele Employee, Manager, Developer.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Salariile calculate în ordinea tabloului.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Employee
+Manager
+Developer
+Manager</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">3000.0
+5000.0
+4500.0
+5000.0</pre></div></div><p class="so-example-note">Nu se citesc date. Exemplul folosește afișarea directă a valorilor double, pe linii separate.</p></section><section class="so-section"><h3 class="lbl">Condiții</h3><ul><li><code>Manager</code> și <code>Developer</code> extind <code>Employee</code>;</li><li>metoda e suprascrisă în ambele, cu <code>@Override</code>;</li><li>obiectele sunt stocate într-un tablou declarat <code>Employee[]</code>;</li><li>parcurgerea folosește aceeași expresie pentru fiecare element;</li><li><b>fără <code>if</code>, <code>switch</code> sau verificări ale tipului concret</b>.</li></ul></section>
+<section class="so-section"><h3 class="lbl">Verificare</h3><pre class="java" data-lang="Java"><code>Employee[] employees = {
+    new Employee(),
+    new Manager(),
+    new Developer(),
+    new Manager()
+};</code></pre><div class="so-table-scroll"><table class="fill"><tr><th>Poziție</th><th>Tip concret</th><th>Rezultat</th></tr>
+<tr><td>0</td><td>Employee</td><td contenteditable="true"></td></tr><tr><td>1</td><td>Manager</td><td contenteditable="true"></td></tr><tr><td>2</td><td>Developer</td><td contenteditable="true"></td></tr><tr><td>3</td><td>Manager</td><td contenteditable="true"></td></tr></table></div><p>Verifică dacă pentru cele două obiecte <code>Manager</code> se execută aceeași implementare și dacă diferă de cele pentru <code>Employee</code> și <code>Developer</code>. <b>Livrabil:</b> cele trei clase, metodele implementate/suprascrise, tabloul, codul de parcurgere, rezultatul.</p><div class="callout"><b>Reflecție.</b> Variabila de parcurgere are tipul <code>Employee</code>, dar obiectul poate fi <code>Manager</code> sau <code>Developer</code>. Ce determină implementarea executată la <code>calculateSalary()</code> și de ce nu e nevoie de verificarea explicită a tipului prin <code>if</code>?</div></section>
+</div>
+<!-- ---- AS1 ---- -->
+<div class="pane so-problem" id="as1"><h2><span class="app-id">AS1</span> MiniOS · Incrementul 1: descriptori și resurse de I/O</h2><table class="appmeta"><tr><th>Tipologie</th><td>Aplicație semestrială · 30–35 min · individual</td></tr><tr><th>Competențe</th><td>C3</td></tr><tr><th>Ciclu</th><td>modelează · asociază · scrie · redirecționează · compară</td></tr></table><section class="so-section"><h3 class="lbl">CONTEXT</h3><p>În Linux ai observat că un program nu trebuie să identifice direct resursa concretă către care scrie. El poate utiliza un descriptor de fișier, iar Sistemul de Operare păstrează asocierea dintre descriptor și resursa deschisă.</p><p>Pentru ieșirea standard, programul utilizează în mod convențional descriptorul <code>1</code>:</p><div class="center">
+<p><code>program</code> <span class="math inline">→</span> <code>FD 1</code> <span class="math inline">→</span> <code>resursa asociată</code></p>
+</div><p>În execuția obișnuită, resursa asociată poate fi terminalul. După o redirecționare, același descriptor poate conduce către un fișier.</p><p>În primul increment MiniOS vei construi un <strong>model didactic simplificat</strong> al acestei idei.</p></section>
+<section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Abstracție I/O</div><div class="so-cell-body">Interfață comună pentru resurse.</div></div><div class="so-cell"><div class="so-cell-title">Asociere FD</div><div class="so-cell-body">Descriptorul poate desemna altă resursă.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Modelarea descriptorilor</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, C, MiniOS</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Model didactic, nu kernel real.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Construiește primul increment al proiectului <strong>MiniOS</strong> astfel încât o aplicație să poată solicita scrierea unui mesaj printr-un <strong>descriptor numeric</strong>, fără să cunoască direct resursa concretă asociată acestuia.</p><p>Modelul trebuie să permită:</p><ul>
+<li><p>definirea unei abstracții comune pentru resursele de ieșire;</p></li>
+<li><p>asocierea unui descriptor numeric cu o resursă de ieșire;</p></li>
+<li><p>scrierea prin descriptorul <code>1</code>;</p></li>
+<li><p>schimbarea resursei asociate descriptorului <code>1</code>;</p></li>
+<li><p>repetarea aceleiași operații de scriere după schimbarea asocierii.</p></li>
+</ul><p>Modelul conceptual este:</p><div class="center">
+<p><code>OperatingSystemSimulator</code> <span class="math inline">→</span> <code>IOManager</code> <span class="math inline">→</span> <code>FD</code> <span class="math inline">→</span> <code>OutputResource</code> <span class="math inline">→</span> <code>resursă concretă</code></p>
+</div><p>În acest increment vor exista două resurse concrete:</p><div class="center">
+<p><code>TerminalOutput</code> și <code>FileOutput</code></p>
+</div></section>
+<section class="so-section"><h3 class="lbl">DATE DE INTRARE</h3><p>Pentru prima scriere:</p><pre><code>fd = 1
+mesaj = "Salut din MiniOS!"</code></pre><p>Pentru a doua scriere se păstrează același descriptor:</p><pre><code>fd = 1
+mesaj = "Acum scriu intr-un fisier!"</code></pre><p>Între cele două operații se schimbă numai resursa asociată descriptorului <code>1</code>.</p></section>
+<section class="so-section"><h3 class="lbl">DATE DE IEȘIRE</h3><p>În prima configurație:</p><pre><code>Salut din MiniOS!</code></pre><p>După schimbarea asocierii:</p><p>iar mesajul:</p><pre><code>Acum scriu intr-un fisier!</code></pre><p>trebuie să fie disponibil în fișierul <code>rezultat.txt</code>.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Descriptor 1 și două mesaje.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Primul mesaj la terminal, al doilea în fișier.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">FD 1: TerminalOutput
+os.write(1, "Salut din MiniOS!")
+FD 1: FileOutput("rezultat.txt")
+os.write(1, "Acum scriu intr-un fisier!")</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD</div><pre class="so-cell-body so-literal">Salut din MiniOS!</pre></div><div class="so-cell"><div class="so-cell-title">rezultat.txt (inițial gol)</div><pre class="so-cell-body so-literal">Acum scriu intr-un fisier!</pre></div></div><p class="so-example-note">Configurația nu este intrare standard. Fișierul trebuie să fie inițial gol sau inexistent; implementarea FileOutput adaugă la sfârșit. Asocierile FD nu sunt afișate de program.</p></section>
+<section class="so-section"><h3 class="lbl">SOLUȚIE</h3><p><strong>1. Abstracția resursei de ieșire</strong></p><pre class="java"><code>public interface OutputResource {
+    void write(String data);
+}</code></pre><p><code>OutputResource</code> nu este descriptorul. El reprezintă în model categoria resurselor către care se poate realiza o operație de ieșire.</p><p><strong>2. Resursa TerminalOutput</strong></p><pre class="java"><code>public class TerminalOutput
+        implements OutputResource {
+
+    @Override
+    public void write(String data) {
+        System.out.println(data);
+    }
+}</code></pre><p><code>TerminalOutput</code> este o implementare concretă a abstracției <code>OutputResource</code>. Operația sa <code>write()</code> trimite datele către ieșirea standard Java.</p><p><strong>3. Resursa FileOutput</strong></p><pre class="java"><code>import java.io.FileWriter;
+import java.io.IOException;
+
+public class FileOutput
+        implements OutputResource {
+
+    private final String fileName;
+
+    public FileOutput(String fileName) {
+        this.fileName = fileName;
+    }
+
+    @Override
+    public void write(String data) {
+
+        try (FileWriter writer =
+                 new FileWriter(fileName, true)) {
+
+            writer.write(
+                data + System.lineSeparator()
+            );
+
+        } catch (IOException e) {
+
+            throw new RuntimeException(e);
+        }
+    }
+}</code></pre><p><code>FileOutput</code> respectă același contract <code>OutputResource</code>, dar trimite datele către un fișier.</p><p><strong>4. Tabela simplificată de descriptori</strong></p><p>În MiniOS, asocierea dintre numărul descriptorului și resursa concretă este păstrată într-un tablou.</p><p>În acest model simplificat, numărul descriptorului este utilizat direct ca indice în tabelă.</p><pre class="java"><code>public class DescriptorTable {
+
+    private final OutputResource[] table =
+        new OutputResource[10];
+
+    public void associate(
+            int fd,
+            OutputResource resource) {
+
+        table[fd] = resource;
+    }
+
+    public OutputResource get(int fd) {
+
+        if (fd &lt; 0 ||
+            fd &gt;= table.length ||
+            table[fd] == null) {
+
+            throw new IllegalArgumentException(
+                "Descriptor invalid: " + fd
+            );
+        }
+
+        return table[fd];
+    }
+}</code></pre><p>În acest model:</p><div class="center">
+<div class="so-table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>FD</strong></th>
+<th style="text-align: left;"><strong>Resursa asociată</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>TerminalOutput</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+</div><p>Astfel, apelul:</p><pre><code>descriptors.get(1)</code></pre><p>înseamnă conceptual:</p><div class="center">
+<p><code>FD 1</code> <span class="math inline">→</span> <code>table[1]</code> <span class="math inline">→</span> <code>TerminalOutput</code></p>
+</div><p>Operația:</p><pre><code>descriptors.associate(
+    1,
+    new TerminalOutput()
+);</code></pre><p>stabilește asocierea:</p><div class="center">
+<p><code>table[1]</code> <span class="math inline">→</span> <code>TerminalOutput</code></p>
+</div><p>Dacă ulterior executăm:</p><pre><code>descriptors.associate(
+    1,
+    new FileOutput("rezultat.txt")
+);</code></pre><p>descriptorul rămâne același, dar resursa asociată lui se schimbă:</p><div class="center">
+<p><code>table[1]</code> <span class="math inline">→</span> <code>FileOutput</code></p>
+</div><blockquote>
+<p>Tabloul <code>OutputResource[]</code> este o simplificare didactică folosită de MiniOS pentru a face vizibilă relația dintre un descriptor numeric și resursa asociată acestuia. Nu presupunem că Linux implementează intern tabela descriptorilor sub forma unui tablou Java.</p>
+</blockquote><p><strong>5. Gestionarea operației de I/O</strong></p><pre class="java"><code>public class IOManager {
+
+    private final DescriptorTable descriptors;
+
+    public IOManager(
+            DescriptorTable descriptors) {
+
+        this.descriptors = descriptors;
+    }
+
+    public void write(
+            int fd,
+            String data) {
+
+        OutputResource resource =
+            descriptors.get(fd);
+
+        resource.write(data);
+    }
+}</code></pre><p><code>IOManager</code> primește descriptorul și datele care trebuie scrise.</p><p>Operația:</p><pre><code>descriptors.get(fd)</code></pre><p>răspunde la întrebarea:</p><blockquote>
+<p>Ce resursă este asociată acestui descriptor?</p>
+</blockquote><p>După identificarea resursei, operația:</p><pre><code>resource.write(data)</code></pre><p>deleagă scrierea către resursa concretă.</p><p><strong>6. Integrarea în MiniOS</strong></p><pre class="java"><code>public class OperatingSystemSimulator {
+
+    private final IOManager ioManager;
+
+    public OperatingSystemSimulator(
+            IOManager ioManager) {
+
+        this.ioManager = ioManager;
+    }
+
+    public void write(
+            int fd,
+            String data) {
+
+        ioManager.write(fd, data);
+    }
+}</code></pre><p>Aplicația poate astfel solicita:</p><pre><code>os.write(1, "Salut!");</code></pre><p>fără să cunoască direct resursa asociată descriptorului <code>1</code>.</p><p><strong>7. Programul principal</strong></p><pre class="java"><code>public class Main {
+
+    public static void main(String[] args) {
+
+        DescriptorTable descriptors =
+            new DescriptorTable();
+
+        descriptors.associate(
+            1,
+            new TerminalOutput()
+        );
+
+        IOManager ioManager =
+            new IOManager(descriptors);
+
+        OperatingSystemSimulator os =
+            new OperatingSystemSimulator(
+                ioManager
+            );
+
+        os.write(
+            1,
+            "Salut din MiniOS!"
+        );
+
+        descriptors.associate(
+            1,
+            new FileOutput(
+                "rezultat.txt"
+            )
+        );
+
+        os.write(
+            1,
+            "Acum scriu intr-un fisier!"
+        );
+    }
+}</code></pre><p>Observă că cele două operații folosesc exact același descriptor:</p><pre><code>os.write(1, ...)</code></pre><p>Ceea ce se schimbă este numai resursa asociată lui.</p></section>
+<section class="so-section"><h3 class="lbl">TRASEUL OPERAȚIEI</h3><p>În prima configurație:</p><div class="center">
+<p><code>os.write(1, mesaj)</code> <span class="math inline">→</span> <code>IOManager</code> <span class="math inline">→</span> <code>table[1]</code> <span class="math inline">→</span> <code>TerminalOutput</code> <span class="math inline">→</span> <code>write(mesaj)</code></p>
+</div><p>Mesajul ajunge în terminal.</p><p>După schimbarea asocierii:</p><div class="center">
+<p><code>os.write(1, mesaj)</code> <span class="math inline">→</span> <code>IOManager</code> <span class="math inline">→</span> <code>table[1]</code> <span class="math inline">→</span> <code>FileOutput</code> <span class="math inline">→</span> <code>write(mesaj)</code></p>
+</div><p>Mesajul ajunge în fișier.</p><p>Prin urmare:</p><div class="center">
+<p><strong>descriptorul rămâne același; resursa asociată se poate schimba.</strong></p>
+</div></section>
+<section class="so-section"><h3 class="lbl">COMPARAȚIE CU SISTEMUL REAL</h3><p>Construiește programul C:</p><pre class="sourceCode objectivec"><code class="sourceCode objectivec"><span><span class="pp">#include </span><span class="im">&lt;unistd.h&gt;</span></span>
+<span></span>
+<span><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span></span>
+<span>    <span class="dt">const</span> <span class="dt">char</span> mesaj<span class="op">[]</span> <span class="op">=</span></span>
+<span>        <span class="st">"Salut din Linux!</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
+<span></span>
+<span>    write<span class="op">(</span></span>
+<span>        STDOUT_FILENO<span class="op">,</span></span>
+<span>        mesaj<span class="op">,</span></span>
+<span>        <span class="kw">sizeof</span><span class="op">(</span>mesaj<span class="op">)</span> <span class="op">-</span> <span class="dv">1</span></span>
+<span>    <span class="op">);</span></span>
+<span></span>
+<span>    <span class="kw">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span><span class="op">}</span></span></code></pre><p>Compilează:</p><pre><code>gcc output.c -o output</code></pre><p>Execută normal:</p><pre><code>./output</code></pre><p>Observă operația de scriere:</p><pre><code>strace -e trace=write ./output</code></pre><p>Poți observa o linie de forma:</p><pre><code>write(1, "Salut din Linux!\n", ...) = ...</code></pre><p><code>STDOUT_FILENO</code> reprezintă descriptorul standard <code>1</code>.</p><p>Apoi schimbă destinația ieșirii:</p><pre><code>./output &gt; rezultat-linux.txt
+cat rezultat-linux.txt</code></pre><p>și repetă observația:</p><pre><code>strace -e trace=write ./output \
+    &gt; rezultat-linux.txt</code></pre><p>Programul continuă să utilizeze descriptorul <code>1</code>, dar ieșirea sa este asociată acum cu fișierul.</p></section>
+<section class="so-section"><h3 class="lbl">CE TREBUIE OBSERVAT</h3><p>Comparația urmărește <strong>principiul</strong>, nu o corespondență internă 1-la-1 între Java și Linux.</p><div class="center">
+<div class="so-table-scroll"><table style="width:90%;">
+<colgroup>
+<col style="width: 43%"/>
+<col style="width: 47%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>MiniOS — model Java</strong></th>
+<th style="text-align: left;"><strong>Linux — sistem real</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>int fd</code></td>
+<td style="text-align: left;">descriptor utilizat de proces</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>DescriptorTable</code></td>
+<td style="text-align: left;">model didactic al asocierii descriptor–resursă</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>table[fd]</code></td>
+<td style="text-align: left;">resursa asociată descriptorului în model</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>OutputResource</code></td>
+<td style="text-align: left;">abstracție Java pentru o resursă de ieșire</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>TerminalOutput</code> / <code>FileOutput</code></td>
+<td style="text-align: left;">resurse concrete modelate</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>os.write(1,...)</code></td>
+<td style="text-align: left;">utilizarea descriptorului <code>1</code> pentru scriere</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">schimbarea lui <code>table[1]</code></td>
+<td style="text-align: left;">schimbarea destinației asociate ieșirii</td>
+</tr>
+</tbody>
+</table></div>
+</div><blockquote>
+<p><code>DescriptorTable</code>, <code>IOManager</code> și <code>OutputResource</code> sunt construcții ale simulatorului MiniOS.</p>
+<p>Ele nu trebuie interpretate drept clase sau structuri interne reale ale kernelului Linux.</p>
+<p>MiniOS păstrează numai ideea esențială:</p>
+<div class="center">
+<p><strong>descriptor</strong> <span class="math inline">→</span> <strong>resursă asociată</strong> <span class="math inline">→</span> <strong>operație</strong></p>
+</div>
+</blockquote></section>
+<section class="so-section"><h3 class="lbl">VERIFICARE</h3><p>La final trebuie să poți explica:</p><ol>
+<li><p>ce reprezintă descriptorul <code>1</code>;</p></li>
+<li><p>care este diferența dintre descriptor și resursa asociată;</p></li>
+<li><p>de ce <code>OutputResource</code> nu este un file descriptor;</p></li>
+<li><p>ce rol are <code>DescriptorTable</code>;</p></li>
+<li><p>ce reprezintă <code>table[1]</code>;</p></li>
+<li><p>ce se întâmplă când MiniOS execută <code>os.write(1, mesaj)</code>;</p></li>
+<li><p>ce se schimbă atunci când descriptorul <code>1</code> este asociat cu <code>FileOutput</code>;</p></li>
+<li><p>de ce apelul <code>os.write(1, mesaj)</code> poate rămâne neschimbat;</p></li>
+<li><p>ce reprezintă <code>STDOUT_FILENO</code> în programul C;</p></li>
+<li><p>ce asemănare conceptuală există între schimbarea asocierii în MiniOS și redirecționarea stdout în Linux;</p></li>
+<li><p>de ce modelul Java nu trebuie confundat cu implementarea reală a Linux.</p></li>
+</ol></section>
+<section class="so-section"><h3 class="lbl">LIVRABIL</h3><p>Păstrează proiectul în forma:</p><pre><code>MiniOS/
+|
++-- java/
+|   +-- Main.java
+|   +-- OperatingSystemSimulator.java
+|   +-- IOManager.java
+|   +-- DescriptorTable.java
+|   +-- OutputResource.java
+|   +-- TerminalOutput.java
+|   `-- FileOutput.java
+|
+`-- linux/
+    +-- output.c
+    `-- rezultat-linux.txt</code></pre><p>Acesta reprezintă <strong>Incrementul 1</strong>. Proiectul nu se recreează la laboratorul următor, ci va fi extins incremental.</p><p>Starea MiniOS după AS1 este:</p><pre><code>MiniOS
+ |
+ +-- IOManager
+       |
+       +-- DescriptorTable
+             |
+             +-- [1] -&gt; OutputResource
+                          |
+                          +-- TerminalOutput
+                          `-- FileOutput</code></pre><blockquote>
+<p><strong>Întrebarea pentru următorul increment:</strong></p>
+<p>În Linux, descriptorii există în contextul unui proces. Dacă MiniOS trebuie să modeleze mai multe programe aflate în execuție, <strong>cine ar trebui să dețină tabela de descriptori?</strong></p>
+</blockquote><p>Această întrebare pregătește <strong>AS2 — Procese</strong>: introducerea procesului și mutarea treptată a tabelei de descriptori în contextul procesului modelat.</p></section>
+</div>
+<!-- ================= APLICAȚII SUPLIMENTARE ================= -->
+<div class="pane" id="bazin">
+<h2>Aplicații suplimentare</h2>
+<p>Activități pentru consolidare, diferențiere sau lucru individual. Aceste aplicații au rol formativ. Punctajul se acordă exclusiv prin secțiunea Temă.</p>
+<table><tr><th>Cod</th><th>Aplicație</th><th>Tip</th><th>Scop</th></tr>
+<tr><td>A9</td><td>Builtin sau program extern?</td><td>Shell</td><td>clasificarea și verificarea comenzilor</td></tr>
+<tr><td>A10</td><td>Unde ajunge ieșirea?</td><td>Shell</td><td>fluxuri standard și redirecționare</td></tr>
+<tr><td>A11</td><td>Ce descriptori sunt deschiși?</td><td>Linux</td><td>investigarea descriptorilor prin /proc</td></tr>
+<tr><td>A12</td><td>API sau system call?</td><td>C / Linux</td><td>codul sursă vs. apelurile observate</td></tr>
+<tr><td>A13</td><td>Instrumente muzicale</td><td>Java</td><td>interfețe și implementări multiple</td></tr>
+<tr><td>A14</td><td>Vehicule descrise polimorfic</td><td>Java</td><td>interfață, moștenire, polimorfism</td></tr></table>
+<details class="so-problem"><summary>A9 · Builtin sau program extern? <span class="chips"><span class="c">C1</span><span class="c">C4</span></span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Builtin</div><div class="so-cell-body">Comandă implementată în shell.</div></div><div class="so-cell"><div class="so-cell-title">Executabil extern</div><div class="so-cell-body">Program separat.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Clasificarea comenzilor</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Bash, type</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Verificați în mediul propriu.</div></div></div></section><section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Investighează <code>cd</code>, <code>pwd</code>, <code>echo</code>, <code>cat</code>, <code>ls</code>, <code>printf</code>. Pentru fiecare: recunoaște shell-ul comanda ca builtin? există și o implementare externă? ce executabil ar fi ales dacă ceri explicit programul extern? Nu clasifica din memorie; folosește <code>type</code>, <code>command -V</code>, <code>command -v</code> și păstrează rezultatele ca dovezi.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Lista comenzilor din cerință.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Clasificare cu dovezi.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">COMENZI ÎN SHELL</div><pre class="so-cell-body so-literal">LC_ALL=C type cd</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD</div><pre class="so-cell-body so-literal">cd is a shell builtin</pre></div></div><p class="so-example-note">Ieșire Bash în localizarea C.</p><p><b>Livrabil:</b> tabel cu fiecare comandă, clasificarea obținută și dovada folosită.</p></section></div></details>
+<details class="so-problem"><summary>A10 · Unde ajunge ieșirea? <span class="chips"><span class="c">C3</span><span class="c">C4</span></span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">stdout</div><div class="so-cell-body">Fluxul standard de ieșire.</div></div><div class="so-cell"><div class="so-cell-title">Append</div><div class="so-cell-body">Adaugă la sfârșitul fișierului.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Redirecționare</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Bash</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Distingeți suprascrierea de adăugare.</div></div></div></section><section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Construiește un experiment în care aceeași comandă rulează cu ieșirea standard conectată la terminal, redirecționată într-un fișier și adăugată la sfârșitul unui fișier existent.</p><pre class="sh"><code>echo "SO"
+echo "SO" &gt; rezultat.txt
+echo "SO" &gt;&gt; rezultat.txt</code></pre><p>Pentru fiecare caz identifică destinația stdout și explică ce s-a schimbat și ce a rămas neschimbat din perspectiva programului. <b>Livrabil:</b> rezultatele celor trei experimente și o explicație de cel mult 4 rânduri.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Comenzi echo și fișier rezultat.txt.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Textul în terminal sau fișier.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">COMENZI ÎN SHELL</div><pre class="so-cell-body so-literal">echo "SO"
+echo "SO" &gt; rezultat.txt
+echo "SO" &gt;&gt; rezultat.txt</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD</div><pre class="so-cell-body so-literal">SO</pre></div><div class="so-cell"><div class="so-cell-title">rezultat.txt</div><pre class="so-cell-body so-literal">SO
+SO</pre></div></div></section></div></details>
+<details class="so-problem"><summary>A11 · Ce descriptori sunt deschiși? <span class="chips"><span class="c">C3</span><span class="c">C4</span><span class="c">C5</span></span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">PID</div><div class="so-cell-body">Identificator de proces.</div></div><div class="so-cell"><div class="so-cell-title">/proc</div><div class="so-cell-body">Interfață Linux pentru informații despre procese.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Inspecția resurselor</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Linux, /proc, ls</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Destinațiile pot varia.</div></div></div></section><section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Pornește un program care rămâne suficient în execuție, identifică-i PID-ul și examinează <code>ls -l /proc/&lt;PID&gt;/fd</code>. Identifică FD 0, 1, 2 și resursele către care duc; dacă există alți descriptori, investighează-i separat. (Din glosarul WSL: <code>sleep 300 &amp;</code>, <code>PID=$!</code>, <code>readlink /proc/$PID/fd/0</code>, <code>kill $PID</code>.)</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Un proces activ și PID-ul său.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Descriptorii și resursele asociate.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">COMENZI ÎN SHELL</div><pre class="so-cell-body so-literal">sleep 30 &lt;/dev/null &gt;/dev/null 2&gt;/dev/null &amp;
+pid=$!
+for fd in 0 1 2; do
+  readlink /proc/$pid/fd/$fd
+done
+kill "$pid"</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD</div><pre class="so-cell-body so-literal">/dev/null
+/dev/null
+/dev/null</pre></div></div><p class="so-example-note">Exemplu controlat: toate cele trei fluxuri ale procesului sunt redirecționate spre /dev/null. readlink afișează țintele fără metadatele variabile ale ls -l; investigația cerută cu ls -l rămâne obligatorie.</p><p><b>Livrabil:</b> tabel <code>FD | Resursă observată | Interpretare</code>.</p></section></div></details>
+<details class="so-problem"><summary>A12 · API sau system call? <span class="chips"><span class="c">C2</span><span class="c">C4</span></span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">API</div><div class="so-cell-body">Interfață utilizată de programator.</div></div><div class="so-cell"><div class="so-cell-title">Syscall</div><div class="so-cell-body">Cerere controlată către kernel.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">API versus syscall</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">C, strace</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Nu identificați API-ul cu syscall-ul.</div></div></div></section><section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Scrie un program C minimal care afișează un mesaj cu o funcție de bibliotecă, rulează-l cu <code>strace</code> și compară instrucțiunea din cod cu apelurile observate. Răspunde argumentat: <i>o funcție folosită de program este în mod obligatoriu un apel de sistem?</i> Identifică separat: operația exprimată în sursă; funcția/API-ul; apelurile relevante din strace.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Program C cu funcție de afișare.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Mesaj și apeluri observate.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">FRAGMENT DE COD C (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">printf("Salut");</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD (FĂRĂ LINIE NOUĂ)</div><pre class="so-cell-body so-literal">Salut</pre></div></div><p class="so-example-note">Fragmentul se execută într-un program C complet, fără alte afișări. Trace-ul se inspectează separat.</p><p><b>Livrabil:</b> codul C, dovada din trace, concluzia argumentată.</p></section></div></details>
+<details class="so-problem"><summary>A13 · Instrumente muzicale printr-o interfață <span class="chips"><span class="c">C6</span></span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Interfață</div><div class="so-cell-body">Declară operația comună.</div></div><div class="so-cell"><div class="so-cell-title">Implementare</div><div class="so-cell-body">Fiecare instrument definește comportamentul.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Contract comun</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, Playable</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Textul exact nu este impus.</div></div></div></section><section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Interfața <code>Playable</code> cu metoda <code>play()</code>; clasele <code>Guitar</code> și <code>Piano</code> o implementează diferit. În <code>main()</code> declari variabile de tip <code>Playable</code>, le asociezi obiecte din cele două clase și apelezi <code>play()</code>. <b>Livrabil:</b> interfața, cele două implementări, rezultatul execuției.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Obiecte Guitar și Piano.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Două mesaje distincte.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Guitar
+Piano</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Chitara canta.
+Pianul canta.</pre></div></div><p class="so-example-note">Nu se citesc date. Mesajele reprezintă un format posibil.</p></section></div></details>
+<details class="so-problem"><summary>A14 · Vehicule descrise polimorfic <span class="chips"><span class="c">C6</span></span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Ierarhie</div><div class="so-cell-body">Vehicle reunește proprietățile comune.</div></div><div class="so-cell"><div class="so-cell-title">Descriere</div><div class="so-cell-body">Subclasele adaugă detalii specifice.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Interfață și moștenire</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, Describable</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Formatare la alegere.</div></div></div></section><section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Interfața <code>Describable</code> cu <code>describe()</code>; clasa <code>Vehicle</code> (câmpuri <code>brand</code>, <code>model</code>) o implementează; <code>Car</code> și <code>Motorcycle</code> extind <code>Vehicle</code> și suprascriu <code>describe()</code>, incluzând un element specific tipului. Creezi mai multe obiecte, le tratezi printr-un tip comun și verifici rezultatele. <b>Livrabil:</b> interfața, ierarhia, rezultatul experimentului.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Marcă, model și detaliu specific.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Descriere pentru fiecare vehicul.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Car: Dacia Logan, 4 uși
+Motorcycle: Honda CB500, 500 cm³</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Dacia Logan, 4 uși
+Honda CB500, 500 cm³</pre></div></div><p class="so-example-note">Nu se citesc date. Descrierile reprezintă un format posibil.</p></section></div></details>
+</div>
+</div><!-- /Aplicații din laborator -->
+<div class="pane" id="home">
+<h2>Temă · Activitate individuală evaluată</h2>
+<p>Se evaluează 13 aplicații, organizate în două părți: cinci cu rezolvare disponibilă (consolidare) și opt de rezolvat independent. Fiecare parte se punctează separat, din 10 puncte. Fișa de aplicații din laborator are rol formativ.</p>
+<h3>Partea I – Aplicații cu rezolvare disponibilă</h3><div class="so-table-scroll"><table><tr><th>Aplicație</th><th>Titlu</th><th>Punctaj</th></tr><tr><td><a href="#r1">R1</a></td><td>BankAccount cu depunere și retragere</td><td>2 p</td></tr><tr><td><a href="#r2">R2</a></td><td>Ierarhia Animal și polimorfismul</td><td>2 p</td></tr><tr><td><a href="#r3">R3</a></td><td>Aria totală a formelor geometrice</td><td>2 p</td></tr><tr><td><a href="#r4">R4</a></td><td>Numere perfecte și evaluator</td><td>2 p</td></tr><tr><td><a href="#r5">R5</a></td><td>CMMDC, CMMMC și evaluator cu raport</td><td>2 p</td></tr><tr><th colspan="2">Totalul părții</th><th>10 p</th></tr></table></div><h3>Partea II – Aplicații de rezolvat independent</h3><div class="so-table-scroll"><table><tr><th>Aplicație</th><th>Titlu</th><th>Punctaj</th></tr><tr><td><a href="#h1">H1</a></td><td>Clasa Book</td><td>0,8 p</td></tr><tr><td><a href="#h2">H2</a></td><td>Clasa Person</td><td>0,8 p</td></tr><tr><td><a href="#h3">H3</a></td><td>Employee, Manager și Developer</td><td>0,8 p</td></tr><tr><td><a href="#h4">H4</a></td><td>Interfața Playable</td><td>0,8 p</td></tr><tr><td><a href="#h5">H5</a></td><td>Interfața Describable și vehicule</td><td>0,8 p</td></tr><tr><td><a href="#h6">H6</a></td><td>Palindroame</td><td>2 p</td></tr><tr><td><a href="#h7">H7</a></td><td>Cea mai mare sumă a cifrelor</td><td>2 p</td></tr><tr><td><a href="#h8">H8</a></td><td>Un evaluator mai bun</td><td>2 p</td></tr><tr><th colspan="2">Totalul părții</th><th>10 p</th></tr></table></div><p><b>Nota finală:</b> 0,3 × P<sub>I</sub> + 0,7 × P<sub>II</sub> (maximum 10 puncte).</p><h2>Modalitatea de predare</h2>
+<p>În Moodle se încarcă exact două fișiere distincte pentru fiecare laborator:</p>
+<ul><li><b><code>Nume_Prenume_L1.pdf</code></b>: un document comun cu capturile de ecran ale rezultatelor execuției, identificate prin codul aplicației (R01–R05 și H01–H08). Se includ capturi suplimentare numai dacă sunt necesare pentru a demonstra funcționalitățile și testele cerute. Pentru evaluatoare, capturile trebuie să prezinte verdictele, punctajele și celelalte rezultate solicitate.</li>
+<li><b><code>Nume_Prenume_L1.zip</code></b>: arhivă cu fișierele sursă. Regula este un fișier per aplicație, denumit după indicativ și extensia limbajului, de exemplu <code>H01.java</code>. Pentru Java, clasa publică ce conține metoda <code>main</code> trebuie să aibă numele fișierului (de exemplu H01); celelalte clase pot fi definite în același fișier fără modificatorul <code>public</code>. Dacă o aplicație necesită mai multe surse, scripturi sau fișiere de test, acestea se grupează într-un director cu indicativul aplicației (de exemplu R04), păstrând denumirile necesare execuției.</li></ul>
+<div class="callout tip">Nu se predau enunțuri copiate, cod în PDF, explicații scrise, tabele completate separat, rapoarte de activitate, executabile sau fișiere intermediare de compilare. Rezultatele și rapoartele generate de programe se demonstrează prin capturi de ecran. Fișierele de intrare și de referință necesare rulării se includ în ZIP numai când sunt necesare pentru reproducerea testelor.</div>
+<h3>Criterii de evaluare</h3><p>Punctajul fiecărei aplicații se acordă pentru corectitudinea implementării (50%), respectarea cerințelor (30%) și corectitudinea rezultatelor și testarea (20%). Verificarea se realizează pe baza surselor și capturilor, inclusiv prin compilare și execuție, după caz.</p>
+<p>Aplicațiile R1–R3 și H1–H5 se realizează în Java. R4–R5 și H6–H8 păstrează limbajele și mediile precizate în cerințele originale (C++, Python, Windows Batch și Bash). Pentru aceste aplicații, materialul A8_SO este suport tehnic necesar, complementar fișei de aplicații din laborator.</p>
+<section class="so-theme-group"><h2>Partea I – Aplicații cu rezolvare disponibilă</h2><p class="callout tip">5 aplicații · 10 puncte · 30% din nota finală. Rezolvările se găsesc în A1_SO (problemele rezolvate 1–3) și A8_SO (problemele rezolvate 1–2). Studiați, reproduceți individual și verificați soluțiile, inclusiv completările cerute.</p><details class="so-problem" id="r1"><summary><span class="app-id">R1</span> BankAccount cu depunere și retragere <span class="badge y">2 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Încapsulare</div><div class="so-cell-body">Starea este protejată prin metode.</div></div><div class="so-cell"><div class="so-cell-title">Validare</div><div class="so-cell-body">Operațiile nevalide păstrează starea.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Stare și validare</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, constructor, metode</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Sumele nepozitive sunt respinse.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Un cont bancar este caracterizat prin soldul disponibil. Se dorește un program Java care permite depuneri și retrageri, fără ca o operație nevalidă să modifice soldul.</p><p>Implementați clasa BankAccount, cu sold privat, constructor, getter pentru sold, depunere și retragere. Depunerea acceptă numai sume pozitive. Retragerea acceptă numai o sumă pozitivă care nu depășește soldul; întoarce o valoare booleană care indică succesul.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Clasa BankAccount: câmp privat double balance; constructor BankAccount(double initialBalance); metode publice double getBalance(), void deposit(double amount), boolean withdraw(double amount). Soldul inițial folosit în teste este nenegativ.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Sold inițial și sume pentru operații.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Sold actualizat și verdictul retragerii.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">new BankAccount(100.0)
+deposit(50.0)
+withdraw(200.0)
+withdraw(40.0)</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">150.0
+false 150.0
+true 110.0</pre></div></div><p class="so-example-note">Nu se citesc date. Exemplul acoperă primele trei operații; pentru afișare se folosesc soldul pe o linie, apoi verdictul și soldul separate prin spațiu. Celelalte teste rămân obligatorii.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Definiți clasa și inițializați un cont cu soldul 100.</li><li>Depuneți 50 și afișați soldul. Încercați retragerea a 200 și afișați rezultatul boolean și soldul rămas.</li><li>Retrageți apoi 40. Încercați o depunere de -10 și o retragere de -5; testați și retragerea de 0.</li><li>Verificați că depunerile nepozitive sunt ignorate, iar retragerile nevalide întorc false și păstrează soldul.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A1_SO, problema rezolvată 1. <b>Model didactic:</b> A2 (model de clasă și stare).</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>După depunere: 150; retragerea de 200: false, sold 150; retragerea de 40: true, sold 110; operațiile nevalide păstrează 110.</p></section>
+</div></details>
+<details class="so-problem" id="r2"><summary><span class="app-id">R2</span> Ierarhia Animal și polimorfismul <span class="badge y">2 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Moștenire</div><div class="so-cell-body">Subclasele extind clasa de bază.</div></div><div class="so-cell"><div class="so-cell-title">Polimorfism</div><div class="so-cell-body">Același apel produce comportamente specifice.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Suprascriere</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, Animal[]</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Fără verificarea tipului concret.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Un program trebuie să reprezinte animale de tipuri diferite și să afișeze sunetul specific fiecăruia printr-o interfață comună de utilizare.</p><p>Implementați clasele Animal, Dog și Cat. Clasa Animal are câmpul name și metoda makeSound(); Dog și Cat suprascriu metoda pentru a afișa comportamente distincte. Stocați obiectele într-un tablou Animal[] și apelați makeSound() într-o buclă.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Animal conține name (String), constructor și metoda publică void makeSound(). Dog și Cat extind Animal, primesc numele prin constructor și suprascriu makeSound().</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Numele și tipurile animalelor.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Sunetul fiecărui animal.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Dog("Rex")
+Cat("Miau")</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Rex latra.
+Miau toarce.</pre></div></div><p class="so-example-note">Nu se citesc date. Exemplul prezintă ieșirea pentru primele două obiecte.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Construiți cele trei clase.</li><li>Creați în main un Dog cu numele Rex și un Cat cu numele Miau și introduceți-le într-un tablou Animal[].</li><li>Parcurgeți tabloul și apelați aceeași metodă makeSound() pentru fiecare obiect, fără if, switch sau instanceof pentru tip.</li><li>Adăugați încă un animal și repetați testul.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A1_SO, problema rezolvată 2. <b>Model didactic:</b> A8 (model de polimorfism).</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Pentru primele două obiecte: Rex latra. / Miau toarce. (pe linii separate).</p></section>
+</div></details>
+<details class="so-problem" id="r3"><summary><span class="app-id">R3</span> Aria totală a formelor geometrice <span class="badge y">2 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Interfață</div><div class="so-cell-body">Contract comun pentru forme.</div></div><div class="so-cell"><div class="so-cell-title">Agregare</div><div class="so-cell-body">Aria totală însumează ariile individuale.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Interfețe și colecții</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, List</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Dimensiuni pozitive.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Se dorește calcularea suprafeței totale ocupate de un ansamblu de cercuri și dreptunghiuri. Programul trebuie să permită adăugarea unor forme fără modificarea operației de însumare.</p><p>Implementați interfața Shape cu metoda area() și clasele Circle și Rectangle. Stocați mai multe forme într-o listă de tip Shape și determinați aria totală prin apeluri ale metodei area(), fără condiții bazate pe tipul concret.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Interfața Shape declară double area(). Circle are raza; Rectangle are lungimea și lățimea. Dimensiunile sunt pozitive. Folosiți o listă List&lt;Shape&gt;.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Tipurile și dimensiunile formelor.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Aria totală.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Circle(2)
+Rectangle(3, 4)
+Circle(1)</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">27.708</pre></div></div><p class="so-example-note">Nu se citesc date. Exemplu de afișare a totalului inițial, rotunjit la trei zecimale, cu punct zecimal. Al doilea test rămâne obligatoriu.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Implementați interfața și cele două clase cu constructori și metodele area().</li><li>Introduceți în listă un cerc cu raza 2, un dreptunghi de laturi 3 și 4 și un cerc cu raza 1.</li><li>Determinați aria totală prin parcurgerea listei, fără verificarea tipului concret.</li><li>Adăugați un dreptunghi 2 × 5 și verificați noul total.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A1_SO, problema rezolvată 3. <b>Model didactic:</b> A8, A13 (polimorfism și interfețe).</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Totalul inițial este 12 + 5π, aproximativ 27,708; după adăugare, aproximativ 37,708. Folosiți o toleranță de 0,001 la compararea numerică.</p></section>
+</div></details>
+<h3>Suport pentru evaluarea automată</h3><p>Un evaluator este un program auxiliar care lansează automat programul candidat pentru fiecare test. Fișierul NN.in conține datele de intrare, iar NN.ok conține răspunsul de referință. Evaluatorul pregătește intrarea cu numele cerut de candidat, elimină ieșirea precedentă, lansează candidatul, verifică rezultatul și acordă puncte interne. Aceste puncte nu se confundă cu punctajul R4–R5 și H6–H8 din baremul temei. Fiecare problemă se lucrează într-un director separat, cu propriul subdirector tests; de exemplu, pentru R4: perfecte.cpp, perfecte.exe, evaluate.bat, tests/01.in, tests/01.ok etc. Fișierele .ok se stabilesc independent de programul verificat. Scripturile .bat se rulează în Windows Command Prompt, iar .sh în Linux/WSL.</p><details class="so-problem" id="r4"><summary><span class="app-id">R4</span> Numere perfecte și evaluator <span class="badge y">2 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Evaluator</div><div class="so-cell-body">Rulează programul pe teste și compară rezultate.</div></div><div class="so-cell"><div class="so-cell-title">Fișier .ok</div><div class="so-cell-body">Conține răspunsul de referință.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Evaluare automată</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">C++, Windows Batch, fc</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Șterge ieșirea veche înainte de test.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Un evaluator automat trebuie să verifice un program C++ pe mai multe intrări, fără intervenție manuală între teste. Programul candidat determină numerele perfecte dintr-un interval închis [a,b].</p><p>Un număr natural este perfect dacă este egal cu suma divizorilor lui mai mici decât el. Fișierul perfecte.in conține două numere naturale a și b. Scrieți în perfecte.out numerele perfecte dintre a și b, în ordine crescătoare și separate printr-un spațiu, sau 0 dacă nu există niciunul. Implementați programul în C++ și evaluatorul evaluate.bat care parcurge perechile NN.in/NN.ok, copiază intrarea, elimină ieșirea veche, execută programul și compară rezultatele. Pentru testele picate afișați răspunsul așteptat și cel primit, apoi punctajul total.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>perfecte.cpp citește două numere naturale a și b (a ≤ b) din perfecte.in și scrie în perfecte.out numerele perfecte în ordine crescătoare, separate prin spații, sau 0 dacă nu există. Un test este perechea tests/NN.in și tests/NN.ok, unde .ok conține răspunsul corect independent de program.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Intervalul a,b și perechile de teste.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Numere perfecte sau 0; verdicte și punctaj.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">perfecte.in</div><pre class="so-cell-body so-literal">1 30</pre></div><div class="so-cell"><div class="so-cell-title">perfecte.out</div><pre class="so-cell-body so-literal">6 28</pre></div></div><p class="so-example-note">Exemplul conține numai datele programului candidat, nu raportul evaluatorului.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Implementați programul și compilați-l: g++ -O2 -o perfecte.exe perfecte.cpp.</li><li>Creați cele zece perechi de teste din tabelul de mai jos.</li><li>Construiți evaluate.bat în Windows, apelabil cu evaluate.bat perfecte. Pentru fiecare .in, copiați intrarea în perfecte.in, eliminați vechiul perfecte.out, executați programul și comparați ieșirea cu .ok (fc /w).</li><li>Afișați identificatorul testului și correct sau WRONG; pentru un test incorect afișați răspunsul așteptat și cel primit (sau lipsa fișierului). Acordați 10 puncte interne fiecărui test corect și afișați totalul din 100.</li><li>Realizați și o versiune greșită care scrie fiecare număr pe o linie separată; evaluați-o pe aceleași teste și identificați diferențele.</li></ol></section>
+<section class="so-section"><h3 class="lbl">DATE DE TEST</h3><div class="so-table-scroll"><table><tr><th>Test</th><th>Intrare</th><th>Răspuns corect</th></tr><tr><td>01</td><td>1 10</td><td>6</td></tr><tr><td>02</td><td>1 30</td><td>6 28</td></tr><tr><td>03</td><td>7 27</td><td>0</td></tr><tr><td>04</td><td>28 28</td><td>28</td></tr><tr><td>05</td><td>1 1</td><td>0</td></tr><tr><td>06</td><td>500 8127</td><td>0</td></tr><tr><td>07</td><td>1 10000</td><td>6 28 496 8128</td></tr><tr><td>08</td><td>490 500</td><td>496</td></tr><tr><td>09</td><td>8128 9000</td><td>8128</td></tr><tr><td>10</td><td>1 20000</td><td>6 28 496 8128</td></tr></table></div></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A8_SO, problema rezolvată 1. <b>Model didactic:</b> A1, A3, A5 (fluxuri; suport suplimentar A8_SO).</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Exemplu: 1 30 → 6 28; 7 27 → 0. Versiunea corectă trebuie să obțină 100/100 puncte interne. Punctajul evaluatorului nu este nota temei.</p></section>
+</div></details>
+<details class="so-problem" id="r5"><summary><span class="app-id">R5</span> CMMDC, CMMMC și evaluator cu raport <span class="badge y">2 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Cod de ieșire</div><div class="so-cell-body">Indică modul de terminare a programului.</div></div><div class="so-cell"><div class="so-cell-title">Raport</div><div class="so-cell-body">Centralizează verdictele.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Clasificarea erorilor</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Python, Windows Batch</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">CRASH diferă de NO OUTPUT.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Un evaluator trebuie să diferențieze un răspuns greșit de o execuție terminată cu eroare sau de lipsa fișierului de ieșire. Programul candidat calculează CMMDC și CMMMC pentru două numere naturale pozitive.</p><p>Fișierul cmmdc.in conține două numere naturale a și b, cel puțin 1, separate prin spații sau scrise pe două linii. Scrieți în cmmdc.out cel mai mare divizor comun și cel mai mic multiplu comun al lor, separate printr-un spațiu. Implementați programul în Python și evaluatorul evaluate.bat cu raport report.txt, care distinge rezultatul corect, WRONG, CRASH și NO OUTPUT, păstrează mesajele de eroare și continuă evaluarea.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>cmmdc.py citește a și b din cmmdc.in, separate prin spații sau linii noi, și scrie CMMDC și CMMMC în cmmdc.out, separate printr-un spațiu. Testele au forma tests/NN.in și tests/NN.ok.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Două numere pozitive și perechi de teste.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">CMMDC, CMMMC și raportul evaluatorului.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">cmmdc.in</div><pre class="so-cell-body so-literal">12 18</pre></div><div class="so-cell"><div class="so-cell-title">cmmdc.out</div><pre class="so-cell-body so-literal">6 36</pre></div></div><p class="so-example-note">Ambele formate de intrare sunt permise. Exemplele conțin numai datele programului candidat, nu raportul evaluatorului.</p><p><b>Exemplu suplimentar – intrare pe două linii (testul 06)</b></p><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">cmmdc.in</div><pre class="so-cell-body so-literal">21
+6</pre></div><div class="so-cell"><div class="so-cell-title">cmmdc.out</div><pre class="so-cell-body so-literal">3 42</pre></div></div></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Implementați programul Python și creați cele zece perechi de teste din tabel.</li><li>Construiți evaluate.bat, apelabil cu evaluate.bat python cmmdc.py. Pregătiți fiecare intrare, ștergeți ieșirea veche, executați comanda și salvați stderr în error.txt.</li><li>Clasificați fiecare execuție: CRASH dacă codul de ieșire este nenul; NO OUTPUT dacă execuția se termină normal fără fișierul de ieșire; correct dacă fișierul corespunde răspunsului; WRONG în caz contrar.</li><li>Scrieți în report.txt rezultatul fiecărui test, mesajul relevant pentru CRASH și punctajul final (10 puncte interne/test corect). Continuați cu următorul test chiar dacă unul eșuează.</li><li>Testați o versiune care citește doar prima linie și încă una care se termină normal fără să creeze ieșirea; comparați rapoartele.</li></ol></section>
+<section class="so-section"><h3 class="lbl">DATE DE TEST</h3><div class="so-table-scroll"><table><tr><th>Test</th><th>Intrare</th><th>Răspuns corect</th></tr><tr><td>01</td><td>12 18</td><td>6 36</td></tr><tr><td>02</td><td>7 13</td><td>1 91</td></tr><tr><td>03</td><td>1 1</td><td>1 1</td></tr><tr><td>04</td><td>100 75</td><td>25 300</td></tr><tr><td>05</td><td>17 17</td><td>17 17</td></tr><tr><td>06</td><td><span style="white-space:pre-wrap">21
+6</span></td><td>3 42</td></tr><tr><td>07</td><td>1000000 999999</td><td>1 999999000000</td></tr><tr><td>08</td><td>48 180</td><td>12 720</td></tr><tr><td>09</td><td>35 64</td><td>1 2240</td></tr><tr><td>10</td><td>123456 7890</td><td>6 162344640</td></tr></table></div></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A8_SO, problema rezolvată 2. <b>Model didactic:</b> A1, A3, A5 (fluxuri; suport suplimentar A8_SO).</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>12 18 → 6 36; intrarea 21 și 6 pe două linii → 3 42. Versiunea corectă: 100/100; varianta care citește doar prima linie trebuie investigată pe testul 06.</p></section>
+</div></details>
+</section>
+<section class="so-theme-group"><h2>Partea II – Aplicații de rezolvat independent</h2><p class="callout tip">8 aplicații · 10 puncte · 70% din nota finală. Problemele sunt marcate ca temă în A1_SO și A8_SO. Elaborați propriile soluții.</p><details class="so-problem" id="h1"><summary><span class="app-id">H1</span> Clasa Book <span class="badge y">0,8 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Constructor</div><div class="so-cell-body">Inițializează câmpurile obiectului.</div></div><div class="so-cell"><div class="so-cell-title">Instanță</div><div class="so-cell-body">Fiecare carte are stare proprie.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Clase și obiecte</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, displayInfo()</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Afișare prin metodă.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>O bibliotecă dorește să reprezinte informațiile despre cărți și să afișeze fișa fiecărei cărți.</p><p>Creați o clasă Book cu câmpurile private title, author și price, un constructor care le setează pe toate trei, și o metodă displayInfo() care le afișează; creați două obiecte Book în main() și afișați-le pe amândouă.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Book: câmpuri private String title, String author, double price; constructor cu trei parametri; void displayInfo().</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Titlu, autor, preț pentru fiecare carte.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Fișa fiecărei cărți.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Book("Operating Systems", "A. Tanenbaum", 250.0)
+Book("Java", "H. Schildt", 180.0)</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Operating Systems / A. Tanenbaum / 250.0
+Java / H. Schildt / 180.0</pre></div></div><p class="so-example-note">Nu se citesc date. Formatul afișării este un exemplu posibil pentru cele două obiecte, nu un format obligatoriu.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Definiți clasa și constructorul.</li><li>Creați două obiecte: Operating Systems / A. Tanenbaum / 250 și Java / H. Schildt / 180.</li><li>Apelați displayInfo() pentru fiecare obiect, fără a duplica afișarea câmpurilor în main.</li><li>Modificați datele de inițializare ale primei cărți și repetați execuția.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A1_SO, temă 1. <b>Model didactic:</b> A6.</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Pentru fiecare carte se afișează titlul, autorul și prețul corespunzător; modificarea datelor primei cărți nu afectează a doua.</p></section>
+</div></details>
+<details class="so-problem" id="h2"><summary><span class="app-id">H2</span> Clasa Person <span class="badge y">0,8 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Setter</div><div class="so-cell-body">Modifică starea controlat.</div></div><div class="so-cell"><div class="so-cell-title">Getter</div><div class="so-cell-body">Returnează o valoare a stării.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Încapsulare</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, setAge()</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Valoarea negativă este ignorată.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Un registru de persoane trebuie să permită actualizarea vârstei, fără să accepte o vârstă negativă.</p><p>Creați o clasă Person cu câmpurile private name și age, getteri publici pentru amândouă, și un setter public pentru age care acceptă doar valori mai mari sau egale cu zero, ignorând tăcut orice valoare negativă primită.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Person: câmpuri private String name și int age; getName(), getAge(), setAge(int age). Inițializați un obiect cu numele Ana și vârsta 20.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Nume, vârstă inițială și valori de actualizare.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Vârsta după fiecare apel.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">name = "Ana"
+age = 20
+setAge(25)
+setAge(-5)
+setAge(0)</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Ana
+20
+25
+25
+0</pre></div></div><p class="so-example-note">Nu se citesc date. Exemplu de afișare: numele, apoi vârsta inițială și vârsta după fiecare setter, pe linii separate.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Definiți clasa și metodele publice.</li><li>Afișați numele și vârsta prin gettere.</li><li>Apelați setAge(25), setAge(-5), setAge(0), în această ordine; afișați vârsta după fiecare apel.</li><li>Asigurați-vă că validarea se realizează în setter, nu în main, și că valoarea negativă este ignorată fără mesaj de eroare.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A1_SO, temă 2. <b>Model didactic:</b> A7.</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Vârstele observate succesiv: 20, 25, 25, 0.</p></section>
+</div></details>
+<details class="so-problem" id="h3"><summary><span class="app-id">H3</span> Employee, Manager și Developer <span class="badge y">0,8 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Suprascriere</div><div class="so-cell-body">Subclasa oferă propria implementare.</div></div><div class="so-cell"><div class="so-cell-title">Tip de bază</div><div class="so-cell-body">Referința comună permite apelul polimorfic.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Polimorfism</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, Employee[]</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Fără ramificații după tip.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>O organizație gestionează angajați obișnuiți, manageri și dezvoltatori. Salariul depinde de categoria angajatului, dar trebuie calculat prin aceeași operație pentru toate obiectele.</p><p>Creați o clasă de bază Employee cu o metodă calculateSalary() care returnează o valoare fixă de bază, și două subclase, Manager și Developer, fiecare suprascriind calculateSalary() pentru a returna o valoare diferită; stocați mai multe obiecte Employee într-un tablou și afișați salariul calculat al fiecăruia într-o buclă.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Employee declară double calculateSalary(). Manager și Developer extind Employee și suprascriu metoda. Date de test: Employee 3000, Manager 5000, Developer 4500.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Obiectele Employee, Manager, Developer.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Salariile calculate în ordinea tabloului.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Employee
+Manager
+Developer
+Manager</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">3000.0
+5000.0
+4500.0
+5000.0</pre></div></div><p class="so-example-note">Nu se citesc date. Exemplul folosește afișarea directă a valorilor double, pe linii separate.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Definiți cele trei clase și metodele.</li><li>Construiți un tablou Employee[] cu un Employee, un Manager, un Developer și încă un Manager.</li><li>Parcurgeți tabloul și afișați salariul fiecăruia prin calculateSalary(), fără ramificații bazate pe tip.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A1_SO, temă 3. <b>Model didactic:</b> A8.</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Salariile în ordinea tabloului: 3000, 5000, 4500, 5000.</p></section>
+</div></details>
+<details class="so-problem" id="h4"><summary><span class="app-id">H4</span> Interfața Playable <span class="badge y">0,8 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Interfață</div><div class="so-cell-body">Declară operația comună.</div></div><div class="so-cell"><div class="so-cell-title">Implementare</div><div class="so-cell-body">Fiecare instrument definește comportamentul.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Contract comun</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, Playable</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Textul exact nu este impus.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>O aplicație muzicală trebuie să poată utiliza instrumente diferite prin aceeași operație de redare.</p><p>Creați o interfață Playable cu o metodă play(), și două clase, Guitar și Piano, fiecare implementând play() pentru a afișa un mesaj diferit; scrieți o metodă main() care apelează play() pe fiecare printr-o variabilă declarată de tip Playable.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Interfața Playable declară void play(). Guitar și Piano implementează interfața și produc mesaje distincte.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Obiecte Guitar și Piano.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Două mesaje distincte.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Guitar
+Piano</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Chitara canta.
+Pianul canta.</pre></div></div><p class="so-example-note">Nu se citesc date. Mesajele reprezintă un format posibil.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Definiți interfața și cele două clase.</li><li>În main declarați o variabilă de tip Playable, atribuiți-i un Guitar și apelați play().</li><li>Atribuiți aceleiași variabile un Piano și apelați din nou play().</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A1_SO, temă 4. <b>Model didactic:</b> A13.</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Două mesaje distincte, de exemplu Chitara canta. și Pianul canta. Nu se impune textul exact.</p></section>
+</div></details>
+<details class="so-problem" id="h5"><summary><span class="app-id">H5</span> Interfața Describable și vehicule <span class="badge y">0,8 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Ierarhie</div><div class="so-cell-body">Vehicle reunește proprietățile comune.</div></div><div class="so-cell"><div class="so-cell-title">Descriere</div><div class="so-cell-body">Subclasele adaugă detalii specifice.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Interfață și moștenire</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Java, Describable</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Formatare la alegere.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Un catalog de vehicule trebuie să afișeze marca, modelul și o caracteristică proprie fiecărui tip de vehicul.</p><p>Creați o interfață Describable cu o metodă describe(). Creați o clasă de bază Vehicle care implementează Describable, cu câmpurile brand și model și un constructor care le setează pe amândouă. Creați două subclase, Car și Motorcycle, fiecare suprascriind describe() pentru a afișa brand și model împreună cu un detaliu suplimentar specific acelei subclase.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Describable declară void describe(). Vehicle implementează interfața și are brand, model și constructor. Car și Motorcycle extind Vehicle și suprascriu describe().</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Marcă, model și detaliu specific.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Descriere pentru fiecare vehicul.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">CONFIGURAȚIE ÎN COD (FĂRĂ CITIRE)</div><pre class="so-cell-body so-literal">Car: Dacia Logan, 4 uși
+Motorcycle: Honda CB500, 500 cm³</pre></div><div class="so-cell"><div class="so-cell-title">IEȘIRE STANDARD — EXEMPLU</div><pre class="so-cell-body so-literal">Dacia Logan, 4 uși
+Honda CB500, 500 cm³</pre></div></div><p class="so-example-note">Nu se citesc date. Descrierile reprezintă un format posibil.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Definiți interfața, clasa de bază și subclasele.</li><li>Alegeți câte un detaliu specific: de exemplu, numărul de uși pentru Car și capacitatea cilindrică pentru Motorcycle.</li><li>Creați un Car Dacia Logan, 4 uși și un Motorcycle Honda CB500, 500 cm³.</li><li>Apelați describe() pentru ambele prin referințe de tip Describable, fără verificarea tipului concret.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A1_SO, temă 5. <b>Model didactic:</b> A14.</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Fiecare descriere conține marca, modelul și detaliul specific obiectului. Formatarea este la alegere.</p></section>
+</div></details>
+<details class="so-problem" id="h6"><summary><span class="app-id">H6</span> Palindroame <span class="badge y">2 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Palindrom</div><div class="so-cell-body">Număr citit identic în ambele sensuri.</div></div><div class="so-cell"><div class="so-cell-title">Test de regresie</div><div class="so-cell-body">Evidențiază efectul unei erori introduse.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Testare algoritmică</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">C++, evaluator R4</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Includeți și 0.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Se dorește verificarea automată a unui program care numără palindroamele dintr-un interval de numere naturale, inclusiv 0.</p><p>Palindroame (C++). palindrom.in conține a și b; scrieți în palindrom.out câte numere palindrom există între a și b (un număr este palindrom dacă se citește la fel de la ambele capete: 121, 7, 4554). Scrieți programul, 8 teste cu fișierele lor .ok verificate de mână sau cu un al doilea program și un evaluator care arată răspunsul așteptat și pe cel primit. Apoi faceți intenționat o greșeală în program (de exemplu, 0 este ignorat) și arătați ce teste o prind.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>palindrom.in conține a și b, cu 0 ≤ a ≤ b; palindrom.out conține un singur întreg: numărul palindroamelor din intervalul închis. Limbaj: C++. Un palindrom se citește identic în ambele sensuri.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Intervalul închis a,b.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Numărul palindroamelor și verdicte.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">palindrom.in</div><pre class="so-cell-body so-literal">10 12</pre></div><div class="so-cell"><div class="so-cell-title">palindrom.out</div><pre class="so-cell-body so-literal">1</pre></div></div><p class="so-example-note">Exemplul conține numai datele programului candidat, nu raportul evaluatorului.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Implementați palindrom.cpp și compilați-l.</li><li>Construiți exact opt perechi NN.in/NN.ok; includeți cazuri cu 0, un singur număr, interval fără palindroame și numere cu mai multe cifre. Determinați răspunsurile manual sau cu un program independent.</li><li>Adaptați evaluatorul R4 la numele palindrom.in și palindrom.out. Pentru fiecare test afișați verdictul, răspunsul așteptat și cel primit.</li><li>Introduceți intenționat o eroare într-o copie a programului, de exemplu ignorarea lui 0. Rulați evaluatorul pe ambele versiuni și precizați ce teste detectează eroarea.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A8_SO, temă 1. <b>Model didactic:</b> R4; A8_SO.</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Exemple: 0 0 → 1; 10 12 → 1; 12 20 → 0. Exemplele sunt repere, nu înlocuiesc cele opt teste proprii.</p></section>
+</div></details>
+<details class="so-problem" id="h7"><summary><span class="app-id">H7</span> Cea mai mare sumă a cifrelor <span class="badge y">2 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Criteriu de selecție</div><div class="so-cell-body">Se maximizează suma cifrelor.</div></div><div class="so-cell"><div class="so-cell-title">Departajare</div><div class="so-cell-body">La egalitate se alege valoarea mai mică.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Testare și departajare</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Python, evaluator R5</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Includeți n=1 și egalitate.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Un program trebuie să aleagă dintr-o secvență numărul care are suma cifrelor maximă. În caz de egalitate se alege valoarea numerică cea mai mică. Se dorește și verificarea automată a programului.</p><p>Cea mai mare sumă a cifrelor (Python). sume.in conține n pe prima linie și n numere naturale pe a doua; scrieți în sume.out numărul cu cea mai mare sumă a cifrelor (cel mai mic astfel de număr dacă sunt mai multe). Evaluați-l cu un evaluator care recunoaște CRASH și NO OUTPUT și scrie report.txt; includeți un test cu n = 1 și un test cu sume egale.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>sume.in: n ≥ 1 pe prima linie, apoi n numere naturale pe a doua. sume.out: un singur număr, cel selectat. Limbaj: Python.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">n și n numere naturale.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Numărul selectat și raportul.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">sume.in</div><pre class="so-cell-body so-literal">3
+19 28 7</pre></div><div class="so-cell"><div class="so-cell-title">sume.out</div><pre class="so-cell-body so-literal">19</pre></div></div><p class="so-example-note">Exemplul conține numai datele programului candidat, nu raportul evaluatorului.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Implementați sume.py.</li><li>Construiți un set propriu de perechi NN.in/NN.ok, incluzând obligatoriu n = 1 și cel puțin o egalitate de sume. Includeți și valoarea 0.</li><li>Adaptați evaluatorul R5 la sume.in și sume.out; păstrați cele patru verdicte și raportul report.txt.</li><li>Verificați raportul pentru programul corect și pentru două variante de test: una se termină cu eroare, alta nu produce fișierul de ieșire.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A8_SO, temă 2. <b>Model didactic:</b> R5; A8_SO.</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Exemplu: n=3, valori 19 28 7 → 19 (19 și 28 au suma 10). n=1, valoare 0 → 0.</p></section>
+</div></details>
+<details class="so-problem" id="h8"><summary><span class="app-id">H8</span> Un evaluator mai bun <span class="badge y">2 p</span></summary><div class="so-body"><section class="so-section"><h3 class="lbl">ELEMENTE NOI</h3><div class="so-grid so-concepts" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">Punctaj ponderat</div><div class="so-cell-body">Fiecare test are valoare proprie.</div></div><div class="so-cell"><div class="so-cell-title">Timeout</div><div class="so-cell-body">Limitează durata unei execuții.</div></div></div></section><section class="so-section"><h3 class="lbl">REPERE DIDACTICE</h3><div class="so-grid so-reper" style="--so-cols:3"><div class="so-cell"><div class="so-cell-title">CE EXERSEZI</div><div class="so-cell-body">Evaluare multiplatformă</div></div><div class="so-cell"><div class="so-cell-title">INSTRUMENTE</div><div class="so-cell-body">Batch, Bash, diff, timeout</div></div><div class="so-cell"><div class="so-cell-title">RESTRICȚII / ATENȚIE</div><div class="so-cell-body">Limita Linux: o secundă.</div></div></div></section>
+<section class="so-section"><h3 class="lbl">CERINȚĂ</h3><p>Evaluatorul existent acordă același punctaj tuturor testelor și nu măsoară durata execuției. Se dorește o versiune extinsă, disponibilă atât în Windows, cât și în Linux.</p><p>Extindeți unul dintre evaluatoarele acestui laborator: (a) dați fiecărui test propriul număr de puncte, citit dintr-un fișier points.txt cu linii precum 07 20; (b) afișați timpul fiecărui test, folosind %time% înainte și după program; (c) scrieți același evaluator pentru Linux ca fișier .sh, cu diff -w și timeout 1 pentru o limită de timp de o secundă.</p></section>
+<section class="so-section"><h3 class="lbl">DATE ȘI CONDIȚII</h3><p>Alegeți un evaluator R4, R5, H6 sau H7. points.txt conține câte o linie cu identificatorul testului și punctajul (de exemplu 07 20). Limita în Linux este o secundă pentru fiecare execuție a programului candidat.</p></section>
+<section class="so-section"><div class="so-grid so-io" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">DATE DE INTRARE</div><div class="so-cell-body">Perechi de teste, points.txt, program candidat.</div></div><div class="so-cell"><div class="so-cell-title">DATE DE IEȘIRE</div><div class="so-cell-body">Verdicte, durate și punctaj total.</div></div></div></section><section class="so-section"><h3 class="lbl">EXEMPLU</h3><div class="so-grid so-example" style="--so-cols:2"><div class="so-cell"><div class="so-cell-title">points.txt</div><pre class="so-cell-body so-literal">01 10
+02 20</pre></div><div class="so-cell"><div class="so-cell-title">PUNCTAJ FINAL (EXEMPLU DE FORMAT)</div><pre class="so-cell-body so-literal">20/30</pre></div></div><p class="so-example-note">Pentru acest exemplu, testul 01 este greșit, iar testul 02 este corect. Caseta de ieșire prezintă numai linia de punctaj final, nu raportul integral. Duratele depind de execuție; formatul raportului nu este impus.</p><p>În acest exemplu, numai testul 02 este corect. TIMEOUT se raportează când este depășită limita de timp.</p></section><section class="so-section"><h3 class="lbl">SARCINI</h3><ol><li>Modificați evaluatorul Windows pentru a citi punctajul fiecărui test din points.txt; punctele se acordă numai dacă testul este corect. Afișați punctajul obținut și maximul posibil.</li><li>Înregistrați %time% înainte și după execuția fiecărui test și afișați durata sau diferența calculată între momente (tratați trecerea peste miezul nopții dacă apare).</li><li>Realizați varianta evaluate.sh în Linux/WSL, cu aceleași perechi de teste și punctaje. Folosiți diff -w pentru comparație și timeout 1 pentru limitarea execuției.</li><li>Distingeți expirarea limitei de timp de celelalte erori și continuați evaluarea. Testați o versiune care durează peste o secundă.</li><li>Comparați punctajele pe aceleași intrări; explicați eventualele diferențe de verdict datorate regulilor de comparare a spațiilor.</li></ol></section>
+<section class="so-section"><h3 class="lbl">REPERE DE LUCRU</h3><p><b>Referință:</b> A8_SO, temă 3. <b>Model didactic:</b> R4 și R5; A8_SO.</p></section>
+<section class="so-section"><h3 class="lbl">REZULTAT AȘTEPTAT ȘI VERIFICARE</h3><p>Exemplu de punctaj intern: două teste cu 10 și 20 de puncte, numai al doilea corect → 20/30. Un program care depășește limita în Linux trebuie raportat ca TIMEOUT.</p></section>
+</div></details>
+</section>
+</div>
+<!-- ================= ÎNCHEIERE ================= -->
+<div class="pane" id="end">
+<h2>Încheierea laboratorului</h2>
+<h3>Ce trebuie să poți face</h3>
+<p class="hint">Bifează ce poți demonstra cu o dovadă, nu ce „crezi că ai înțeles”. Bifele se salvează în browserul tău.</p>
+<ul class="check">
+<li>Pot investiga o comandă fără să presupun că este obligatoriu un program extern.</li>
+<li>Pot consulta documentația tehnică relevantă.</li>
+<li>Pot observa apeluri de sistem simple.</li>
+<li>Pot interpreta elementele esențiale ale unui apel <code>write()</code>.</li>
+<li>Pot explica rolul unui descriptor de fișier.</li>
+<li>Pot diferenția stdin, stdout și stderr.</li>
+<li>Pot explica efectul unei redirecționări.</li>
+<li>Pot colecta o dovadă tehnică folosind un instrument adecvat.</li>
+<li>Pot formula și verifica o ipoteză simplă despre comportamentul unui program.</li>
+<li>Pot diferenția un model Java de mecanismul real pe care încearcă să îl reprezinte.</li>
+</ul>
+<h3>Ce nu trebuie încă să știi</h3>
+<p>Procesele și ciclul lor de viață; ierarhiile de procese; thread-urile; sincronizarea; deadlock-ul; planificarea CPU; memoria virtuală; implementarea sistemelor de fișiere; planificarea I/O.</p>
+<h3>Legătura cu Lab 2 · Procese</h3>
+<div class="note">Ai văzut că un program poate cere servicii kernelului și că interacțiunile pot fi investigate cu instrumente specializate. Rămâne întrebarea: <b>ce se întâmplă atunci când un program este executat și SO trebuie să îi gestioneze execuția?</b> Ea deschide <i>Lab 2 · Procese: creare, ciclu de viață și ierarhii</i>.</div>
+</div>
+<!-- ================= GLOSARE ================= -->
+<div class="pane" id="glos">
+<h2>Glosare</h2>
+<p><input aria-label="Filtru glosar" class="filter" placeholder="Filtrează termeni și comenzi…" type="search"/></p>
+<div class="tw"><table id="glosar-t">
+<tr><th>Termen / comandă</th><th>Tip</th><th>Descriere / efect</th></tr>
+<tr><td>API</td><td>concept</td><td>interfață pusă la dispoziția programatorului pentru a folosi funcționalitatea unui sistem, a unei biblioteci sau a unui runtime; un apel API nu e obligatoriu un apel de sistem</td></tr>
+<tr><td>apel de sistem (system call)</td><td>concept</td><td>mecanism controlat prin care un program cere kernelului un serviciu</td></tr>
+<tr><td>builtin</td><td>concept</td><td>comandă implementată direct de shell</td></tr>
+<tr><td>descriptor de fișier (FD)</td><td>concept</td><td>identificator numeric al unei resurse I/O deschise, în contextul execuției unui program</td></tr>
+<tr><td>dovadă tehnică</td><td>concept</td><td>informație observabilă și reproductibilă folosită pentru a susține sau infirma o ipoteză</td></tr>
+<tr><td>kernel</td><td>concept</td><td>componenta centrală a SO, rulează cu privilegii ridicate și gestionează accesul la resurse</td></tr>
+<tr><td>redirecționare</td><td>concept</td><td>asocierea unui flux standard cu altă sursă sau destinație fără a rescrie programul</td></tr>
+<tr><td>runtime</td><td>concept</td><td>mediu software care furnizează serviciile necesare execuției unui program</td></tr>
+<tr><td>shell</td><td>concept</td><td>program care interpretează comenzi și permite lansarea și combinarea altor programe</td></tr>
+<tr><td>stdin / stdout / stderr</td><td>concept</td><td>fluxurile standard de intrare, ieșire și eroare; în convenția POSIX, FD 0, 1, 2</td></tr>
+<tr><td>terminal</td><td>concept</td><td>interfață textuală de interacțiune; nu e același lucru cu shell-ul din interiorul lui</td></tr>
+<tr><td>trace</td><td>concept</td><td>înregistrare a evenimentelor observate la execuție; aici, apelurile de sistem observate cu strace</td></tr>
+<tr><td>user space</td><td>concept</td><td>domeniul de execuție neprivilegiat al aplicațiilor și runtime-urilor</td></tr>
+<tr><td>gcc --version</td><td>WSL</td><td>afișează versiunea compilatorului GCC; confirmă că poate fi apelat</td></tr>
+<tr><td>strace --version</td><td>WSL</td><td>afișează versiunea strace instalată</td></tr>
+<tr><td>java --version · javac --version</td><td>WSL</td><td>versiunea runtime-ului Java, respectiv a compilatorului</td></tr>
+<tr><td>pwd</td><td>WSL</td><td>afișează calea absolută a directorului curent</td></tr>
+<tr><td>whoami</td><td>WSL</td><td>afișează numele utilizatorului curent</td></tr>
+<tr><td>uname -a</td><td>WSL</td><td>informații despre kernel și sistemul Linux folosit în WSL</td></tr>
+<tr><td>ls · ls -l</td><td>WSL</td><td>listează directorul curent; <code>-l</code> adaugă permisiuni, proprietar, dimensiune, dată</td></tr>
+<tr><td>type echo · type cd · type cat · type wc</td><td>WSL</td><td>arată cum rezolvă Bash numele (builtin, alias, funcție, executabil)</td></tr>
+<tr><td>command -v cat</td><td>WSL</td><td>indică ce ar folosi shell-ul pentru nume, de regulă calea executabilului</td></tr>
+<tr><td>echo "Salut, SO!" &gt; mesaj.txt</td><td>WSL</td><td><code>&gt;</code> redirecționează FD 1 către fișier; creează sau suprascrie <code>mesaj.txt</code></td></tr>
+<tr><td>cat mesaj.txt</td><td>WSL</td><td>citește fișierul și îl trimite la stdout (în mod obișnuit, în terminal)</td></tr>
+<tr><td>cat mesaj.txt &gt; copie.txt</td><td>WSL</td><td>conținutul ajunge în <code>copie.txt</code>, nu în terminal</td></tr>
+<tr><td>echo "Linia 2" &gt;&gt; jurnal.txt</td><td>WSL</td><td><code>&gt;&gt;</code> redirecționează stdout în mod append, fără a șterge conținutul existent</td></tr>
+<tr><td>cat fisier-inexistent.txt</td><td>WSL</td><td>eșuează; mesajul de eroare merge pe stderr</td></tr>
+<tr><td>… &gt; rezultat.txt</td><td>WSL</td><td>redirecționează numai stdout; eroarea poate rămâne vizibilă în terminal</td></tr>
+<tr><td>… 2&gt; erori.txt</td><td>WSL</td><td>redirecționează FD 2 (stderr) către fișier</td></tr>
+<tr><td>cat mesaj.txt | wc -c</td><td>WSL</td><td><code>|</code> conectează stdout al lui cat la stdin al lui wc; <code>-c</code> numără octeții</td></tr>
+<tr><td>strace -e trace=openat,read,write,close cat mesaj.txt</td><td>WSL</td><td>urmărește <code>cat</code> și afișează doar apelurile filtrate (deschidere → citire → scriere → închidere)</td></tr>
+<tr><td>openat(..., "mesaj.txt", O_RDONLY) = 3</td><td>linie de trace</td><td>nu e o comandă; fișierul e deschis pentru citire și primește FD 3 în acea execuție</td></tr>
+<tr><td>read(3, ..., ...) = n</td><td>linie de trace</td><td>citește din FD 3; <code>n</code> = octeți citiți; <code>0</code> înseamnă EOF</td></tr>
+<tr><td>write(1, ..., n) = n</td><td>linie de trace</td><td>scrie către stdout; datele merg către resursa asociată în acel moment ieșirii standard</td></tr>
+<tr><td>close(3) = 0</td><td>linie de trace</td><td>FD 3 este eliberat din tabela procesului; 0 = succes</td></tr>
+<tr><td>strace -e trace=write cat mesaj.txt</td><td>WSL</td><td>reduce trace-ul la operațiile de scriere</td></tr>
+<tr><td>strace -o trace.txt -e trace=openat,read,write,close cat mesaj.txt</td><td>WSL</td><td>salvează trace-ul în <code>trace.txt</code>; <code>-o</code> indică fișierul</td></tr>
+<tr><td>sleep 300 &amp;</td><td>WSL</td><td>pornește în fundal un proces ușor de inspectat</td></tr>
+<tr><td>PID=$!</td><td>WSL</td><td><code>$!</code> conține PID-ul ultimei comenzi asincrone; îl salvează în variabila <code>PID</code></td></tr>
+<tr><td>echo $PID</td><td>WSL</td><td>afișează PID-ul salvat</td></tr>
+<tr><td>ls -l /proc/$PID/fd</td><td>WSL</td><td>listează descriptorii deschiși ai procesului și legăturile lor</td></tr>
+<tr><td>readlink /proc/$PID/fd/0</td><td>WSL</td><td>arată ținta legăturii pentru FD 0 (analog /1, /2)</td></tr>
+<tr><td>kill $PID</td><td>WSL</td><td>trimite implicit SIGTERM; cere terminarea procesului din experiment</td></tr>
+<tr><td>gcc -Wall -Wextra api.c -o api</td><td>WSL</td><td>compilează <code>api.c</code> cu avertizări suplimentare; <code>-o api</code> numește executabilul</td></tr>
+<tr><td>./api</td><td>WSL</td><td>pornește executabilul din directorul curent</td></tr>
+<tr><td>strace -e trace=write ./api</td><td>WSL</td><td>urmărește <code>./api</code> și păstrează apelurile <code>write</code></td></tr>
+<tr><td>javac Lamp.java · java Lamp</td><td>WSL</td><td>compilează în bytecode (<code>.class</code>), apoi pornește JVM pe clasa <code>Lamp</code> (fără extensie)</td></tr>
+<tr><td>&amp;</td><td>operator</td><td>execuție asincronă, în fundal</td></tr>
+</table></div>
+<p class="hint">Sursă: glosarul conceptual din Lab 1 v1.0 și „Glosar WSL · Laboratorul 1”. Mesajele și căile exacte pot varia în funcție de sistem și shell.</p>
+</div>
+</div><!-- /tabset -->
+<div class="pn"><a href="../index.html">‹ Modulul SO</a><span class="hint">Următorul: Lab 2 · Procese (în pregătire)</span></div>
+</main></div>
+<footer class="f">Sisteme de Operare · Universitatea Națională de Știință și Tehnologie POLITEHNICA București · Centrul Universitar Pitești · Departamentul Matematică-Informatică · 2026–2027 · Laborator 1</footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/explorer.js"></script>
+<script>
+(function(){
+ function openHome(id){
+   if(!/^(?:r[1-5]|h[1-8])$/.test(id)) return;
+   var d=document.getElementById(id), b=document.querySelector('button[data-t="home"]');
+   if(!d||!b)return;
+   b.click(); d.open=true; d.scrollIntoView({block:"start"});
+ }
+ document.addEventListener("click",function(e){
+   var extra=e.target.closest('a[href="#bazin"]');
+   if(extra){e.preventDefault(); document.querySelector('button[data-t="app"]').click(); document.querySelector('button[data-t="bazin"]').click(); return;}
+   var a=e.target.closest('a[href^="#h"],a[href^="#r"]');
+   if(a && /^#(?:r[1-5]|h[1-8])$/.test(a.hash)){
+     e.preventDefault(); openHome(a.hash.slice(1));
+   }
+ });
+ window.addEventListener("load",function(){if(location.hash==="#bazin"){document.querySelector('button[data-t="app"]').click();document.querySelector('button[data-t="bazin"]').click();}else openHome(location.hash.slice(1));});
+})();
+</script><script>
+(function(){ function reveal(){var el=document.getElementById(location.hash.slice(1)); if(el && el.tagName === "DETAILS" && el.closest("#home")) el.open=true;} window.addEventListener("hashchange",reveal); document.addEventListener("DOMContentLoaded",reveal); })();
+</script>
+</body></html>
